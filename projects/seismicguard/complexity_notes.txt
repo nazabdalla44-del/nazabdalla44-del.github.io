@@ -1,0 +1,54 @@
+
+BIG-O COMPLEXITY ANALYSIS — Project Seismic Guard (Strategy 1)
+================================================================
+
+STAGE 1 — ILSIExtractor (k-Nearest Neighbors, brute-force/KD-tree)
+--------------------------------------------------------------
+Let N = number of training samples, d = number of geological feature
+dimensions (4: distance, PGA, liquefaction, wave frequency), k = neighbors.
+
+fit():
+  - StandardScaler.fit(): O(N * d)
+  - NearestNeighbors.fit(): O(N * d) to build a KD-Tree (sklearn's default
+    for low-dimensional data), or O(1) if using brute force (just stores data).
+  TIME:  O(N * d)
+  SPACE: O(N * d)  (stores scaled training points + tree structure)
+
+transform() on M query points:
+  - KD-Tree query: O(M * log(N) * d) average case for low-dimensional d
+    (d=4 here, well within the range where KD-Trees are effective; degrades
+    toward O(M * N * d) brute-force-equivalent in very high dimensions).
+  - Weighted average over k neighbors: O(M * k)
+  TIME:  O(M * log(N) * d)  [approx., low-dimensional case]
+  SPACE: O(M * k)  (storing neighbor indices/distances per query point)
+
+STAGE 2 — Random Forest Classifier
+--------------------------------------------------------------
+Let N = training samples, F = number of features (8 structural + 1 ILSI = 9),
+T = number of trees (200, from GridSearchCV), depth bounded by D (here
+unbounded, so D ~ O(log N) for balanced splits in practice).
+
+fit():
+  - Each tree: O(N * F * log N) for building via recursive splits
+    (sorting/scanning features at each node).
+  - T trees (independent, parallelizable): O(T * N * F * log N)
+  TIME:  O(T * N * F * log N)
+  SPACE: O(T * N)  (T trees, each up to O(N) nodes in the worst case)
+
+predict() on M query points:
+  - Each point traverses T trees, each traversal O(log N) (tree depth)
+  TIME:  O(M * T * log N)
+  SPACE: O(1) additional (excluding the stored forest itself)
+
+COMBINED PIPELINE (fit on N samples)
+--------------------------------------------------------------
+  TIME:  O(N * d) + O(T * N * F * log N)  ->  dominated by Stage 2:
+         O(T * N * F * log N)
+  SPACE: O(N * d) + O(T * N)  ->  O(T * N) dominates for large N
+
+OBSERVED SCALING (see runtime_scaling.png):
+  Training time grows approximately linearly with N for the dataset
+  sizes tested (500 to 5000 rows), consistent with the O(N log N) /
+  near-linear behavior expected from Random Forest's dominant term
+  when T, F, and tree depth stay roughly stable across these sizes.
+  No evidence of quadratic or worse blow-up was observed in this range.

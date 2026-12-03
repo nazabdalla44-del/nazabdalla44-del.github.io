@@ -1,0 +1,24 @@
+Gender Classification from Voice — Results Summary
+====================================================
+
+Final model: Soft-Voting Ensemble (SVM + Random Forest)
+Voting weights (SVM, RF): (2, 1)
+
+Best SVM params: {'C': 1, 'gamma': 0.01, 'kernel': 'rbf'}
+Best RF params:  {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 200}
+
+Training accuracy: 1.0000
+Test accuracy:     1.0000
+5-fold CV accuracy: 0.9988 +/- 0.0015
+ROC AUC: 1.0000
+
+Total samples used: 2000
+Number of features: 34
+
+Files included:
+- final_voting_model.pkl  : trained model (load with joblib.load)
+- scaler.pkl              : StandardScaler used on features (must be applied before predicting)
+- label_encoder.pkl       : maps 0/1 back to 'female'/'male'
+- gender_voice_features.csv : full extracted feature dataset
+- charts/                 : all visualizations generated in this notebook
+- audio_dataset/          : original audio files (re-zipped)

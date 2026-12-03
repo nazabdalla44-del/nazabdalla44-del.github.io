@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nazy — AI & Machine Learning Portfolio</title>
+<meta name="description" content="Nazy — AI/ML student from Sulaymaniyah, Kurdistan. Deep learning, computer vision, voice AI and machine learning projects.">
+<style>
+  :root{
+    --bg:#fff8fb; --card:#ffffff; --ink:#2e1a27; --muted:#7a5d6e;
+    --pink:#e0438c; --pink2:#ff8fc0; --soft:#ffe6f1; --line:#f6d3e3;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--pink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  nav{position:sticky;top:0;z-index:5;background:rgba(255,248,251,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav b{font-size:1.1rem}
+  nav .links a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem}
+  nav .links a:hover{color:var(--pink)}
+  header{padding:80px 0 60px;background:radial-gradient(1200px 400px at 80% -10%,#ffd1e6 0,transparent 60%),radial-gradient(800px 300px at 0% 0%,#ffe9f3 0,transparent 60%)}
+  .hello{display:inline-block;background:var(--soft);color:var(--pink);font-weight:700;padding:6px 14px;border-radius:99px;font-size:.85rem}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:18px 0 14px}
+  h1 span{background:linear-gradient(90deg,var(--pink),var(--pink2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 0 26px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+  .btn.main{background:var(--pink);color:#fff;box-shadow:0 8px 20px rgba(224,67,140,.28)}
+  .btn.ghost{border:2px solid var(--pink);color:var(--pink)}
+  .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
+  .stats div{font-size:.9rem;color:var(--muted)} .stats b{display:block;font-size:1.7rem;color:var(--ink)}
+  section{padding:60px 0}
+  h2{font-size:1.9rem;margin:0 0 8px} .sub{color:var(--muted);margin:0 0 30px}
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:30px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--soft);color:#a3245f;border-radius:99px;padding:5px 12px;font-size:.84rem;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(224,67,140,.14)}
+  .card img{width:100%;height:170px;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+  .card .emoji{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#ffe6f1,#fff4f9);border-bottom:1px solid var(--line)}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+  .card h3{margin:0 0 6px;font-size:1.1rem}
+  .card p{margin:0 0 12px;color:var(--muted);font-size:.93rem;flex:1}
+  .metric{font-weight:700;color:var(--pink);font-size:.9rem;margin-bottom:12px}
+  .card .chips{margin-bottom:14px}
+  .card a.code{font-weight:700;text-decoration:none}
+  .voice{background:linear-gradient(135deg,#2e1a27,#5b2346);color:#fff;border-radius:26px;padding:40px}
+  .voice h2{color:#fff} .voice p{color:#f3d6e4}
+  footer{padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+  @media(max-width:760px){.about{grid-template-columns:1fr} nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Nazy 💖</b><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#contact">Contact</a></div></div></nav>
+
+<header><div class="wrap">
+  <span class="hello">👋 Hi, I'm Nazy</span>
+  <h1>I build <span>AI that understands</span><br>images, voices & people.</h1>
+  <p>AI &amp; Machine Learning student from Sulaymaniyah, Kurdistan. I train models in Colab, then turn them into real apps people can actually use — web apps, chatbots and desktop tools.</p>
+  <a class="btn main" href="#projects">See my projects ✨</a>
+  <a class="btn ghost" id="gh-link" href="https://github.com">My GitHub</a>
+  <div class="stats">
+    <div><b>12</b>AI projects</div>
+    <div><b>5</b>deep learning models</div>
+    <div><b>94.75%</b>best CNN accuracy</div>
+    <div><b>🇮🇶</b>Kurdistan Region</div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap about">
+  <div class="box">
+    <h2>About me</h2>
+    <p>I'm in my third year of a five-year IT program at the Vocational Institute of Sulaymani (VIS), and I completed an intensive AI course at CIS. I love the full journey of a project: making or finding the data, training and testing models, fixing what breaks, and shipping something with a friendly interface.</p>
+    <p>I've worked on medical imaging, voice recognition, recommendation systems, safety prediction and computer vision. I care about building AI for <b>our</b> region — tools that work for Kurdish speakers and local needs.</p>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Skills</h3>
+    <div class="chips">
+      <span class="chip">Python</span><span class="chip">TensorFlow / Keras</span><span class="chip">CNNs</span><span class="chip">ANNs</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SVM · KNN · RF</span><span class="chip">Hybrid / ensemble models</span><span class="chip">librosa (audio)</span><span class="chip">MFCC features</span><span class="chip">YOLOv8 · OpenCV</span><span class="chip">Flask</span><span class="chip">Streamlit</span><span class="chip">tkinter</span><span class="chip">Google Colab</span><span class="chip">Flutter</span>
+    </div>
+    <h3>Languages</h3>
+    <div class="chips"><span class="chip">Kurdish (Sorani)</span><span class="chip">English</span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects 🌸</h2>
+  <p class="sub">Every project here was tested and runs. Click "View code" to see the code, models and results.</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="voice"><div class="wrap"><div class="voice">
+  <h2>🎙️ Why voice AI</h2>
+  <p>One of my favourite projects is my voice classifier: it turns raw audio into 34 acoustic features (pitch, MFCCs, spectral shape) and gets 99.9% cross-validated accuracy. Working with audio showed me how few AI tools really understand Kurdish. I want to help change that — collecting and cleaning Kurdish speech data, testing voices with native-speaker ears, and building models for Sorani and Iraqi Arabic.</p>
+</div></div></section>
+
+<section id="contact"><div class="wrap" style="text-align:center">
+  <h2>Let's work together 💌</h2>
+  <p class="sub">Open to internships, part-time work and collaborations in AI, especially voice and language AI.</p>
+  <a class="btn main" id="gh-link2" href="https://github.com">Find me on GitHub</a>
+</div></section>
+
+<footer>Made with 💖 by Nazy · Sulaymaniyah, Kurdistan</footer>
+
+<script>
+  // Work out the GitHub user + repo from the Pages address (username.github.io)
+  const user = location.hostname.endsWith("github.io") ? location.hostname.split(".")[0] : "";
+  const repoBase = user ? `https://github.com/${user}/${location.hostname}/tree/main/projects/` : "projects/";
+  if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
+
+  const projects = [
+    {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"assets/brain.jpg", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor, served by a Flask API.", tags:["CNN","Keras","Flask","Medical imaging"]},
+    {slug:"gender-voice-classifier", title:"Gender Recognition from Voice", emoji:"🎙️", metric:"99.88% cross-validated accuracy", desc:"34 acoustic features from librosa + an SVM & Random Forest soft-voting ensemble, with a drag-and-drop web app.", tags:["Audio","librosa","SVM","Random Forest"]},
+    {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"assets/airport.jpg", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests a passenger screening level, with explanations, history and PDF reports.", tags:["ANN","Keras","Flask","SQLite"]},
+    {slug:"seismicguard", title:"SeismicGuard", img:"assets/seismic.jpg", metric:"≈84% out-of-fold accuracy", desc:"Two-stage hybrid pipeline (custom KNN seismic index + Random Forest) that rates building safety after an earthquake.", tags:["Hybrid ML","Random Forest","Streamlit"]},
+    {slug:"perfume-recommender", title:"Hybrid Perfume Recommender", emoji:"🌸", metric:"5 models working together", desc:"K-Means + KNN + Random Forest + XGBoost + Decision Tree recommend a perfume from a scent quiz.", tags:["XGBoost","KNN","K-Means","Flask"]},
+    {slug:"mnist-digit-recognizer", title:"Handwritten Digit Recognizer", emoji:"✍️", metric:"Web + desktop apps", desc:"Draw a digit and a neural network guesses it, with a live network visualization in the desktop version.", tags:["Deep learning","Keras","tkinter"]},
+    {slug:"object-detection-yolo", title:"Real-Time Object Detection", emoji:"📱", metric:"80 object classes, live webcam", desc:"A phone detector with on-screen alerts and a COCO object detector for images or live camera.", tags:["YOLOv8","OpenCV","Computer vision"]},
+    {slug:"mental-health-screening", title:"Wellbeing Screening Chatbot", emoji:"💬", metric:"99% test accuracy (synthetic data)", desc:"A chat-style app using PHQ-9 / GAD-7 questions and an SVM + KNN + Decision Tree ensemble. Educational demo.", tags:["Ensemble","Flask","Chatbot"]},
+    {slug:"movie-recommender-chatbot", title:"Movie Recommender Chatbot", emoji:"🎬", metric:"TMDB dataset", desc:"A deep-learning genre model behind a friendly desktop chatbot that recommends movies.", tags:["Deep learning","NLP","tkinter"]},
+    {slug:"laptop-recommender", title:"Laptop Recommender Chatbot", emoji:"💻", metric:"5 laptop categories", desc:"A chatbot that asks 12 questions and matches you to the right kind of laptop with a Random Forest.", tags:["Random Forest","Chatbot"]},
+    {slug:"used-car-price-svr", title:"AutoSense — Used Car Prices", emoji:"🚗", metric:"Support Vector Regression", desc:"A chat app that estimates a used car's price from age, mileage, engine, brand and fuel.", tags:["SVR","Regression","tkinter"]},
+    {slug:"market-basket-knn", title:"Market Basket Classifier", emoji:"🛒", metric:"KNN with K-search", desc:"Classifies shoppers as light, medium or heavy buyers from 51 grocery products.", tags:["KNN","Data analysis"]}
+  ];
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById("grid").innerHTML = projects.map(p => `
+    <article class="card">
+      ${p.img ? `<img src="${p.img}" alt="${esc(p.title)} results chart" loading="lazy">` : `<div class="emoji">${p.emoji}</div>`}
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <div class="metric">${esc(p.metric)}</div>
+        <p>${esc(p.desc)}</p>
+        <div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        <a class="code" href="${repoBase}${p.slug}" target="_blank" rel="noopener">View code →</a>
+      </div>
+    </article>`).join("");
+</script>
+</body>
+</html>

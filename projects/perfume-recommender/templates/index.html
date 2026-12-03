@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume Recommender</title>
+<style>
+  :root { --pink:#e8559a; --soft:#fff0f6; --ink:#3b2433; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:linear-gradient(160deg,#fff5fa,#fde4ef); color:var(--ink); }
+  .wrap { max-width:760px; margin:40px auto; padding:0 18px; }
+  h1 { text-align:center; margin:0 0 6px; font-size:2rem; }
+  p.sub { text-align:center; margin:0 0 26px; opacity:.75; }
+  .card { background:#fff; border-radius:18px; box-shadow:0 10px 30px rgba(232,85,154,.15); padding:24px; margin-bottom:18px; }
+  .card h2 { margin:0 0 14px; font-size:1.1rem; color:var(--pink); }
+  .row { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  label { display:block; font-size:.85rem; font-weight:600; margin-bottom:6px; }
+  select { width:100%; padding:10px; border-radius:10px; border:1px solid #f3c2d8; background:var(--soft); font-size:.95rem; }
+  .sliders { display:grid; grid-template-columns:repeat(2,1fr); gap:12px 24px; }
+  .slider label { display:flex; justify-content:space-between; }
+  input[type=range] { width:100%; accent-color:var(--pink); }
+  button { display:block; width:100%; padding:14px; border:0; border-radius:14px; background:var(--pink); color:#fff; font-size:1.05rem; font-weight:700; cursor:pointer; }
+  button:hover { filter:brightness(1.05); }
+  .result { background:var(--soft); border:2px solid var(--pink); border-radius:18px; padding:20px; line-height:1.6; }
+  @media (max-width:600px){ .row,.sliders{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🌸 Perfume Recommender</h1>
+  <p class="sub">Hybrid KNN + Random Forest + XGBoost + Decision Tree</p>
+
+  {% if prediction_text %}
+  <div class="card result">💖 {{ prediction_text }}</div>
+  {% endif %}
+
+  <form action="/predict" method="post">
+    <div class="card">
+      <h2>About you</h2>
+      <div class="row">
+        <div>
+          <label for="age_group">Age group</label>
+          <select id="age_group" name="age_group">
+            <option>18-24</option><option>25-34</option><option>35-44</option><option>45+</option>
+          </select>
+        </div>
+        <div>
+          <label for="gender">Fragrance for</label>
+          <select id="gender" name="gender">
+            <option>Female</option><option>Male</option><option>Unisex</option>
+          </select>
+        </div>
+        <div>
+          <label for="intensity">Intensity</label>
+          <select id="intensity" name="intensity">
+            <option>Subtle</option><option selected>Moderate</option><option>Strong</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>How much do you love each scent? (1–10)</h2>
+      <div class="sliders">
+        {% for key, emoji in [('floral','🌷'),('woody','🌲'),('fresh','💧'),('spicy','🌶️'),('sweet','🍬'),('citrus','🍋'),('musky','🤍'),('green','🌿')] %}
+        <div class="slider">
+          <label for="pref_{{ key }}">{{ emoji }} {{ key|capitalize }} <span id="v_{{ key }}">5</span></label>
+          <input type="range" id="pref_{{ key }}" name="pref_{{ key }}" min="1" max="10" step="0.5" value="5"
+                 oninput="document.getElementById('v_{{ key }}').textContent=this.value">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button type="submit">Find my perfume ✨</button>
+  </form>
+</div>
+</body>
+</html>

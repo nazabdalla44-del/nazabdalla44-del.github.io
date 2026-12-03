@@ -1,0 +1,1501 @@
+Brand,Processor_Brand,Processor_Model,RAM_GB,Storage_GB,GPU,Screen_Size_Inches,Resolution,Weight_kg,Battery_Life_Hours,OS,Price_USD,Recommended_Usage
+Acer,Intel,Core i7,64,1024,NVIDIA RTX 3050,17.3,1920x1080,2.67,6,Linux,2571,Gaming
+Acer,AMD,Ryzen 7,8,1024,NVIDIA RTX 4080,15.6,3840x2160,1.92,11,Windows 11,2183,Gaming
+Acer,Intel,Core i7,64,2048,NVIDIA RTX 4070,13.3,1920x1080,1.57,13,Windows 11,2952,Gaming
+MSI,AMD,Ryzen 7,8,1024,NVIDIA RTX 3050,16.0,2560x1440,2.53,9,Linux,1909,Gaming
+ASUS,AMD,Ryzen 5,16,1024,Integrated,16.0,1920x1080,2.33,11,Windows 11,764,Business / General
+Apple,Apple,M3 Pro,8,2048,Apple GPU,15.6,3840x2160,2.38,16,macOS,1599,Creative Professional
+Razer,Intel,Core i3,32,2048,Integrated,15.6,1920x1080,2.77,11,Linux,1136,Creative Professional
+ASUS,AMD,Ryzen 5,64,512,Integrated,15.6,2880x1800,2.38,18,Linux,1241,Creative Professional
+Acer,Intel,Core i5,8,256,Integrated,17.3,1920x1080,2.56,13,Windows 11,402,Budget / Basic
+ASUS,AMD,Ryzen 5,32,256,Integrated,15.6,3840x2160,2.17,13,Linux,799,Creative Professional
+Acer,Intel,Core i3,32,256,Integrated,14.0,1920x1080,1.19,16,Windows 11,684,Creative Professional
+Razer,Intel,Core i7,16,1024,NVIDIA RTX 3060,16.0,2560x1440,2.43,5,Linux,2049,Gaming
+Acer,AMD,Ryzen 5,16,512,Integrated,13.3,2880x1800,1.18,9,Linux,603,Budget / Basic
+Razer,AMD,Ryzen 9,64,1024,NVIDIA RTX 3060,14.0,1920x1080,1.4,16,Windows 11,2851,Gaming
+ASUS,AMD,Ryzen 5,32,512,Integrated,17.3,2560x1440,2.62,6,Windows 11,742,Creative Professional
+HP,AMD,Ryzen 5,64,512,Integrated,13.3,2880x1800,1.39,17,Windows 11,1150,Creative Professional
+Dell,Intel,Core i9,16,1024,NVIDIA RTX 3050,13.3,3840x2160,1.59,18,Windows 11,2273,Gaming
+Dell,AMD,Ryzen 3,8,256,Integrated,13.3,2880x1800,1.15,12,Windows 11,462,Ultra-Portable / Student
+HP,Intel,Core i3,8,1024,Integrated,13.3,2560x1440,1.23,12,Linux,729,Ultra-Portable / Student
+Lenovo,Intel,Core i3,8,2048,Integrated,17.3,2560x1440,2.19,6,Linux,851,Business / General
+MSI,AMD,Ryzen 7,32,1024,NVIDIA RTX 4060,14.0,2880x1800,1.33,10,Windows 11,2221,Gaming
+ASUS,Intel,Core i7,64,1024,NVIDIA RTX 3060,14.0,3840x2160,1.58,11,Linux,2637,Gaming
+Dell,AMD,Ryzen 5,8,256,Integrated,17.3,2560x1440,2.61,17,Linux,434,Budget / Basic
+Razer,AMD,Ryzen 7,8,256,NVIDIA RTX 4070,16.0,3840x2160,2.78,12,Linux,1830,Gaming
+Apple,Apple,M2,32,1024,Apple GPU,15.6,2560x1440,2.37,12,macOS,1451,Creative Professional
+Razer,AMD,Ryzen 3,32,512,Integrated,14.0,2560x1440,1.43,9,Linux,883,Creative Professional
+Razer,Intel,Core i7,64,1024,AMD Radeon RX 6000,17.3,3840x2160,2.3,12,Linux,1689,Gaming
+HP,AMD,Ryzen 7,8,512,NVIDIA RTX 4070,15.6,3840x2160,2.27,14,Windows 11,1802,Gaming
+Razer,Intel,Core i5,16,1024,Integrated,15.6,1920x1080,2.56,6,Linux,768,Business / General
+Acer,Intel,Core i9,64,512,NVIDIA RTX 4080,13.3,3840x2160,1.39,16,Windows 11,2909,Gaming
+HP,AMD,Ryzen 5,16,1024,Integrated,13.3,3840x2160,1.34,18,Windows 11,667,Ultra-Portable / Student
+ASUS,Intel,Core i9,32,512,NVIDIA RTX 4070,16.0,2560x1440,2.46,13,Linux,2554,Gaming
+Dell,AMD,Ryzen 3,32,256,Integrated,17.3,3840x2160,2.54,5,Linux,618,Creative Professional
+Lenovo,AMD,Ryzen 3,16,2048,Integrated,13.3,2560x1440,1.36,7,Windows 11,975,Business / General
+ASUS,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,13.3,1920x1080,1.11,9,Windows 11,2364,Gaming
+MSI,AMD,Ryzen 3,32,2048,Integrated,17.3,2880x1800,2.26,8,Linux,1223,Creative Professional
+MSI,AMD,Ryzen 7,32,512,NVIDIA RTX 4080,16.0,2880x1800,2.66,17,Windows 11,2366,Gaming
+HP,AMD,Ryzen 7,16,512,NVIDIA RTX 3060,16.0,2560x1440,1.89,9,Linux,1969,Gaming
+MSI,Intel,Core i5,64,1024,Integrated,13.3,2560x1440,1.26,8,Linux,1351,Creative Professional
+MSI,Intel,Core i3,8,1024,Integrated,16.0,1920x1080,2.01,17,Windows 11,646,Budget / Basic
+MSI,AMD,Ryzen 3,32,1024,Integrated,16.0,2880x1800,1.96,8,Linux,905,Creative Professional
+MSI,AMD,Ryzen 9,64,256,NVIDIA RTX 4090,17.3,2560x1440,2.66,13,Linux,3089,Gaming
+ASUS,Intel,Core i7,32,1024,NVIDIA RTX 3050,17.3,1920x1080,2.01,10,Windows 11,2133,Gaming
+HP,Intel,Core i5,64,2048,Integrated,16.0,2560x1440,2.64,12,Windows 11,1597,Creative Professional
+ASUS,Intel,Core i7,8,256,NVIDIA RTX 4090,13.3,1920x1080,1.31,10,Linux,2080,Gaming
+Razer,Intel,Core i5,32,2048,Integrated,14.0,2880x1800,1.57,16,Windows 11,1258,Creative Professional
+MSI,AMD,Ryzen 5,64,1024,Integrated,13.3,2880x1800,1.6,7,Windows 11,1353,Creative Professional
+ASUS,AMD,Ryzen 5,8,2048,Integrated,16.0,2880x1800,1.9,9,Linux,906,Business / General
+Acer,Intel,Core i3,8,2048,Integrated,14.0,1920x1080,1.25,14,Linux,958,Ultra-Portable / Student
+Acer,AMD,Ryzen 9,64,512,AMD Radeon RX 6000,13.3,1920x1080,1.16,14,Linux,1856,Gaming
+Razer,Intel,Core i7,16,2048,NVIDIA RTX 3050,14.0,2880x1800,1.45,18,Linux,2161,Gaming
+Razer,Intel,Core i9,16,1024,AMD Radeon RX 6000,17.3,3840x2160,2.09,7,Windows 11,1256,Gaming
+Lenovo,Intel,Core i3,64,512,Integrated,13.3,2560x1440,1.19,14,Linux,1270,Creative Professional
+MSI,AMD,Ryzen 7,32,2048,NVIDIA RTX 4070,15.6,3840x2160,2.02,11,Windows 11,2502,Gaming
+MSI,AMD,Ryzen 7,32,256,NVIDIA RTX 4050,17.3,2560x1440,2.12,16,Linux,1894,Gaming
+HP,AMD,Ryzen 3,32,512,Integrated,15.6,2880x1800,2.21,10,Linux,756,Creative Professional
+Microsoft,Intel,Core i7,8,512,NVIDIA RTX 4090,17.3,1920x1080,1.82,8,Windows 11,2037,Gaming
+Razer,AMD,Ryzen 5,8,256,Integrated,14.0,3840x2160,1.28,5,Linux,494,Budget / Basic
+Microsoft,Intel,Core i9,8,1024,NVIDIA RTX 4080,15.6,3840x2160,2.58,18,Windows 11,2522,Gaming
+Dell,Intel,Core i5,64,2048,Integrated,16.0,1920x1080,1.9,15,Windows 11,1577,Creative Professional
+Microsoft,Intel,Core i3,32,512,Integrated,16.0,2880x1800,2.36,10,Linux,800,Creative Professional
+Dell,Intel,Core i5,8,2048,Integrated,15.6,2560x1440,2.21,11,Linux,920,Business / General
+Dell,Intel,Core i9,32,512,NVIDIA RTX 4060,15.6,2880x1800,2.42,14,Linux,2457,Gaming
+ASUS,AMD,Ryzen 9,64,1024,NVIDIA RTX 3060,15.6,2880x1800,2.41,17,Linux,2903,Gaming
+ASUS,AMD,Ryzen 7,8,512,NVIDIA RTX 3060,17.3,2560x1440,2.11,18,Linux,1704,Gaming
+ASUS,Intel,Core i5,32,512,Integrated,14.0,1920x1080,1.16,17,Windows 11,782,Creative Professional
+Acer,AMD,Ryzen 5,8,1024,Integrated,13.3,2560x1440,1.4,9,Windows 11,684,Budget / Basic
+MSI,Intel,Core i9,8,512,NVIDIA RTX 3060,17.3,2560x1440,2.76,15,Windows 11,2140,Gaming
+MSI,AMD,Ryzen 3,64,256,Integrated,13.3,3840x2160,1.59,7,Windows 11,1130,Creative Professional
+MSI,AMD,Ryzen 3,16,2048,Integrated,14.0,3840x2160,1.17,17,Linux,1013,Ultra-Portable / Student
+Dell,Intel,Core i9,32,512,NVIDIA RTX 4070,14.0,3840x2160,1.32,10,Windows 11,2558,Gaming
+Dell,AMD,Ryzen 5,32,256,Integrated,17.3,1920x1080,2.75,6,Windows 11,646,Creative Professional
+Acer,Intel,Core i7,32,256,NVIDIA RTX 4090,15.6,2560x1440,2.42,9,Linux,2239,Gaming
+ASUS,Intel,Core i9,16,1024,NVIDIA RTX 4060,17.3,2880x1800,2.5,14,Windows 11,2438,Gaming
+Razer,AMD,Ryzen 7,16,1024,NVIDIA RTX 4090,15.6,2880x1800,2.45,6,Windows 11,2301,Gaming
+Lenovo,Intel,Core i3,8,512,Integrated,14.0,2560x1440,1.21,15,Linux,594,Ultra-Portable / Student
+Razer,AMD,Ryzen 9,8,512,NVIDIA RTX 4060,15.6,1920x1080,2.18,13,Linux,2047,Gaming
+Microsoft,Intel,Core i9,32,512,NVIDIA RTX 4060,17.3,2560x1440,2.75,7,Windows 11,2493,Gaming
+Apple,Apple,M2 Max,8,1024,Apple GPU,14.0,3840x2160,1.14,7,macOS,1172,Creative Professional
+MSI,Intel,Core i7,8,256,NVIDIA RTX 3060,14.0,2560x1440,1.34,13,Windows 11,1711,Gaming
+MSI,AMD,Ryzen 3,64,256,Integrated,16.0,1920x1080,2.41,9,Windows 11,1074,Creative Professional
+HP,AMD,Ryzen 7,8,256,NVIDIA RTX 4060,17.3,2880x1800,2.66,15,Linux,1742,Gaming
+HP,AMD,Ryzen 5,32,1024,Integrated,14.0,2880x1800,1.22,5,Linux,870,Creative Professional
+Acer,Intel,Core i5,32,256,Integrated,17.3,3840x2160,2.28,6,Linux,760,Creative Professional
+Microsoft,Intel,Core i9,16,256,AMD Radeon RX 6000,16.0,2880x1800,2.67,6,Linux,1150,Gaming
+Apple,Apple,M3 Pro,32,1024,Apple GPU,14.0,3840x2160,1.19,10,macOS,1633,Creative Professional
+Razer,Intel,Core i5,32,512,Integrated,17.3,2560x1440,2.22,7,Linux,796,Creative Professional
+Dell,Intel,Core i5,16,1024,Integrated,14.0,1920x1080,1.26,16,Linux,849,Ultra-Portable / Student
+Apple,Apple,M1 Pro,16,512,Apple GPU,13.3,2880x1800,1.58,7,macOS,1300,Creative Professional
+Razer,AMD,Ryzen 5,8,1024,Integrated,15.6,3840x2160,2.74,8,Linux,618,Budget / Basic
+Dell,Intel,Core i7,8,512,NVIDIA RTX 4060,17.3,3840x2160,2.0,18,Windows 11,1852,Gaming
+Lenovo,Intel,Core i9,16,1024,NVIDIA RTX 3050,17.3,2880x1800,2.46,9,Linux,2270,Gaming
+MSI,AMD,Ryzen 3,32,256,Integrated,15.6,3840x2160,1.92,7,Windows 11,679,Creative Professional
+MSI,AMD,Ryzen 9,8,1024,NVIDIA RTX 3050,16.0,3840x2160,2.09,11,Linux,2238,Gaming
+Apple,Apple,M3,8,2048,Apple GPU,15.6,2560x1440,2.42,11,macOS,1435,Business / General
+HP,Intel,Core i7,32,2048,NVIDIA RTX 4050,14.0,2560x1440,1.18,17,Windows 11,2478,Gaming
+Apple,Apple,M2 Max,64,2048,Apple GPU,17.3,1920x1080,2.52,5,macOS,2278,Creative Professional
+Lenovo,AMD,Ryzen 9,64,2048,NVIDIA RTX 3060,17.3,1920x1080,2.39,5,Linux,3281,Gaming
+MSI,AMD,Ryzen 5,16,256,Integrated,13.3,2560x1440,1.49,10,Linux,448,Budget / Basic
+Apple,Apple,M3 Max,16,256,Apple GPU,16.0,1920x1080,2.05,5,macOS,1069,Creative Professional
+MSI,Intel,Core i5,8,512,Integrated,14.0,2560x1440,1.48,8,Windows 11,503,Budget / Basic
+Microsoft,Intel,Core i5,64,2048,Integrated,17.3,2560x1440,1.89,7,Windows 11,1609,Creative Professional
+Apple,Apple,M2,32,2048,Apple GPU,15.6,1920x1080,2.53,5,macOS,1721,Creative Professional
+MSI,AMD,Ryzen 9,32,256,NVIDIA RTX 3060,17.3,2560x1440,2.51,14,Windows 11,2393,Gaming
+Acer,Intel,Core i3,8,256,Integrated,14.0,2880x1800,1.51,7,Linux,407,Budget / Basic
+Acer,AMD,Ryzen 7,16,2048,NVIDIA RTX 3050,15.6,2560x1440,2.12,6,Linux,2272,Gaming
+MSI,AMD,Ryzen 7,8,2048,NVIDIA RTX 4070,13.3,2560x1440,1.44,14,Windows 11,2201,Gaming
+HP,AMD,Ryzen 3,64,512,Integrated,14.0,2560x1440,1.1,10,Windows 11,1162,Creative Professional
+Lenovo,Intel,Core i3,32,1024,Integrated,16.0,2560x1440,2.66,17,Windows 11,1013,Creative Professional
+HP,Intel,Core i7,32,512,AMD Radeon RX 6000,14.0,2560x1440,1.41,8,Windows 11,1108,Gaming
+MSI,Intel,Core i9,16,2048,NVIDIA RTX 4050,13.3,2880x1800,1.57,6,Linux,2402,Gaming
+ASUS,Intel,Core i7,16,512,NVIDIA RTX 4050,17.3,3840x2160,2.45,5,Linux,1722,Gaming
+ASUS,Intel,Core i3,16,2048,Integrated,16.0,3840x2160,2.06,8,Windows 11,1031,Business / General
+Lenovo,AMD,Ryzen 5,8,512,Integrated,15.6,3840x2160,2.17,14,Linux,462,Budget / Basic
+Apple,Apple,M3,8,256,Apple GPU,17.3,2560x1440,2.61,17,macOS,1041,Business / General
+ASUS,Intel,Core i7,32,1024,NVIDIA RTX 4080,17.3,1920x1080,2.54,14,Windows 11,2516,Gaming
+Apple,Apple,M1 Pro,32,1024,Apple GPU,14.0,3840x2160,1.28,15,macOS,1588,Creative Professional
+MSI,Intel,Core i3,32,1024,Integrated,13.3,2880x1800,1.4,17,Windows 11,876,Creative Professional
+HP,AMD,Ryzen 9,64,512,NVIDIA RTX 4080,15.6,2560x1440,2.55,13,Windows 11,3063,Gaming
+Dell,Intel,Core i9,32,2048,AMD Radeon RX 6000,16.0,3840x2160,2.12,13,Windows 11,1791,Gaming
+Dell,Intel,Core i5,8,2048,Integrated,15.6,2560x1440,2.79,11,Linux,949,Business / General
+MSI,Intel,Core i7,32,256,NVIDIA RTX 3050,13.3,1920x1080,1.53,5,Windows 11,1906,Gaming
+Microsoft,Intel,Core i7,8,256,NVIDIA RTX 3050,14.0,2560x1440,1.29,14,Linux,1534,Gaming
+Acer,Intel,Core i7,8,512,NVIDIA RTX 4080,14.0,2880x1800,1.5,13,Windows 11,2082,Gaming
+Razer,Intel,Core i7,32,2048,NVIDIA RTX 4090,17.3,1920x1080,2.59,14,Windows 11,2744,Gaming
+HP,AMD,Ryzen 5,8,2048,Integrated,15.6,2560x1440,2.25,13,Linux,813,Business / General
+Lenovo,Intel,Core i7,32,2048,NVIDIA RTX 4060,15.6,2880x1800,1.84,17,Linux,2593,Gaming
+Razer,Intel,Core i3,64,512,Integrated,15.6,2880x1800,2.44,18,Windows 11,1181,Creative Professional
+MSI,Intel,Core i9,8,512,NVIDIA RTX 3050,15.6,1920x1080,2.0,16,Linux,1968,Gaming
+Acer,Intel,Core i3,32,512,Integrated,15.6,3840x2160,1.97,7,Linux,802,Creative Professional
+MSI,Intel,Core i3,32,1024,Integrated,17.3,3840x2160,2.79,15,Linux,874,Creative Professional
+Lenovo,AMD,Ryzen 3,32,1024,Integrated,14.0,3840x2160,1.28,18,Windows 11,1035,Creative Professional
+MSI,AMD,Ryzen 9,64,2048,NVIDIA RTX 3060,13.3,3840x2160,1.22,17,Linux,3257,Gaming
+Microsoft,AMD,Ryzen 3,64,512,Integrated,17.3,2560x1440,1.8,9,Linux,1140,Creative Professional
+Apple,Apple,M1,32,256,Apple GPU,16.0,1920x1080,2.56,5,macOS,1259,Creative Professional
+Lenovo,AMD,Ryzen 3,64,512,Integrated,16.0,2880x1800,1.9,9,Linux,1229,Creative Professional
+Razer,Intel,Core i5,32,512,Integrated,13.3,3840x2160,1.27,15,Linux,760,Creative Professional
+Apple,Apple,M3 Max,16,1024,Apple GPU,17.3,2560x1440,2.5,7,macOS,1332,Creative Professional
+Lenovo,AMD,Ryzen 3,64,1024,Integrated,14.0,2560x1440,1.19,7,Linux,1390,Creative Professional
+Apple,Apple,M3,8,512,Apple GPU,16.0,2560x1440,2.24,12,macOS,1169,Business / General
+Apple,Apple,M1,16,1024,Apple GPU,17.3,2560x1440,2.4,15,macOS,1429,Business / General
+Dell,AMD,Ryzen 3,8,2048,Integrated,17.3,3840x2160,2.23,7,Linux,827,Business / General
+Microsoft,Intel,Core i3,16,2048,Integrated,16.0,1920x1080,2.25,7,Windows 11,1093,Business / General
+ASUS,Intel,Core i3,8,512,Integrated,15.6,3840x2160,2.15,9,Linux,559,Budget / Basic
+HP,AMD,Ryzen 9,8,1024,NVIDIA RTX 4050,16.0,2560x1440,1.95,18,Windows 11,2203,Gaming
+ASUS,Intel,Core i5,32,256,Integrated,14.0,2880x1800,1.12,18,Linux,730,Creative Professional
+HP,Intel,Core i9,16,256,NVIDIA RTX 3050,14.0,3840x2160,1.51,17,Windows 11,2098,Gaming
+Razer,Intel,Core i7,8,2048,NVIDIA RTX 3050,15.6,2560x1440,1.96,13,Windows 11,2134,Gaming
+Razer,AMD,Ryzen 3,16,256,Integrated,17.3,3840x2160,2.58,14,Windows 11,545,Budget / Basic
+HP,AMD,Ryzen 9,32,1024,AMD Radeon RX 6000,15.6,1920x1080,2.16,7,Linux,1579,Gaming
+Apple,Apple,M3,8,1024,Apple GPU,15.6,1920x1080,1.92,6,macOS,1168,Business / General
+Dell,Intel,Core i7,8,512,NVIDIA RTX 4090,14.0,3840x2160,1.22,10,Linux,2038,Gaming
+Razer,Intel,Core i7,8,512,NVIDIA RTX 3050,15.6,2560x1440,2.75,5,Windows 11,1688,Gaming
+MSI,AMD,Ryzen 9,32,2048,NVIDIA RTX 4050,13.3,2880x1800,1.56,11,Linux,2634,Gaming
+ASUS,AMD,Ryzen 3,16,2048,Integrated,13.3,3840x2160,1.15,6,Linux,1017,Business / General
+HP,Intel,Core i9,16,1024,NVIDIA RTX 4050,13.3,1920x1080,1.25,7,Windows 11,2322,Gaming
+Dell,Intel,Core i3,64,1024,Integrated,17.3,2880x1800,2.62,14,Linux,1434,Creative Professional
+Microsoft,Intel,Core i7,8,256,AMD Radeon RX 6000,14.0,2560x1440,1.3,7,Windows 11,739,Gaming
+ASUS,AMD,Ryzen 3,8,1024,Integrated,13.3,3840x2160,1.4,10,Linux,646,Budget / Basic
+Razer,AMD,Ryzen 7,32,1024,NVIDIA RTX 3050,13.3,2880x1800,1.28,14,Linux,2165,Gaming
+Razer,Intel,Core i7,8,2048,NVIDIA RTX 4060,15.6,1920x1080,2.61,12,Linux,2254,Gaming
+Dell,AMD,Ryzen 7,32,512,AMD Radeon RX 6000,15.6,2880x1800,2.74,7,Linux,1033,Gaming
+Lenovo,Intel,Core i5,16,2048,Integrated,16.0,2880x1800,2.37,14,Linux,942,Business / General
+ASUS,AMD,Ryzen 7,32,1024,NVIDIA RTX 3050,13.3,3840x2160,1.55,17,Linux,2195,Gaming
+Lenovo,Intel,Core i7,8,1024,NVIDIA RTX 3060,16.0,1920x1080,2.5,5,Linux,1917,Gaming
+Razer,AMD,Ryzen 7,16,256,NVIDIA RTX 4060,15.6,1920x1080,2.05,16,Linux,1747,Gaming
+Dell,AMD,Ryzen 3,64,1024,Integrated,15.6,2560x1440,2.48,11,Windows 11,1396,Creative Professional
+Apple,Apple,M2,64,2048,Apple GPU,16.0,2560x1440,2.45,5,macOS,2234,Creative Professional
+MSI,AMD,Ryzen 9,32,256,NVIDIA RTX 4080,14.0,2880x1800,1.3,13,Windows 11,2494,Gaming
+Acer,Intel,Core i3,32,2048,Integrated,16.0,2880x1800,1.9,14,Windows 11,1185,Creative Professional
+HP,AMD,Ryzen 9,8,2048,NVIDIA RTX 4070,14.0,1920x1080,1.36,17,Windows 11,2589,Gaming
+Razer,AMD,Ryzen 5,8,256,Integrated,17.3,2880x1800,2.45,13,Windows 11,474,Budget / Basic
+Microsoft,AMD,Ryzen 5,16,256,Integrated,13.3,2880x1800,1.44,8,Linux,420,Budget / Basic
+Razer,AMD,Ryzen 7,64,512,NVIDIA RTX 3060,16.0,2880x1800,2.52,14,Windows 11,2438,Gaming
+Razer,Intel,Core i9,16,512,NVIDIA RTX 4070,15.6,3840x2160,2.72,9,Linux,2359,Gaming
+ASUS,Intel,Core i5,64,2048,Integrated,15.6,2560x1440,2.38,10,Linux,1581,Creative Professional
+HP,AMD,Ryzen 3,16,256,Integrated,13.3,3840x2160,1.14,9,Windows 11,569,Budget / Basic
+Dell,Intel,Core i5,64,512,Integrated,13.3,1920x1080,1.23,10,Windows 11,1271,Creative Professional
+Dell,AMD,Ryzen 7,64,512,NVIDIA RTX 4060,13.3,2560x1440,1.39,16,Linux,2492,Gaming
+HP,Intel,Core i3,8,1024,Integrated,17.3,2560x1440,2.05,17,Windows 11,692,Budget / Basic
+MSI,AMD,Ryzen 7,16,512,NVIDIA RTX 3060,17.3,2880x1800,2.04,15,Windows 11,1861,Gaming
+MSI,Intel,Core i3,32,256,Integrated,16.0,2560x1440,2.03,15,Linux,616,Creative Professional
+MSI,Intel,Core i7,64,256,NVIDIA RTX 4090,14.0,3840x2160,1.56,11,Linux,2685,Gaming
+MSI,Intel,Core i5,32,512,Integrated,15.6,2880x1800,2.79,13,Linux,809,Creative Professional
+Microsoft,AMD,Ryzen 7,8,1024,NVIDIA RTX 4080,16.0,2560x1440,2.44,14,Windows 11,2250,Gaming
+HP,Intel,Core i9,32,512,NVIDIA RTX 3050,14.0,2880x1800,1.1,7,Windows 11,2238,Gaming
+HP,Intel,Core i9,64,256,NVIDIA RTX 4080,16.0,2560x1440,2.46,16,Windows 11,2804,Gaming
+Microsoft,Intel,Core i5,16,1024,Integrated,15.6,1920x1080,1.82,6,Windows 11,772,Business / General
+MSI,Intel,Core i9,16,512,NVIDIA RTX 4070,17.3,2880x1800,2.44,7,Windows 11,2376,Gaming
+HP,AMD,Ryzen 5,64,512,Integrated,13.3,3840x2160,1.39,9,Linux,1261,Creative Professional
+Razer,AMD,Ryzen 9,8,2048,NVIDIA RTX 4090,16.0,3840x2160,2.1,7,Windows 11,2808,Gaming
+Acer,AMD,Ryzen 3,64,512,Integrated,15.6,2560x1440,2.62,8,Windows 11,1275,Creative Professional
+Apple,Apple,M3 Max,8,2048,Apple GPU,13.3,2560x1440,1.58,17,macOS,1507,Creative Professional
+ASUS,AMD,Ryzen 7,8,256,NVIDIA RTX 4080,16.0,1920x1080,1.85,17,Linux,1977,Gaming
+Dell,Intel,Core i7,8,2048,NVIDIA RTX 4080,15.6,3840x2160,2.21,5,Linux,2413,Gaming
+HP,AMD,Ryzen 7,64,2048,NVIDIA RTX 3050,14.0,3840x2160,1.28,11,Windows 11,2738,Gaming
+Dell,AMD,Ryzen 3,8,512,Integrated,13.3,3840x2160,1.25,6,Linux,428,Budget / Basic
+HP,Intel,Core i7,8,256,NVIDIA RTX 4060,14.0,1920x1080,1.54,12,Windows 11,1634,Gaming
+MSI,Intel,Core i7,8,256,AMD Radeon RX 6000,16.0,2560x1440,1.94,18,Windows 11,643,Gaming
+MSI,AMD,Ryzen 7,32,512,AMD Radeon RX 6000,15.6,1920x1080,2.16,14,Linux,1181,Gaming
+Acer,Intel,Core i7,64,1024,NVIDIA RTX 4090,16.0,3840x2160,2.24,18,Windows 11,3002,Gaming
+Microsoft,Intel,Core i3,16,512,Integrated,15.6,2560x1440,2.15,13,Linux,517,Budget / Basic
+HP,Intel,Core i3,8,2048,Integrated,13.3,2560x1440,1.54,5,Windows 11,935,Business / General
+Microsoft,Intel,Core i5,16,2048,Integrated,16.0,1920x1080,2.16,8,Linux,1021,Business / General
+Dell,AMD,Ryzen 3,64,512,Integrated,16.0,2560x1440,2.79,12,Linux,1170,Creative Professional
+Apple,Apple,M1 Pro,32,1024,Apple GPU,13.3,1920x1080,1.42,9,macOS,1587,Creative Professional
+Razer,Intel,Core i7,64,2048,NVIDIA RTX 4080,17.3,2880x1800,2.37,11,Windows 11,3040,Gaming
+MSI,AMD,Ryzen 5,16,512,Integrated,16.0,1920x1080,2.3,16,Linux,534,Budget / Basic
+Apple,Apple,M1,8,256,Apple GPU,13.3,1920x1080,1.53,17,macOS,1058,Business / General
+HP,AMD,Ryzen 3,64,256,Integrated,13.3,1920x1080,1.31,8,Windows 11,1113,Creative Professional
+ASUS,AMD,Ryzen 9,32,512,NVIDIA RTX 4070,15.6,2880x1800,2.01,6,Linux,2566,Gaming
+Apple,Apple,M2,8,512,Apple GPU,16.0,3840x2160,1.88,6,macOS,1007,Business / General
+Microsoft,AMD,Ryzen 9,32,512,NVIDIA RTX 4060,13.3,1920x1080,1.58,6,Windows 11,2420,Gaming
+MSI,Intel,Core i5,64,2048,Integrated,16.0,1920x1080,2.14,16,Linux,1610,Creative Professional
+Lenovo,AMD,Ryzen 5,8,512,Integrated,15.6,2560x1440,2.07,13,Linux,593,Budget / Basic
+MSI,AMD,Ryzen 5,8,2048,Integrated,16.0,2560x1440,1.83,18,Windows 11,868,Business / General
+Acer,AMD,Ryzen 3,8,512,Integrated,14.0,2560x1440,1.35,9,Linux,428,Budget / Basic
+MSI,AMD,Ryzen 3,16,2048,Integrated,15.6,3840x2160,1.91,13,Windows 11,975,Business / General
+Apple,Apple,M1,64,256,Apple GPU,16.0,3840x2160,1.86,6,macOS,1758,Creative Professional
+Razer,AMD,Ryzen 3,16,512,Integrated,17.3,2560x1440,2.02,10,Linux,504,Budget / Basic
+HP,AMD,Ryzen 3,16,512,Integrated,17.3,3840x2160,1.85,17,Windows 11,525,Budget / Basic
+Acer,AMD,Ryzen 5,16,1024,Integrated,14.0,2560x1440,1.15,5,Windows 11,812,Business / General
+Apple,Apple,M2 Pro,8,256,Apple GPU,14.0,2560x1440,1.17,17,macOS,907,Creative Professional
+Dell,AMD,Ryzen 5,32,1024,Integrated,16.0,3840x2160,1.95,7,Windows 11,866,Creative Professional
+Dell,AMD,Ryzen 3,32,512,Integrated,17.3,3840x2160,2.75,15,Linux,777,Creative Professional
+Razer,Intel,Core i7,32,256,NVIDIA RTX 4050,17.3,1920x1080,2.53,7,Linux,1846,Gaming
+Apple,Apple,M2,8,2048,Apple GPU,16.0,1920x1080,2.69,9,macOS,1596,Business / General
+Lenovo,AMD,Ryzen 3,32,1024,Integrated,17.3,2880x1800,2.01,18,Linux,981,Creative Professional
+MSI,AMD,Ryzen 5,32,512,Integrated,13.3,3840x2160,1.44,18,Linux,824,Creative Professional
+Lenovo,Intel,Core i7,16,512,NVIDIA RTX 3060,13.3,3840x2160,1.14,9,Linux,1832,Gaming
+MSI,Intel,Core i7,64,1024,NVIDIA RTX 4050,16.0,1920x1080,1.93,16,Windows 11,2629,Gaming
+MSI,AMD,Ryzen 3,64,256,Integrated,14.0,2880x1800,1.53,9,Linux,1049,Creative Professional
+Apple,Apple,M1 Max,16,1024,Apple GPU,17.3,2560x1440,1.93,14,macOS,1443,Creative Professional
+HP,AMD,Ryzen 5,16,1024,Integrated,16.0,2880x1800,2.64,11,Linux,777,Business / General
+Microsoft,AMD,Ryzen 9,32,512,NVIDIA RTX 4060,14.0,3840x2160,1.57,14,Linux,2318,Gaming
+MSI,Intel,Core i7,8,512,NVIDIA RTX 4060,14.0,3840x2160,1.57,7,Linux,1725,Gaming
+Dell,Intel,Core i3,16,256,Integrated,16.0,1920x1080,2.52,11,Windows 11,584,Budget / Basic
+MSI,Intel,Core i5,8,256,Integrated,16.0,2880x1800,2.04,14,Linux,382,Budget / Basic
+ASUS,AMD,Ryzen 3,32,1024,Integrated,14.0,2880x1800,1.19,9,Windows 11,988,Creative Professional
+Acer,AMD,Ryzen 7,8,256,NVIDIA RTX 3060,15.6,2880x1800,1.96,17,Windows 11,1727,Gaming
+Lenovo,AMD,Ryzen 5,16,512,Integrated,14.0,3840x2160,1.48,16,Windows 11,543,Budget / Basic
+Lenovo,AMD,Ryzen 9,64,1024,AMD Radeon RX 6000,17.3,2560x1440,1.89,11,Windows 11,1928,Gaming
+Apple,Apple,M2 Max,64,256,Apple GPU,14.0,1920x1080,1.21,8,macOS,1716,Creative Professional
+Apple,Apple,M1,16,2048,Apple GPU,16.0,3840x2160,2.28,14,macOS,1546,Business / General
+Dell,Intel,Core i3,16,512,Integrated,17.3,3840x2160,1.87,18,Windows 11,570,Budget / Basic
+HP,Intel,Core i5,64,256,Integrated,13.3,2880x1800,1.5,15,Windows 11,1023,Creative Professional
+Apple,Apple,M1 Pro,32,512,Apple GPU,14.0,3840x2160,1.47,9,macOS,1491,Creative Professional
+Acer,Intel,Core i7,16,512,NVIDIA RTX 3060,16.0,3840x2160,2.0,8,Linux,1926,Gaming
+Lenovo,Intel,Core i3,64,2048,Integrated,13.3,2560x1440,1.39,7,Linux,1614,Creative Professional
+Microsoft,AMD,Ryzen 3,8,1024,Integrated,14.0,2560x1440,1.19,13,Windows 11,603,Ultra-Portable / Student
+MSI,Intel,Core i9,32,256,NVIDIA RTX 4060,15.6,2880x1800,2.56,18,Windows 11,2370,Gaming
+Dell,Intel,Core i7,16,512,NVIDIA RTX 4080,14.0,3840x2160,1.47,12,Windows 11,2170,Gaming
+HP,AMD,Ryzen 5,64,2048,Integrated,15.6,2560x1440,2.56,8,Linux,1620,Creative Professional
+Acer,AMD,Ryzen 7,8,256,AMD Radeon RX 6000,13.3,1920x1080,1.13,14,Linux,759,Gaming
+Razer,AMD,Ryzen 9,64,512,NVIDIA RTX 4080,16.0,2560x1440,2.11,15,Linux,2913,Gaming
+MSI,AMD,Ryzen 3,16,512,Integrated,15.6,2560x1440,1.86,12,Linux,527,Budget / Basic
+Razer,Intel,Core i7,8,2048,NVIDIA RTX 4070,15.6,2560x1440,2.36,9,Linux,2252,Gaming
+Acer,Intel,Core i3,8,512,Integrated,15.6,2880x1800,2.38,16,Linux,417,Budget / Basic
+HP,Intel,Core i5,32,512,Integrated,13.3,3840x2160,1.48,13,Windows 11,801,Creative Professional
+Acer,AMD,Ryzen 9,32,1024,NVIDIA RTX 4070,14.0,3840x2160,1.38,18,Linux,2621,Gaming
+HP,Intel,Core i7,64,2048,NVIDIA RTX 3050,13.3,1920x1080,1.38,17,Windows 11,2874,Gaming
+Acer,Intel,Core i7,64,512,NVIDIA RTX 3050,16.0,2560x1440,2.15,14,Windows 11,2457,Gaming
+Apple,Apple,M3,8,1024,Apple GPU,13.3,2560x1440,1.32,8,macOS,1319,Business / General
+Lenovo,AMD,Ryzen 5,16,2048,Integrated,13.3,1920x1080,1.22,7,Linux,1031,Business / General
+Dell,AMD,Ryzen 5,32,512,Integrated,14.0,2560x1440,1.53,10,Windows 11,744,Creative Professional
+ASUS,Intel,Core i9,64,2048,NVIDIA RTX 4080,13.3,2560x1440,1.49,7,Windows 11,3344,Gaming
+Dell,AMD,Ryzen 7,16,512,NVIDIA RTX 4090,17.3,2560x1440,2.17,7,Windows 11,2155,Gaming
+HP,AMD,Ryzen 7,8,512,NVIDIA RTX 3060,17.3,2880x1800,2.34,6,Windows 11,1852,Gaming
+Razer,AMD,Ryzen 9,8,2048,NVIDIA RTX 4060,14.0,3840x2160,1.56,16,Windows 11,2536,Gaming
+Dell,AMD,Ryzen 9,64,512,NVIDIA RTX 4090,16.0,2560x1440,2.36,14,Linux,3174,Gaming
+Acer,AMD,Ryzen 7,16,256,NVIDIA RTX 4060,14.0,2560x1440,1.39,18,Linux,1896,Gaming
+HP,AMD,Ryzen 7,32,2048,NVIDIA RTX 3050,13.3,2880x1800,1.51,10,Linux,2500,Gaming
+HP,AMD,Ryzen 9,64,1024,NVIDIA RTX 4050,15.6,1920x1080,2.64,11,Linux,2858,Gaming
+Microsoft,Intel,Core i7,32,512,NVIDIA RTX 3060,17.3,2560x1440,2.5,14,Linux,2199,Gaming
+ASUS,AMD,Ryzen 3,32,512,Integrated,14.0,2880x1800,1.58,16,Windows 11,773,Creative Professional
+Apple,Apple,M1 Pro,32,2048,Apple GPU,15.6,1920x1080,2.28,10,macOS,1771,Creative Professional
+Microsoft,Intel,Core i3,32,1024,Integrated,13.3,2560x1440,1.41,5,Linux,928,Creative Professional
+ASUS,AMD,Ryzen 9,32,256,NVIDIA RTX 4080,17.3,2880x1800,1.96,6,Linux,2425,Gaming
+Acer,Intel,Core i9,16,256,NVIDIA RTX 4080,15.6,1920x1080,2.45,14,Windows 11,2233,Gaming
+Razer,AMD,Ryzen 9,64,2048,NVIDIA RTX 4070,14.0,1920x1080,1.59,18,Linux,3310,Gaming
+ASUS,AMD,Ryzen 3,64,256,Integrated,13.3,2880x1800,1.47,5,Linux,1114,Creative Professional
+Microsoft,AMD,Ryzen 7,32,2048,NVIDIA RTX 3060,16.0,3840x2160,2.24,12,Windows 11,2432,Gaming
+Dell,Intel,Core i7,64,2048,NVIDIA RTX 3050,14.0,3840x2160,1.32,8,Windows 11,2785,Gaming
+Apple,Apple,M1 Pro,32,512,Apple GPU,17.3,2880x1800,2.06,18,macOS,1431,Creative Professional
+Microsoft,Intel,Core i7,64,512,AMD Radeon RX 6000,14.0,2880x1800,1.22,13,Windows 11,1584,Gaming
+ASUS,AMD,Ryzen 3,8,1024,Integrated,14.0,2880x1800,1.3,17,Windows 11,690,Ultra-Portable / Student
+Razer,AMD,Ryzen 5,32,256,Integrated,14.0,2560x1440,1.17,5,Windows 11,748,Creative Professional
+Lenovo,Intel,Core i9,16,512,NVIDIA RTX 3060,15.6,3840x2160,2.61,12,Linux,2164,Gaming
+HP,Intel,Core i7,32,2048,NVIDIA RTX 4060,13.3,1920x1080,1.22,18,Linux,2407,Gaming
+Dell,Intel,Core i9,32,512,NVIDIA RTX 4070,14.0,1920x1080,1.21,6,Windows 11,2457,Gaming
+Acer,AMD,Ryzen 5,8,2048,Integrated,16.0,2880x1800,2.41,13,Windows 11,834,Business / General
+ASUS,AMD,Ryzen 7,8,2048,NVIDIA RTX 4060,17.3,2560x1440,2.18,13,Windows 11,2103,Gaming
+Dell,Intel,Core i5,8,2048,Integrated,17.3,2880x1800,2.55,16,Linux,873,Business / General
+Acer,Intel,Core i3,64,256,Integrated,14.0,2560x1440,1.35,13,Linux,1033,Creative Professional
+ASUS,Intel,Core i5,64,1024,Integrated,17.3,2560x1440,2.76,5,Linux,1294,Creative Professional
+MSI,Intel,Core i3,16,1024,Integrated,14.0,2560x1440,1.51,16,Linux,825,Business / General
+HP,Intel,Core i5,16,512,Integrated,14.0,3840x2160,1.11,18,Windows 11,528,Ultra-Portable / Student
+MSI,AMD,Ryzen 7,16,512,NVIDIA RTX 4060,15.6,1920x1080,2.67,10,Linux,1986,Gaming
+Apple,Apple,M2 Pro,32,2048,Apple GPU,17.3,2560x1440,1.83,9,macOS,1766,Creative Professional
+Lenovo,Intel,Core i9,8,1024,NVIDIA RTX 4050,17.3,2560x1440,2.19,16,Linux,2114,Gaming
+Dell,Intel,Core i7,64,512,NVIDIA RTX 4070,14.0,3840x2160,1.57,11,Windows 11,2658,Gaming
+Acer,Intel,Core i5,32,2048,Integrated,13.3,2560x1440,1.46,8,Windows 11,1153,Creative Professional
+Microsoft,Intel,Core i3,8,512,Integrated,13.3,2560x1440,1.53,18,Linux,417,Budget / Basic
+Lenovo,AMD,Ryzen 3,8,512,Integrated,14.0,2560x1440,1.5,6,Windows 11,588,Budget / Basic
+Lenovo,AMD,Ryzen 5,8,1024,Integrated,14.0,2560x1440,1.44,7,Windows 11,635,Budget / Basic
+Apple,Apple,M3 Pro,8,1024,Apple GPU,13.3,2560x1440,1.24,12,macOS,1281,Creative Professional
+Microsoft,Intel,Core i9,16,1024,AMD Radeon RX 6000,16.0,1920x1080,2.24,15,Windows 11,1262,Gaming
+Lenovo,AMD,Ryzen 3,16,256,Integrated,13.3,2880x1800,1.51,9,Linux,485,Budget / Basic
+Razer,AMD,Ryzen 5,64,512,Integrated,14.0,2880x1800,1.43,18,Windows 11,1229,Creative Professional
+Lenovo,AMD,Ryzen 5,64,512,Integrated,16.0,1920x1080,2.25,14,Windows 11,1187,Creative Professional
+Microsoft,Intel,Core i3,64,256,Integrated,15.6,2880x1800,2.65,16,Windows 11,1017,Creative Professional
+Microsoft,AMD,Ryzen 9,8,1024,NVIDIA RTX 4050,15.6,2560x1440,2.77,13,Windows 11,2171,Gaming
+ASUS,AMD,Ryzen 3,16,1024,Integrated,17.3,1920x1080,2.05,6,Windows 11,766,Business / General
+Lenovo,AMD,Ryzen 3,16,1024,Integrated,16.0,2560x1440,2.74,18,Windows 11,753,Business / General
+Lenovo,AMD,Ryzen 7,32,512,NVIDIA RTX 4070,13.3,3840x2160,1.5,10,Windows 11,2201,Gaming
+Razer,AMD,Ryzen 5,64,512,Integrated,13.3,2560x1440,1.24,10,Linux,1227,Creative Professional
+Microsoft,Intel,Core i3,8,512,Integrated,16.0,1920x1080,2.41,16,Windows 11,525,Budget / Basic
+HP,Intel,Core i3,8,512,Integrated,13.3,1920x1080,1.25,7,Linux,454,Budget / Basic
+Acer,Intel,Core i9,8,1024,NVIDIA RTX 4060,14.0,2560x1440,1.39,9,Windows 11,2299,Gaming
+Dell,Intel,Core i3,32,512,Integrated,14.0,3840x2160,1.2,16,Windows 11,743,Creative Professional
+Microsoft,AMD,Ryzen 7,8,1024,NVIDIA RTX 4080,13.3,2560x1440,1.12,14,Windows 11,2083,Gaming
+Dell,AMD,Ryzen 5,64,256,Integrated,13.3,3840x2160,1.17,17,Windows 11,1002,Creative Professional
+Dell,AMD,Ryzen 3,32,1024,Integrated,14.0,3840x2160,1.33,17,Windows 11,1045,Creative Professional
+Dell,AMD,Ryzen 9,16,2048,NVIDIA RTX 3060,16.0,1920x1080,2.23,17,Linux,2556,Gaming
+Acer,Intel,Core i9,16,256,AMD Radeon RX 6000,17.3,3840x2160,1.97,13,Linux,1104,Gaming
+ASUS,Intel,Core i5,16,256,Integrated,14.0,2880x1800,1.18,9,Linux,425,Budget / Basic
+Microsoft,Intel,Core i7,8,512,NVIDIA RTX 4050,16.0,2880x1800,1.82,13,Linux,1695,Gaming
+MSI,AMD,Ryzen 7,8,256,NVIDIA RTX 3060,17.3,2560x1440,2.31,12,Linux,1631,Gaming
+Apple,Apple,M3,16,2048,Apple GPU,17.3,2560x1440,2.65,12,macOS,1646,Business / General
+Lenovo,AMD,Ryzen 9,32,2048,NVIDIA RTX 4080,14.0,2880x1800,1.35,15,Windows 11,2986,Gaming
+Microsoft,AMD,Ryzen 3,8,256,Integrated,14.0,2560x1440,1.16,8,Windows 11,419,Budget / Basic
+Acer,Intel,Core i3,16,1024,Integrated,13.3,3840x2160,1.39,16,Windows 11,797,Ultra-Portable / Student
+MSI,Intel,Core i7,8,2048,NVIDIA RTX 3050,13.3,2880x1800,1.37,8,Linux,2172,Gaming
+Apple,Apple,M1 Max,64,1024,Apple GPU,15.6,2880x1800,2.76,12,macOS,1982,Creative Professional
+Microsoft,AMD,Ryzen 9,8,1024,NVIDIA RTX 4050,17.3,2880x1800,1.86,8,Linux,2054,Gaming
+Microsoft,Intel,Core i7,16,256,NVIDIA RTX 4050,17.3,1920x1080,2.7,16,Windows 11,1783,Gaming
+Razer,Intel,Core i7,64,2048,NVIDIA RTX 4090,13.3,2880x1800,1.53,12,Windows 11,3201,Gaming
+ASUS,AMD,Ryzen 5,32,256,Integrated,13.3,3840x2160,1.5,15,Windows 11,752,Creative Professional
+MSI,Intel,Core i9,64,512,NVIDIA RTX 4080,17.3,1920x1080,2.55,7,Windows 11,2961,Gaming
+Apple,Apple,M1 Max,32,2048,Apple GPU,14.0,3840x2160,1.19,9,macOS,1705,Creative Professional
+Acer,Intel,Core i7,32,1024,NVIDIA RTX 4060,14.0,3840x2160,1.55,12,Windows 11,2248,Gaming
+ASUS,AMD,Ryzen 3,16,2048,Integrated,17.3,2880x1800,2.23,16,Windows 11,1081,Business / General
+Microsoft,AMD,Ryzen 9,16,2048,NVIDIA RTX 4080,17.3,3840x2160,2.58,8,Linux,2719,Gaming
+Acer,Intel,Core i7,64,2048,NVIDIA RTX 3060,16.0,1920x1080,2.48,15,Windows 11,2838,Gaming
+Dell,Intel,Core i7,64,512,NVIDIA RTX 4060,13.3,1920x1080,1.13,11,Linux,2504,Gaming
+Razer,Intel,Core i3,8,256,Integrated,16.0,2560x1440,2.41,10,Linux,374,Budget / Basic
+Acer,AMD,Ryzen 5,8,256,Integrated,17.3,3840x2160,2.01,14,Windows 11,381,Budget / Basic
+Dell,Intel,Core i3,16,1024,Integrated,15.6,1920x1080,2.63,10,Linux,685,Budget / Basic
+Acer,AMD,Ryzen 3,64,1024,Integrated,17.3,2560x1440,2.74,16,Windows 11,1352,Creative Professional
+HP,AMD,Ryzen 5,32,1024,Integrated,17.3,1920x1080,2.56,5,Linux,983,Creative Professional
+Razer,AMD,Ryzen 9,64,256,NVIDIA RTX 4090,14.0,2560x1440,1.55,7,Linux,2930,Gaming
+Apple,Apple,M3 Pro,16,512,Apple GPU,13.3,1920x1080,1.13,6,macOS,1161,Creative Professional
+Dell,AMD,Ryzen 3,8,2048,Integrated,13.3,2880x1800,1.41,12,Windows 11,995,Business / General
+Lenovo,Intel,Core i3,16,512,Integrated,17.3,3840x2160,2.32,11,Windows 11,612,Budget / Basic
+Lenovo,Intel,Core i3,16,256,Integrated,17.3,3840x2160,2.1,14,Windows 11,438,Budget / Basic
+Lenovo,AMD,Ryzen 5,8,256,Integrated,14.0,3840x2160,1.23,7,Linux,369,Budget / Basic
+Razer,AMD,Ryzen 3,64,256,Integrated,17.3,2560x1440,1.81,10,Linux,1102,Creative Professional
+Acer,AMD,Ryzen 7,64,1024,NVIDIA RTX 3060,15.6,2560x1440,2.44,13,Windows 11,2629,Gaming
+Acer,AMD,Ryzen 5,16,2048,Integrated,17.3,2880x1800,2.51,11,Linux,1079,Business / General
+Acer,AMD,Ryzen 9,16,2048,NVIDIA RTX 4060,14.0,3840x2160,1.31,10,Windows 11,2605,Gaming
+Microsoft,AMD,Ryzen 7,8,1024,NVIDIA RTX 4080,16.0,2560x1440,2.3,8,Windows 11,2050,Gaming
+MSI,AMD,Ryzen 5,64,256,Integrated,13.3,2880x1800,1.34,11,Windows 11,1036,Creative Professional
+Lenovo,Intel,Core i3,8,256,Integrated,15.6,1920x1080,2.43,12,Linux,435,Budget / Basic
+Razer,Intel,Core i9,8,1024,NVIDIA RTX 3050,15.6,1920x1080,2.38,6,Linux,2198,Gaming
+Microsoft,AMD,Ryzen 7,16,2048,NVIDIA RTX 3060,14.0,3840x2160,1.36,10,Linux,2388,Gaming
+Microsoft,AMD,Ryzen 3,64,512,Integrated,17.3,1920x1080,2.03,11,Windows 11,1132,Creative Professional
+MSI,Intel,Core i9,32,256,NVIDIA RTX 4070,17.3,2560x1440,2.79,16,Windows 11,2484,Gaming
+Razer,Intel,Core i3,32,256,Integrated,15.6,2560x1440,2.58,13,Linux,654,Creative Professional
+Acer,AMD,Ryzen 5,64,2048,Integrated,13.3,1920x1080,1.2,14,Linux,1638,Creative Professional
+Lenovo,AMD,Ryzen 9,16,1024,NVIDIA RTX 4060,13.3,3840x2160,1.52,13,Windows 11,2347,Gaming
+Apple,Apple,M3 Pro,64,256,Apple GPU,14.0,2880x1800,1.27,8,macOS,1782,Creative Professional
+ASUS,Intel,Core i7,64,512,NVIDIA RTX 4060,15.6,3840x2160,2.53,5,Windows 11,2593,Gaming
+HP,Intel,Core i5,8,256,Integrated,16.0,3840x2160,1.88,9,Linux,484,Budget / Basic
+Lenovo,Intel,Core i5,8,512,Integrated,15.6,2880x1800,2.04,18,Windows 11,597,Budget / Basic
+Lenovo,AMD,Ryzen 7,8,512,NVIDIA RTX 4080,16.0,2560x1440,2.58,12,Linux,1950,Gaming
+Razer,Intel,Core i7,64,512,NVIDIA RTX 3060,13.3,2880x1800,1.38,13,Linux,2522,Gaming
+Lenovo,Intel,Core i9,64,1024,NVIDIA RTX 4090,13.3,2560x1440,1.32,11,Linux,3244,Gaming
+Dell,AMD,Ryzen 5,64,512,Integrated,14.0,3840x2160,1.52,15,Linux,1138,Creative Professional
+HP,Intel,Core i3,32,256,Integrated,15.6,3840x2160,2.62,6,Windows 11,716,Creative Professional
+Razer,Intel,Core i5,16,512,Integrated,14.0,2880x1800,1.35,5,Linux,606,Budget / Basic
+HP,Intel,Core i9,32,2048,NVIDIA RTX 3060,16.0,3840x2160,2.21,11,Windows 11,2711,Gaming
+Lenovo,Intel,Core i3,32,512,Integrated,15.6,3840x2160,2.28,7,Linux,750,Creative Professional
+MSI,AMD,Ryzen 9,32,256,NVIDIA RTX 4090,15.6,1920x1080,2.68,14,Windows 11,2506,Gaming
+Razer,AMD,Ryzen 7,64,2048,NVIDIA RTX 4070,17.3,2560x1440,2.73,5,Windows 11,3083,Gaming
+Dell,Intel,Core i7,16,1024,NVIDIA RTX 4080,15.6,3840x2160,2.33,10,Windows 11,2259,Gaming
+Acer,Intel,Core i5,64,2048,Integrated,15.6,2880x1800,2.27,18,Windows 11,1590,Creative Professional
+Dell,Intel,Core i5,16,2048,Integrated,14.0,3840x2160,1.25,16,Linux,1012,Ultra-Portable / Student
+Acer,Intel,Core i7,32,512,NVIDIA RTX 4070,16.0,2560x1440,2.43,11,Windows 11,2207,Gaming
+ASUS,Intel,Core i5,16,2048,Integrated,16.0,2560x1440,1.93,5,Windows 11,1080,Business / General
+HP,Intel,Core i3,8,1024,Integrated,14.0,3840x2160,1.58,17,Linux,625,Budget / Basic
+MSI,Intel,Core i5,16,2048,Integrated,14.0,2880x1800,1.21,5,Windows 11,1079,Business / General
+Lenovo,AMD,Ryzen 3,32,512,Integrated,17.3,2880x1800,2.48,7,Linux,869,Creative Professional
+Razer,AMD,Ryzen 7,32,512,NVIDIA RTX 3050,16.0,1920x1080,1.92,17,Linux,1906,Gaming
+Acer,Intel,Core i5,16,256,Integrated,15.6,3840x2160,2.46,13,Windows 11,522,Budget / Basic
+Apple,Apple,M2 Pro,32,512,Apple GPU,13.3,2880x1800,1.35,17,macOS,1497,Creative Professional
+Razer,Intel,Core i7,8,2048,NVIDIA RTX 4090,14.0,2560x1440,1.34,15,Windows 11,2443,Gaming
+MSI,AMD,Ryzen 9,16,256,NVIDIA RTX 4080,14.0,2560x1440,1.2,14,Windows 11,2338,Gaming
+MSI,AMD,Ryzen 9,64,2048,NVIDIA RTX 4070,15.6,3840x2160,2.57,12,Linux,3360,Gaming
+Apple,Apple,M1,16,512,Apple GPU,14.0,2560x1440,1.28,6,macOS,1153,Business / General
+ASUS,AMD,Ryzen 9,16,1024,NVIDIA RTX 3050,17.3,2560x1440,2.32,11,Linux,2171,Gaming
+ASUS,Intel,Core i7,8,1024,NVIDIA RTX 4080,14.0,2560x1440,1.25,10,Linux,2102,Gaming
+HP,Intel,Core i3,32,1024,Integrated,16.0,2880x1800,1.85,9,Windows 11,977,Creative Professional
+HP,AMD,Ryzen 7,16,512,AMD Radeon RX 6000,13.3,2560x1440,1.25,12,Linux,819,Gaming
+ASUS,Intel,Core i7,16,2048,NVIDIA RTX 4070,16.0,1920x1080,1.87,11,Windows 11,2457,Gaming
+ASUS,Intel,Core i7,16,256,NVIDIA RTX 3050,15.6,2560x1440,2.26,7,Windows 11,1794,Gaming
+Razer,AMD,Ryzen 7,16,1024,NVIDIA RTX 4080,17.3,1920x1080,2.12,13,Linux,2178,Gaming
+Razer,Intel,Core i5,64,2048,Integrated,15.6,2880x1800,2.0,17,Windows 11,1677,Creative Professional
+Lenovo,Intel,Core i3,8,1024,Integrated,13.3,2560x1440,1.27,10,Linux,625,Budget / Basic
+HP,Intel,Core i3,64,512,Integrated,17.3,2880x1800,2.62,10,Windows 11,1207,Creative Professional
+HP,Intel,Core i7,32,1024,NVIDIA RTX 4060,15.6,3840x2160,1.98,15,Windows 11,2283,Gaming
+Apple,Apple,M1 Pro,8,2048,Apple GPU,14.0,1920x1080,1.34,18,macOS,1430,Creative Professional
+Razer,AMD,Ryzen 9,8,2048,NVIDIA RTX 4090,17.3,2560x1440,2.33,8,Linux,2817,Gaming
+Lenovo,Intel,Core i5,64,1024,Integrated,14.0,1920x1080,1.45,18,Windows 11,1283,Creative Professional
+Acer,AMD,Ryzen 5,32,1024,Integrated,13.3,1920x1080,1.57,11,Linux,1007,Creative Professional
+HP,Intel,Core i7,32,512,NVIDIA RTX 3050,17.3,2880x1800,1.88,12,Linux,2042,Gaming
+MSI,AMD,Ryzen 5,32,1024,Integrated,14.0,3840x2160,1.19,9,Linux,870,Creative Professional
+Dell,Intel,Core i3,32,2048,Integrated,16.0,2560x1440,2.24,5,Linux,1183,Creative Professional
+ASUS,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,16.0,2560x1440,1.85,9,Linux,2253,Gaming
+Acer,Intel,Core i5,16,256,Integrated,15.6,3840x2160,1.83,14,Linux,440,Budget / Basic
+Dell,AMD,Ryzen 5,8,1024,Integrated,13.3,2560x1440,1.57,5,Linux,577,Budget / Basic
+Acer,AMD,Ryzen 3,16,512,Integrated,16.0,2560x1440,2.35,13,Linux,547,Budget / Basic
+Acer,AMD,Ryzen 7,16,2048,AMD Radeon RX 6000,13.3,1920x1080,1.51,17,Windows 11,1240,Gaming
+Dell,AMD,Ryzen 7,64,2048,NVIDIA RTX 3060,13.3,2560x1440,1.5,10,Windows 11,2883,Gaming
+Microsoft,Intel,Core i7,8,256,NVIDIA RTX 4090,15.6,3840x2160,2.02,16,Windows 11,2077,Gaming
+Apple,Apple,M1 Max,8,512,Apple GPU,16.0,1920x1080,2.43,8,macOS,1152,Creative Professional
+ASUS,AMD,Ryzen 7,64,2048,NVIDIA RTX 4070,14.0,2880x1800,1.43,7,Linux,2938,Gaming
+Acer,Intel,Core i7,16,1024,NVIDIA RTX 3050,15.6,2560x1440,1.96,9,Windows 11,1978,Gaming
+Dell,AMD,Ryzen 3,32,2048,Integrated,14.0,3840x2160,1.21,14,Linux,1266,Creative Professional
+Apple,Apple,M3 Max,16,2048,Apple GPU,16.0,2560x1440,2.59,14,macOS,1525,Creative Professional
+Razer,AMD,Ryzen 5,64,256,Integrated,14.0,1920x1080,1.53,11,Windows 11,1128,Creative Professional
+Razer,Intel,Core i5,8,2048,Integrated,17.3,3840x2160,2.33,9,Linux,862,Business / General
+Acer,AMD,Ryzen 3,16,2048,Integrated,14.0,2560x1440,1.48,5,Linux,925,Business / General
+Apple,Apple,M1,32,256,Apple GPU,15.6,2880x1800,1.91,6,macOS,1392,Creative Professional
+Microsoft,Intel,Core i5,32,256,Integrated,13.3,2560x1440,1.24,7,Windows 11,743,Creative Professional
+HP,AMD,Ryzen 9,16,512,NVIDIA RTX 3060,16.0,1920x1080,2.67,11,Windows 11,2236,Gaming
+HP,Intel,Core i3,64,1024,Integrated,17.3,3840x2160,2.17,12,Linux,1329,Creative Professional
+Dell,AMD,Ryzen 3,16,256,Integrated,16.0,2560x1440,1.91,16,Windows 11,562,Budget / Basic
+ASUS,Intel,Core i5,8,256,Integrated,17.3,3840x2160,1.96,6,Windows 11,372,Budget / Basic
+MSI,Intel,Core i3,8,2048,Integrated,14.0,1920x1080,1.27,6,Linux,965,Business / General
+ASUS,AMD,Ryzen 7,16,1024,NVIDIA RTX 3050,13.3,3840x2160,1.42,15,Windows 11,2043,Gaming
+Dell,AMD,Ryzen 7,16,2048,NVIDIA RTX 4060,14.0,2560x1440,1.16,9,Windows 11,2220,Gaming
+Microsoft,Intel,Core i7,64,512,NVIDIA RTX 4050,13.3,2560x1440,1.18,15,Windows 11,2474,Gaming
+Acer,Intel,Core i3,64,256,Integrated,14.0,1920x1080,1.39,17,Linux,1007,Creative Professional
+Apple,Apple,M2 Pro,32,2048,Apple GPU,13.3,3840x2160,1.42,9,macOS,1877,Creative Professional
+Microsoft,AMD,Ryzen 7,32,512,AMD Radeon RX 6000,13.3,3840x2160,1.15,16,Linux,1020,Gaming
+Lenovo,Intel,Core i3,32,512,Integrated,15.6,3840x2160,2.11,10,Windows 11,796,Creative Professional
+Lenovo,Intel,Core i9,32,2048,NVIDIA RTX 3060,17.3,2880x1800,2.46,10,Linux,2790,Gaming
+ASUS,Intel,Core i5,16,256,Integrated,14.0,1920x1080,1.25,9,Windows 11,503,Budget / Basic
+Razer,AMD,Ryzen 3,64,512,Integrated,14.0,1920x1080,1.17,9,Windows 11,1159,Creative Professional
+Razer,AMD,Ryzen 3,8,1024,Integrated,15.6,3840x2160,2.11,7,Windows 11,638,Budget / Basic
+Microsoft,AMD,Ryzen 5,8,2048,Integrated,16.0,2560x1440,2.74,18,Linux,814,Business / General
+Dell,AMD,Ryzen 3,16,2048,Integrated,17.3,2880x1800,1.85,7,Linux,965,Business / General
+Razer,AMD,Ryzen 5,16,512,Integrated,16.0,2880x1800,2.05,8,Linux,515,Budget / Basic
+ASUS,Intel,Core i5,8,512,Integrated,14.0,1920x1080,1.25,8,Windows 11,589,Budget / Basic
+Dell,AMD,Ryzen 7,32,256,AMD Radeon RX 6000,13.3,1920x1080,1.15,11,Windows 11,1026,Gaming
+Microsoft,AMD,Ryzen 5,8,256,Integrated,13.3,3840x2160,1.34,10,Linux,380,Budget / Basic
+Apple,Apple,M2 Pro,32,1024,Apple GPU,14.0,2560x1440,1.59,11,macOS,1490,Creative Professional
+Razer,Intel,Core i3,64,256,Integrated,16.0,3840x2160,2.15,14,Linux,1076,Creative Professional
+Acer,AMD,Ryzen 3,16,512,Integrated,13.3,2560x1440,1.43,6,Linux,589,Budget / Basic
+Apple,Apple,M3,32,256,Apple GPU,16.0,2880x1800,1.99,18,macOS,1233,Creative Professional
+Dell,Intel,Core i9,8,512,NVIDIA RTX 4070,14.0,1920x1080,1.24,18,Linux,2191,Gaming
+Razer,Intel,Core i3,64,1024,Integrated,16.0,2880x1800,2.09,13,Windows 11,1320,Creative Professional
+Lenovo,AMD,Ryzen 5,32,512,Integrated,15.6,2880x1800,2.61,17,Linux,705,Creative Professional
+Apple,Apple,M2,16,1024,Apple GPU,13.3,3840x2160,1.52,6,macOS,1354,Business / General
+HP,AMD,Ryzen 7,64,256,NVIDIA RTX 4070,16.0,3840x2160,2.27,5,Linux,2559,Gaming
+ASUS,Intel,Core i7,16,512,NVIDIA RTX 4080,16.0,1920x1080,2.21,16,Windows 11,2009,Gaming
+Lenovo,Intel,Core i7,16,512,NVIDIA RTX 3060,16.0,2880x1800,2.46,5,Windows 11,1882,Gaming
+Lenovo,Intel,Core i7,16,256,NVIDIA RTX 4090,16.0,1920x1080,2.4,6,Linux,2101,Gaming
+Lenovo,Intel,Core i5,64,1024,Integrated,13.3,3840x2160,1.2,5,Linux,1288,Creative Professional
+MSI,AMD,Ryzen 9,64,2048,NVIDIA RTX 4090,14.0,3840x2160,1.4,15,Windows 11,3485,Gaming
+ASUS,AMD,Ryzen 5,32,256,Integrated,15.6,3840x2160,2.24,9,Linux,788,Creative Professional
+Dell,AMD,Ryzen 5,16,2048,Integrated,16.0,2880x1800,2.23,13,Linux,922,Business / General
+MSI,AMD,Ryzen 5,32,256,Integrated,17.3,2560x1440,2.1,15,Linux,601,Creative Professional
+Lenovo,AMD,Ryzen 9,16,512,AMD Radeon RX 6000,17.3,1920x1080,2.0,5,Linux,1285,Gaming
+Lenovo,Intel,Core i9,16,2048,NVIDIA RTX 4070,15.6,2880x1800,2.41,18,Windows 11,2724,Gaming
+Apple,Apple,M3 Max,16,2048,Apple GPU,17.3,1920x1080,2.6,5,macOS,1589,Creative Professional
+Razer,AMD,Ryzen 3,16,1024,Integrated,17.3,3840x2160,2.24,16,Linux,812,Business / General
+Dell,AMD,Ryzen 7,32,512,NVIDIA RTX 3060,13.3,3840x2160,1.41,13,Linux,2102,Gaming
+MSI,AMD,Ryzen 5,16,1024,Integrated,15.6,1920x1080,2.77,8,Windows 11,833,Business / General
+MSI,Intel,Core i5,8,1024,Integrated,15.6,1920x1080,2.28,9,Linux,596,Budget / Basic
+MSI,AMD,Ryzen 7,64,2048,NVIDIA RTX 3050,14.0,2560x1440,1.13,11,Linux,2867,Gaming
+Microsoft,Intel,Core i5,16,256,Integrated,16.0,3840x2160,2.19,10,Windows 11,510,Budget / Basic
+Razer,Intel,Core i5,16,256,Integrated,16.0,2880x1800,2.69,15,Windows 11,572,Budget / Basic
+Microsoft,AMD,Ryzen 3,64,256,Integrated,13.3,3840x2160,1.31,17,Linux,1117,Creative Professional
+ASUS,Intel,Core i3,64,1024,Integrated,14.0,2560x1440,1.52,8,Windows 11,1313,Creative Professional
+HP,AMD,Ryzen 5,32,1024,Integrated,13.3,2560x1440,1.35,5,Linux,960,Creative Professional
+ASUS,AMD,Ryzen 7,32,256,AMD Radeon RX 6000,15.6,3840x2160,2.22,9,Linux,978,Gaming
+Lenovo,AMD,Ryzen 7,8,1024,AMD Radeon RX 6000,16.0,2560x1440,2.16,12,Windows 11,893,Gaming
+Dell,AMD,Ryzen 9,32,256,NVIDIA RTX 3050,15.6,3840x2160,2.65,9,Linux,2116,Gaming
+Lenovo,AMD,Ryzen 5,16,512,Integrated,15.6,2880x1800,2.06,9,Windows 11,588,Budget / Basic
+Razer,AMD,Ryzen 3,16,1024,Integrated,15.6,2560x1440,2.5,13,Linux,824,Business / General
+Acer,Intel,Core i3,64,1024,Integrated,15.6,2880x1800,2.69,17,Linux,1259,Creative Professional
+MSI,Intel,Core i9,32,2048,NVIDIA RTX 4090,13.3,2560x1440,1.29,12,Windows 11,3168,Gaming
+ASUS,AMD,Ryzen 7,32,256,NVIDIA RTX 4050,17.3,3840x2160,2.04,14,Linux,1933,Gaming
+Acer,Intel,Core i3,16,1024,Integrated,16.0,1920x1080,2.69,6,Windows 11,765,Business / General
+Microsoft,Intel,Core i5,16,2048,Integrated,15.6,3840x2160,2.69,5,Windows 11,996,Business / General
+Apple,Apple,M3 Pro,8,1024,Apple GPU,17.3,1920x1080,2.05,8,macOS,1255,Creative Professional
+MSI,AMD,Ryzen 5,32,1024,Integrated,16.0,1920x1080,1.96,16,Linux,952,Creative Professional
+HP,Intel,Core i3,8,2048,Integrated,13.3,2560x1440,1.35,17,Windows 11,909,Ultra-Portable / Student
+Lenovo,Intel,Core i7,32,2048,NVIDIA RTX 3050,16.0,2880x1800,1.84,11,Windows 11,2328,Gaming
+HP,AMD,Ryzen 9,32,256,NVIDIA RTX 3050,15.6,2880x1800,2.51,14,Windows 11,2191,Gaming
+Lenovo,Intel,Core i3,64,256,Integrated,17.3,1920x1080,1.86,7,Windows 11,1072,Creative Professional
+Microsoft,Intel,Core i7,64,256,NVIDIA RTX 4080,14.0,3840x2160,1.39,13,Windows 11,2508,Gaming
+MSI,AMD,Ryzen 3,32,1024,Integrated,17.3,2880x1800,2.23,10,Linux,1041,Creative Professional
+ASUS,AMD,Ryzen 3,8,256,Integrated,17.3,3840x2160,2.76,13,Linux,391,Budget / Basic
+Microsoft,AMD,Ryzen 9,64,256,NVIDIA RTX 4080,15.6,1920x1080,2.43,17,Windows 11,2858,Gaming
+HP,Intel,Core i7,16,512,NVIDIA RTX 4050,16.0,2560x1440,1.91,14,Linux,1761,Gaming
+Razer,Intel,Core i9,32,2048,NVIDIA RTX 4080,17.3,3840x2160,2.5,16,Linux,3088,Gaming
+Apple,Apple,M3,8,1024,Apple GPU,17.3,3840x2160,2.33,15,macOS,1200,Business / General
+Acer,AMD,Ryzen 5,32,256,Integrated,13.3,1920x1080,1.28,5,Windows 11,650,Creative Professional
+Dell,AMD,Ryzen 5,64,256,Integrated,17.3,2560x1440,2.18,6,Windows 11,1079,Creative Professional
+MSI,Intel,Core i3,64,1024,Integrated,17.3,2880x1800,2.75,12,Windows 11,1327,Creative Professional
+Microsoft,AMD,Ryzen 5,32,2048,Integrated,14.0,3840x2160,1.17,5,Linux,1136,Creative Professional
+Razer,AMD,Ryzen 3,16,1024,Integrated,14.0,1920x1080,1.44,9,Windows 11,700,Business / General
+Apple,Apple,M2 Max,32,256,Apple GPU,16.0,1920x1080,2.62,14,macOS,1352,Creative Professional
+HP,Intel,Core i5,8,2048,Integrated,13.3,3840x2160,1.53,15,Windows 11,815,Business / General
+Lenovo,Intel,Core i3,8,512,Integrated,17.3,2560x1440,1.92,7,Windows 11,433,Budget / Basic
+ASUS,AMD,Ryzen 3,16,2048,Integrated,15.6,2880x1800,2.49,12,Linux,967,Business / General
+Microsoft,Intel,Core i9,32,512,AMD Radeon RX 6000,14.0,3840x2160,1.2,12,Linux,1329,Gaming
+Lenovo,Intel,Core i9,16,2048,NVIDIA RTX 4060,15.6,1920x1080,2.31,10,Linux,2511,Gaming
+MSI,Intel,Core i9,64,1024,NVIDIA RTX 3050,13.3,3840x2160,1.45,6,Linux,2807,Gaming
+Dell,Intel,Core i3,32,2048,Integrated,14.0,2880x1800,1.17,15,Linux,1235,Creative Professional
+Dell,AMD,Ryzen 9,16,1024,AMD Radeon RX 6000,16.0,2560x1440,2.1,7,Windows 11,1328,Gaming
+HP,Intel,Core i9,32,256,NVIDIA RTX 4070,14.0,2880x1800,1.21,8,Linux,2405,Gaming
+MSI,Intel,Core i7,64,2048,AMD Radeon RX 6000,15.6,2880x1800,2.13,7,Linux,1883,Gaming
+Dell,Intel,Core i7,32,512,NVIDIA RTX 3060,13.3,2560x1440,1.2,7,Windows 11,2178,Gaming
+Razer,Intel,Core i5,32,1024,Integrated,13.3,2880x1800,1.1,11,Windows 11,938,Creative Professional
+Apple,Apple,M2,8,512,Apple GPU,15.6,2880x1800,2.28,13,macOS,1187,Business / General
+Apple,Apple,M3 Pro,64,2048,Apple GPU,17.3,3840x2160,2.55,16,macOS,2145,Creative Professional
+Microsoft,Intel,Core i5,8,2048,Integrated,17.3,2560x1440,2.42,5,Windows 11,940,Business / General
+MSI,AMD,Ryzen 7,8,1024,NVIDIA RTX 3060,15.6,2560x1440,2.45,13,Windows 11,1928,Gaming
+MSI,AMD,Ryzen 5,16,512,Integrated,13.3,3840x2160,1.51,17,Linux,656,Budget / Basic
+Lenovo,Intel,Core i3,64,2048,Integrated,13.3,2560x1440,1.42,5,Linux,1603,Creative Professional
+ASUS,Intel,Core i3,8,1024,Integrated,17.3,2560x1440,1.81,5,Windows 11,651,Budget / Basic
+Razer,Intel,Core i3,32,2048,Integrated,13.3,2560x1440,1.42,12,Linux,1212,Creative Professional
+Dell,Intel,Core i9,16,2048,NVIDIA RTX 4070,16.0,3840x2160,2.1,13,Linux,2710,Gaming
+Razer,AMD,Ryzen 3,32,1024,Integrated,15.6,2560x1440,2.41,6,Windows 11,1022,Creative Professional
+Acer,Intel,Core i7,8,512,NVIDIA RTX 3060,14.0,1920x1080,1.43,10,Linux,1860,Gaming
+HP,Intel,Core i9,8,1024,NVIDIA RTX 4070,16.0,2880x1800,2.43,7,Linux,2312,Gaming
+Razer,Intel,Core i5,16,256,Integrated,15.6,2560x1440,1.84,14,Windows 11,599,Budget / Basic
+Apple,Apple,M1 Max,64,2048,Apple GPU,16.0,3840x2160,2.4,9,macOS,2150,Creative Professional
+Dell,Intel,Core i9,8,2048,NVIDIA RTX 3060,16.0,3840x2160,2.63,16,Windows 11,2534,Gaming
+Razer,AMD,Ryzen 3,64,1024,Integrated,17.3,1920x1080,2.28,18,Windows 11,1334,Creative Professional
+MSI,Intel,Core i5,32,512,Integrated,14.0,3840x2160,1.11,12,Linux,740,Creative Professional
+Dell,AMD,Ryzen 3,8,256,Integrated,17.3,2880x1800,2.19,17,Windows 11,406,Budget / Basic
+Razer,AMD,Ryzen 7,8,1024,NVIDIA RTX 4060,16.0,2560x1440,2.34,6,Windows 11,2021,Gaming
+ASUS,Intel,Core i3,32,256,Integrated,14.0,2560x1440,1.24,6,Windows 11,643,Creative Professional
+ASUS,Intel,Core i5,16,512,Integrated,16.0,2880x1800,2.12,12,Windows 11,520,Budget / Basic
+MSI,AMD,Ryzen 9,8,256,AMD Radeon RX 6000,17.3,2880x1800,2.2,9,Linux,1085,Gaming
+HP,AMD,Ryzen 7,8,256,NVIDIA RTX 3060,14.0,3840x2160,1.55,5,Windows 11,1712,Gaming
+Microsoft,AMD,Ryzen 3,32,2048,Integrated,14.0,2880x1800,1.16,18,Windows 11,1199,Creative Professional
+Microsoft,Intel,Core i7,16,1024,NVIDIA RTX 4080,15.6,2560x1440,2.42,7,Linux,2284,Gaming
+ASUS,AMD,Ryzen 3,32,256,Integrated,13.3,1920x1080,1.48,8,Linux,692,Creative Professional
+Acer,Intel,Core i5,32,256,Integrated,16.0,1920x1080,2.61,8,Windows 11,653,Creative Professional
+Acer,Intel,Core i5,16,2048,Integrated,17.3,2880x1800,2.07,13,Linux,1077,Business / General
+HP,Intel,Core i7,64,512,NVIDIA RTX 4090,14.0,2560x1440,1.56,8,Linux,2828,Gaming
+Microsoft,AMD,Ryzen 7,32,512,NVIDIA RTX 4090,13.3,3840x2160,1.4,12,Windows 11,2465,Gaming
+Lenovo,AMD,Ryzen 9,8,512,AMD Radeon RX 6000,14.0,3840x2160,1.34,11,Linux,1032,Gaming
+Microsoft,AMD,Ryzen 3,64,1024,Integrated,13.3,2560x1440,1.38,8,Windows 11,1269,Creative Professional
+Microsoft,Intel,Core i7,64,256,NVIDIA RTX 3050,17.3,2880x1800,2.77,16,Windows 11,2272,Gaming
+Dell,Intel,Core i9,64,2048,NVIDIA RTX 4070,17.3,2560x1440,2.3,8,Linux,3252,Gaming
+Acer,Intel,Core i7,8,2048,NVIDIA RTX 4050,13.3,1920x1080,1.42,8,Windows 11,2157,Gaming
+Dell,AMD,Ryzen 7,64,2048,NVIDIA RTX 4080,13.3,2880x1800,1.31,9,Windows 11,3070,Gaming
+Microsoft,AMD,Ryzen 3,64,1024,Integrated,14.0,3840x2160,1.19,16,Linux,1279,Creative Professional
+Acer,Intel,Core i5,64,512,Integrated,17.3,3840x2160,2.34,7,Linux,1284,Creative Professional
+Acer,Intel,Core i7,64,2048,NVIDIA RTX 4050,16.0,3840x2160,1.9,9,Linux,2882,Gaming
+ASUS,Intel,Core i5,16,256,Integrated,13.3,1920x1080,1.54,13,Windows 11,596,Budget / Basic
+MSI,AMD,Ryzen 3,32,512,Integrated,16.0,1920x1080,2.66,10,Windows 11,831,Creative Professional
+Razer,Intel,Core i5,64,1024,Integrated,13.3,2880x1800,1.32,14,Linux,1257,Creative Professional
+Dell,Intel,Core i3,64,2048,Integrated,14.0,2880x1800,1.13,8,Linux,1599,Creative Professional
+MSI,AMD,Ryzen 5,16,2048,Integrated,17.3,2560x1440,2.02,11,Windows 11,973,Business / General
+Razer,Intel,Core i9,8,2048,NVIDIA RTX 3060,13.3,3840x2160,1.28,9,Linux,2526,Gaming
+Lenovo,Intel,Core i3,64,1024,Integrated,17.3,2560x1440,2.48,10,Linux,1387,Creative Professional
+HP,Intel,Core i3,16,256,Integrated,17.3,2880x1800,2.54,17,Windows 11,585,Budget / Basic
+MSI,AMD,Ryzen 7,8,512,NVIDIA RTX 4070,13.3,1920x1080,1.13,7,Windows 11,1902,Gaming
+Lenovo,AMD,Ryzen 7,64,2048,NVIDIA RTX 4050,15.6,2880x1800,2.38,8,Windows 11,2851,Gaming
+Microsoft,AMD,Ryzen 9,32,1024,NVIDIA RTX 4090,14.0,2560x1440,1.39,6,Linux,2879,Gaming
+Microsoft,AMD,Ryzen 5,8,512,Integrated,13.3,2880x1800,1.35,13,Windows 11,573,Ultra-Portable / Student
+Apple,Apple,M2,8,1024,Apple GPU,16.0,1920x1080,2.45,12,macOS,1309,Business / General
+Apple,Apple,M1 Max,32,512,Apple GPU,14.0,2560x1440,1.18,13,macOS,1387,Creative Professional
+Dell,AMD,Ryzen 3,64,1024,Integrated,13.3,1920x1080,1.5,11,Linux,1278,Creative Professional
+Apple,Apple,M3 Pro,8,512,Apple GPU,17.3,2560x1440,1.83,14,macOS,1036,Creative Professional
+Apple,Apple,M2 Max,8,256,Apple GPU,14.0,2560x1440,1.3,12,macOS,1075,Creative Professional
+HP,Intel,Core i3,32,2048,Integrated,13.3,1920x1080,1.58,9,Windows 11,1256,Creative Professional
+ASUS,Intel,Core i3,32,1024,Integrated,15.6,2560x1440,2.02,14,Linux,1032,Creative Professional
+Lenovo,AMD,Ryzen 5,16,1024,Integrated,15.6,2560x1440,1.87,9,Windows 11,674,Budget / Basic
+Apple,Apple,M1 Max,16,1024,Apple GPU,17.3,2560x1440,2.59,6,macOS,1391,Creative Professional
+MSI,AMD,Ryzen 5,16,1024,Integrated,15.6,2560x1440,2.16,12,Linux,843,Business / General
+Lenovo,AMD,Ryzen 3,32,2048,Integrated,17.3,3840x2160,1.85,14,Linux,1297,Creative Professional
+Apple,Apple,M3 Max,64,1024,Apple GPU,17.3,2880x1800,2.55,15,macOS,1896,Creative Professional
+Microsoft,AMD,Ryzen 9,16,2048,NVIDIA RTX 3050,14.0,2880x1800,1.14,12,Linux,2454,Gaming
+Microsoft,Intel,Core i7,8,2048,NVIDIA RTX 4090,14.0,2560x1440,1.6,9,Windows 11,2424,Gaming
+ASUS,Intel,Core i9,8,512,NVIDIA RTX 4080,17.3,1920x1080,2.53,11,Linux,2354,Gaming
+Dell,Intel,Core i5,64,1024,Integrated,15.6,1920x1080,2.58,18,Windows 11,1270,Creative Professional
+HP,Intel,Core i5,64,2048,Integrated,13.3,2560x1440,1.47,8,Linux,1516,Creative Professional
+Lenovo,AMD,Ryzen 7,32,1024,NVIDIA RTX 4080,16.0,1920x1080,2.34,18,Windows 11,2531,Gaming
+Microsoft,AMD,Ryzen 5,64,1024,Integrated,17.3,3840x2160,2.03,14,Windows 11,1448,Creative Professional
+HP,AMD,Ryzen 9,16,1024,NVIDIA RTX 4070,14.0,2560x1440,1.3,13,Linux,2451,Gaming
+Apple,Apple,M2 Pro,16,1024,Apple GPU,15.6,1920x1080,2.71,13,macOS,1352,Creative Professional
+Apple,Apple,M3 Pro,8,256,Apple GPU,16.0,3840x2160,2.46,6,macOS,915,Creative Professional
+ASUS,Intel,Core i3,64,256,Integrated,17.3,2560x1440,1.86,7,Linux,1124,Creative Professional
+Acer,Intel,Core i3,8,512,Integrated,13.3,1920x1080,1.28,9,Windows 11,569,Budget / Basic
+Apple,Apple,M1 Max,64,2048,Apple GPU,16.0,2880x1800,2.53,6,macOS,2221,Creative Professional
+ASUS,AMD,Ryzen 5,8,512,Integrated,13.3,2880x1800,1.46,8,Linux,409,Budget / Basic
+Acer,Intel,Core i9,64,1024,NVIDIA RTX 4090,15.6,1920x1080,1.87,10,Windows 11,3181,Gaming
+Lenovo,Intel,Core i5,8,512,Integrated,13.3,2880x1800,1.35,6,Linux,559,Budget / Basic
+Razer,AMD,Ryzen 5,16,256,Integrated,17.3,2880x1800,1.99,9,Windows 11,524,Budget / Basic
+Dell,AMD,Ryzen 9,32,2048,NVIDIA RTX 3050,17.3,3840x2160,2.42,6,Linux,2728,Gaming
+Dell,AMD,Ryzen 5,16,2048,Integrated,16.0,2560x1440,2.8,12,Windows 11,1089,Business / General
+MSI,AMD,Ryzen 5,16,1024,Integrated,14.0,3840x2160,1.22,18,Linux,651,Ultra-Portable / Student
+Lenovo,AMD,Ryzen 9,32,2048,NVIDIA RTX 4080,15.6,2560x1440,2.16,14,Linux,3085,Gaming
+Lenovo,Intel,Core i3,8,256,Integrated,17.3,2560x1440,2.24,9,Linux,443,Budget / Basic
+Razer,AMD,Ryzen 5,8,256,Integrated,15.6,2560x1440,2.13,5,Linux,435,Budget / Basic
+Lenovo,AMD,Ryzen 5,32,512,Integrated,15.6,1920x1080,2.0,12,Windows 11,707,Creative Professional
+Acer,Intel,Core i5,16,256,Integrated,16.0,1920x1080,2.64,16,Linux,509,Budget / Basic
+Razer,AMD,Ryzen 7,16,2048,NVIDIA RTX 4050,15.6,2880x1800,2.57,18,Windows 11,2180,Gaming
+ASUS,Intel,Core i5,64,256,Integrated,17.3,3840x2160,2.46,8,Windows 11,1171,Creative Professional
+Apple,Apple,M3 Pro,32,2048,Apple GPU,13.3,3840x2160,1.41,6,macOS,1849,Creative Professional
+Razer,AMD,Ryzen 3,32,256,Integrated,17.3,2880x1800,2.74,8,Windows 11,671,Creative Professional
+Apple,Apple,M3 Pro,8,256,Apple GPU,16.0,3840x2160,2.61,13,macOS,953,Creative Professional
+Apple,Apple,M3 Pro,16,1024,Apple GPU,13.3,2560x1440,1.4,10,macOS,1374,Creative Professional
+Lenovo,Intel,Core i5,64,1024,Integrated,14.0,2560x1440,1.34,6,Linux,1288,Creative Professional
+Lenovo,Intel,Core i7,8,1024,NVIDIA RTX 4060,14.0,1920x1080,1.19,7,Linux,2049,Gaming
+HP,Intel,Core i5,16,1024,Integrated,16.0,1920x1080,2.11,15,Windows 11,671,Budget / Basic
+ASUS,Intel,Core i7,8,256,NVIDIA RTX 3060,17.3,1920x1080,1.92,16,Windows 11,1650,Gaming
+Acer,AMD,Ryzen 5,32,256,Integrated,14.0,1920x1080,1.38,15,Windows 11,759,Creative Professional
+Apple,Apple,M1 Max,64,512,Apple GPU,16.0,1920x1080,2.79,18,macOS,1817,Creative Professional
+Dell,AMD,Ryzen 3,64,512,Integrated,13.3,2560x1440,1.35,16,Windows 11,1109,Creative Professional
+Acer,Intel,Core i7,16,1024,NVIDIA RTX 4080,15.6,3840x2160,2.28,8,Linux,2284,Gaming
+Apple,Apple,M1 Max,32,2048,Apple GPU,15.6,1920x1080,1.82,11,macOS,1702,Creative Professional
+Acer,Intel,Core i3,32,512,Integrated,13.3,2880x1800,1.31,18,Linux,832,Creative Professional
+Acer,AMD,Ryzen 9,32,256,NVIDIA RTX 4070,15.6,1920x1080,1.86,13,Linux,2497,Gaming
+Lenovo,AMD,Ryzen 9,32,1024,NVIDIA RTX 4070,14.0,2880x1800,1.25,6,Windows 11,2565,Gaming
+Apple,Apple,M2 Pro,16,256,Apple GPU,17.3,1920x1080,2.39,8,macOS,1102,Creative Professional
+Razer,Intel,Core i7,8,1024,NVIDIA RTX 4080,17.3,3840x2160,2.64,5,Windows 11,2102,Gaming
+Lenovo,Intel,Core i5,64,1024,Integrated,14.0,2560x1440,1.43,16,Windows 11,1412,Creative Professional
+HP,Intel,Core i7,64,512,NVIDIA RTX 3060,17.3,2880x1800,2.75,7,Windows 11,2413,Gaming
+Apple,Apple,M2,32,512,Apple GPU,13.3,1920x1080,1.11,10,macOS,1343,Creative Professional
+Acer,AMD,Ryzen 5,32,2048,Integrated,14.0,3840x2160,1.27,16,Windows 11,1240,Creative Professional
+Acer,Intel,Core i7,16,1024,NVIDIA RTX 4050,14.0,1920x1080,1.42,12,Linux,1964,Gaming
+MSI,AMD,Ryzen 9,16,2048,NVIDIA RTX 4050,15.6,2880x1800,1.99,5,Windows 11,2589,Gaming
+Apple,Apple,M2 Pro,64,1024,Apple GPU,13.3,3840x2160,1.4,5,macOS,1934,Creative Professional
+HP,Intel,Core i9,16,256,NVIDIA RTX 3050,17.3,1920x1080,2.34,7,Linux,2027,Gaming
+Apple,Apple,M3,32,2048,Apple GPU,15.6,2560x1440,2.68,16,macOS,1852,Creative Professional
+Microsoft,Intel,Core i3,64,256,Integrated,14.0,2880x1800,1.22,10,Windows 11,1028,Creative Professional
+ASUS,Intel,Core i3,8,256,Integrated,14.0,3840x2160,1.27,8,Linux,466,Budget / Basic
+Microsoft,Intel,Core i3,32,512,Integrated,16.0,2560x1440,1.84,18,Windows 11,885,Creative Professional
+Lenovo,Intel,Core i9,8,512,NVIDIA RTX 4060,14.0,2880x1800,1.22,9,Linux,2096,Gaming
+Dell,AMD,Ryzen 9,16,2048,NVIDIA RTX 3060,16.0,2560x1440,2.01,6,Linux,2624,Gaming
+Lenovo,Intel,Core i3,16,2048,Integrated,16.0,3840x2160,2.43,7,Linux,1083,Business / General
+Lenovo,Intel,Core i5,64,512,Integrated,16.0,2880x1800,2.54,13,Linux,1168,Creative Professional
+Acer,Intel,Core i7,16,256,AMD Radeon RX 6000,14.0,2880x1800,1.27,18,Linux,799,Gaming
+Razer,AMD,Ryzen 9,64,512,NVIDIA RTX 4050,13.3,1920x1080,1.31,18,Linux,2653,Gaming
+Razer,Intel,Core i5,16,2048,Integrated,16.0,2560x1440,2.0,18,Linux,1078,Business / General
+MSI,Intel,Core i5,64,512,Integrated,15.6,1920x1080,1.83,17,Windows 11,1180,Creative Professional
+Dell,Intel,Core i9,8,256,NVIDIA RTX 4090,13.3,2560x1440,1.41,15,Linux,2226,Gaming
+HP,Intel,Core i9,8,2048,NVIDIA RTX 3050,15.6,3840x2160,2.18,11,Windows 11,2418,Gaming
+HP,Intel,Core i7,64,256,NVIDIA RTX 4070,13.3,1920x1080,1.28,9,Windows 11,2569,Gaming
+Microsoft,Intel,Core i9,32,2048,NVIDIA RTX 3050,13.3,1920x1080,1.38,16,Windows 11,2765,Gaming
+HP,AMD,Ryzen 7,8,1024,NVIDIA RTX 3060,16.0,2560x1440,2.69,7,Windows 11,1996,Gaming
+Acer,AMD,Ryzen 7,16,512,NVIDIA RTX 3050,15.6,1920x1080,2.35,14,Windows 11,1709,Gaming
+Acer,Intel,Core i5,64,256,Integrated,14.0,2880x1800,1.18,16,Windows 11,1181,Creative Professional
+HP,Intel,Core i3,16,2048,Integrated,14.0,3840x2160,1.38,8,Windows 11,987,Business / General
+Acer,AMD,Ryzen 5,8,256,Integrated,13.3,2560x1440,1.23,11,Windows 11,377,Ultra-Portable / Student
+Acer,AMD,Ryzen 9,32,512,NVIDIA RTX 4080,13.3,3840x2160,1.29,17,Windows 11,2558,Gaming
+Razer,Intel,Core i3,16,1024,Integrated,15.6,2560x1440,2.55,17,Linux,697,Budget / Basic
+Dell,AMD,Ryzen 5,32,1024,Integrated,17.3,1920x1080,2.58,8,Linux,864,Creative Professional
+HP,AMD,Ryzen 5,32,2048,Integrated,14.0,3840x2160,1.59,17,Windows 11,1169,Creative Professional
+Microsoft,AMD,Ryzen 7,16,512,AMD Radeon RX 6000,17.3,2560x1440,2.12,7,Linux,855,Gaming
+Acer,Intel,Core i7,16,1024,NVIDIA RTX 4060,13.3,1920x1080,1.18,10,Linux,2010,Gaming
+Razer,Intel,Core i3,16,1024,Integrated,17.3,3840x2160,2.55,11,Linux,796,Business / General
+Dell,Intel,Core i7,8,2048,NVIDIA RTX 4070,16.0,2880x1800,2.18,14,Windows 11,2217,Gaming
+Microsoft,Intel,Core i7,16,256,NVIDIA RTX 4070,13.3,1920x1080,1.58,15,Windows 11,1964,Gaming
+Lenovo,AMD,Ryzen 3,8,2048,Integrated,13.3,3840x2160,1.18,8,Linux,982,Business / General
+Microsoft,Intel,Core i7,64,2048,NVIDIA RTX 3050,13.3,2880x1800,1.21,16,Linux,2721,Gaming
+HP,Intel,Core i7,8,2048,NVIDIA RTX 4050,14.0,1920x1080,1.43,15,Linux,2115,Gaming
+HP,Intel,Core i5,64,256,Integrated,14.0,3840x2160,1.16,7,Windows 11,1193,Creative Professional
+MSI,Intel,Core i7,32,2048,NVIDIA RTX 4050,14.0,2880x1800,1.33,11,Windows 11,2437,Gaming
+Apple,Apple,M3 Max,32,2048,Apple GPU,15.6,3840x2160,2.11,8,macOS,1813,Creative Professional
+Lenovo,AMD,Ryzen 7,64,2048,NVIDIA RTX 4080,17.3,2880x1800,2.51,12,Linux,3070,Gaming
+Microsoft,AMD,Ryzen 5,64,512,Integrated,13.3,1920x1080,1.57,7,Windows 11,1111,Creative Professional
+Dell,AMD,Ryzen 5,8,2048,Integrated,15.6,1920x1080,2.65,18,Linux,817,Business / General
+Apple,Apple,M3 Pro,32,256,Apple GPU,16.0,1920x1080,2.44,10,macOS,1214,Creative Professional
+Microsoft,AMD,Ryzen 9,32,512,NVIDIA RTX 3060,17.3,2880x1800,1.93,5,Linux,2382,Gaming
+ASUS,AMD,Ryzen 5,8,512,Integrated,13.3,2880x1800,1.48,14,Windows 11,538,Budget / Basic
+ASUS,AMD,Ryzen 5,64,256,Integrated,15.6,2560x1440,2.61,5,Windows 11,1113,Creative Professional
+HP,Intel,Core i3,8,1024,Integrated,17.3,3840x2160,2.64,15,Windows 11,592,Budget / Basic
+HP,AMD,Ryzen 5,8,2048,Integrated,14.0,3840x2160,1.46,8,Linux,896,Business / General
+ASUS,AMD,Ryzen 9,16,1024,NVIDIA RTX 4070,14.0,2880x1800,1.22,12,Linux,2431,Gaming
+MSI,Intel,Core i3,8,1024,Integrated,14.0,2880x1800,1.19,6,Windows 11,577,Budget / Basic
+Dell,Intel,Core i5,16,256,Integrated,15.6,2560x1440,2.45,14,Windows 11,477,Budget / Basic
+Microsoft,AMD,Ryzen 9,32,2048,NVIDIA RTX 4090,17.3,3840x2160,2.12,7,Windows 11,3015,Gaming
+HP,Intel,Core i7,8,256,NVIDIA RTX 3050,17.3,2560x1440,2.63,16,Linux,1646,Gaming
+Apple,Apple,M1 Max,32,1024,Apple GPU,13.3,2880x1800,1.27,18,macOS,1467,Creative Professional
+ASUS,AMD,Ryzen 3,8,1024,Integrated,13.3,2560x1440,1.54,15,Linux,714,Business / General
+Microsoft,AMD,Ryzen 3,64,512,Integrated,17.3,3840x2160,2.04,5,Linux,1181,Creative Professional
+Dell,Intel,Core i7,32,1024,AMD Radeon RX 6000,15.6,2560x1440,2.31,15,Windows 11,1185,Gaming
+Acer,Intel,Core i7,32,2048,NVIDIA RTX 4070,16.0,1920x1080,2.55,7,Linux,2684,Gaming
+Dell,Intel,Core i3,64,256,Integrated,14.0,2880x1800,1.12,5,Linux,1099,Creative Professional
+Razer,AMD,Ryzen 7,8,256,NVIDIA RTX 4050,13.3,2880x1800,1.59,13,Windows 11,1628,Gaming
+Microsoft,AMD,Ryzen 3,8,512,Integrated,14.0,2880x1800,1.26,16,Windows 11,428,Ultra-Portable / Student
+Razer,AMD,Ryzen 7,32,1024,NVIDIA RTX 3050,15.6,1920x1080,1.97,13,Linux,2098,Gaming
+Dell,AMD,Ryzen 3,32,256,Integrated,17.3,3840x2160,2.48,17,Windows 11,756,Creative Professional
+Apple,Apple,M3 Pro,16,1024,Apple GPU,15.6,3840x2160,2.51,9,macOS,1421,Creative Professional
+Lenovo,Intel,Core i7,8,256,NVIDIA RTX 4050,14.0,1920x1080,1.1,9,Linux,1582,Gaming
+MSI,AMD,Ryzen 3,16,256,Integrated,16.0,3840x2160,2.79,11,Linux,443,Budget / Basic
+Acer,Intel,Core i3,16,1024,Integrated,13.3,2880x1800,1.14,5,Windows 11,822,Business / General
+Lenovo,Intel,Core i5,8,2048,Integrated,17.3,2880x1800,1.88,13,Linux,834,Business / General
+Dell,AMD,Ryzen 7,16,256,AMD Radeon RX 6000,14.0,1920x1080,1.11,11,Windows 11,869,Gaming
+HP,AMD,Ryzen 3,32,512,Integrated,17.3,3840x2160,2.41,5,Linux,822,Creative Professional
+Dell,Intel,Core i3,64,256,Integrated,15.6,2880x1800,2.45,12,Windows 11,1074,Creative Professional
+Acer,AMD,Ryzen 3,64,1024,Integrated,13.3,3840x2160,1.29,16,Windows 11,1346,Creative Professional
+Apple,Apple,M1,16,512,Apple GPU,16.0,1920x1080,2.56,14,macOS,1247,Business / General
+ASUS,AMD,Ryzen 5,16,1024,Integrated,16.0,2560x1440,1.86,15,Windows 11,815,Business / General
+Lenovo,AMD,Ryzen 5,16,256,Integrated,13.3,2560x1440,1.52,8,Windows 11,521,Budget / Basic
+Dell,AMD,Ryzen 9,8,2048,NVIDIA RTX 4070,15.6,2560x1440,2.56,5,Linux,2640,Gaming
+Razer,AMD,Ryzen 5,8,256,Integrated,16.0,1920x1080,1.95,15,Linux,474,Budget / Basic
+Microsoft,Intel,Core i7,16,2048,NVIDIA RTX 4080,15.6,1920x1080,2.73,14,Windows 11,2582,Gaming
+MSI,AMD,Ryzen 5,16,512,Integrated,17.3,3840x2160,1.96,16,Linux,515,Budget / Basic
+ASUS,AMD,Ryzen 5,32,512,Integrated,16.0,2880x1800,2.78,16,Linux,802,Creative Professional
+Microsoft,AMD,Ryzen 9,8,1024,NVIDIA RTX 3060,16.0,3840x2160,2.51,15,Linux,2178,Gaming
+Apple,Apple,M3 Max,64,512,Apple GPU,17.3,3840x2160,2.56,16,macOS,1739,Creative Professional
+ASUS,AMD,Ryzen 9,32,2048,NVIDIA RTX 4050,17.3,2560x1440,2.62,13,Linux,2756,Gaming
+Acer,AMD,Ryzen 3,32,2048,Integrated,13.3,2880x1800,1.16,5,Linux,1154,Creative Professional
+Dell,AMD,Ryzen 3,16,1024,Integrated,13.3,3840x2160,1.21,18,Windows 11,692,Ultra-Portable / Student
+Lenovo,AMD,Ryzen 9,32,512,NVIDIA RTX 4050,16.0,2880x1800,2.34,15,Linux,2245,Gaming
+ASUS,Intel,Core i3,64,2048,Integrated,13.3,1920x1080,1.36,15,Windows 11,1615,Creative Professional
+Dell,Intel,Core i9,64,1024,NVIDIA RTX 3060,16.0,3840x2160,2.09,11,Linux,2857,Gaming
+Apple,Apple,M1 Max,64,256,Apple GPU,15.6,1920x1080,1.8,13,macOS,1735,Creative Professional
+MSI,Intel,Core i7,8,256,NVIDIA RTX 3050,15.6,1920x1080,2.17,15,Windows 11,1667,Gaming
+Microsoft,AMD,Ryzen 3,16,256,Integrated,14.0,2560x1440,1.26,15,Linux,599,Ultra-Portable / Student
+MSI,Intel,Core i9,8,2048,NVIDIA RTX 4050,15.6,3840x2160,1.98,5,Windows 11,2400,Gaming
+Razer,Intel,Core i5,64,1024,Integrated,14.0,1920x1080,1.22,6,Windows 11,1318,Creative Professional
+HP,AMD,Ryzen 5,32,512,Integrated,14.0,2560x1440,1.38,6,Windows 11,791,Creative Professional
+ASUS,AMD,Ryzen 7,16,2048,NVIDIA RTX 3060,15.6,2880x1800,1.8,17,Linux,2374,Gaming
+Razer,AMD,Ryzen 5,64,512,Integrated,14.0,1920x1080,1.16,6,Windows 11,1258,Creative Professional
+Microsoft,AMD,Ryzen 7,16,1024,NVIDIA RTX 4080,14.0,3840x2160,1.17,5,Windows 11,2324,Gaming
+Apple,Apple,M1,16,2048,Apple GPU,14.0,3840x2160,1.44,8,macOS,1650,Business / General
+ASUS,AMD,Ryzen 3,32,2048,Integrated,15.6,2880x1800,2.62,12,Linux,1191,Creative Professional
+Acer,AMD,Ryzen 7,8,256,NVIDIA RTX 4080,13.3,2880x1800,1.32,12,Windows 11,1834,Gaming
+Lenovo,AMD,Ryzen 7,8,1024,NVIDIA RTX 4080,16.0,2560x1440,2.54,9,Linux,2112,Gaming
+MSI,Intel,Core i3,16,512,Integrated,13.3,2560x1440,1.1,8,Windows 11,504,Budget / Basic
+HP,Intel,Core i9,64,256,AMD Radeon RX 6000,14.0,2560x1440,1.31,5,Linux,1772,Gaming
+Acer,AMD,Ryzen 7,32,256,NVIDIA RTX 4090,15.6,2560x1440,2.51,9,Linux,2216,Gaming
+ASUS,AMD,Ryzen 9,16,1024,NVIDIA RTX 4070,16.0,2560x1440,2.24,17,Linux,2418,Gaming
+ASUS,Intel,Core i3,16,2048,Integrated,16.0,1920x1080,2.18,16,Windows 11,934,Business / General
+HP,Intel,Core i9,16,2048,NVIDIA RTX 3060,15.6,2560x1440,2.17,7,Windows 11,2543,Gaming
+Lenovo,Intel,Core i3,16,256,Integrated,15.6,3840x2160,2.4,10,Windows 11,422,Budget / Basic
+Apple,Apple,M2,8,2048,Apple GPU,14.0,3840x2160,1.44,7,macOS,1518,Business / General
+Razer,AMD,Ryzen 9,8,2048,NVIDIA RTX 4050,15.6,1920x1080,2.03,7,Linux,2382,Gaming
+Dell,AMD,Ryzen 9,16,1024,NVIDIA RTX 4050,17.3,3840x2160,2.76,10,Linux,2309,Gaming
+Razer,Intel,Core i9,64,1024,NVIDIA RTX 4060,16.0,1920x1080,2.63,9,Windows 11,2951,Gaming
+Lenovo,Intel,Core i7,32,512,NVIDIA RTX 4070,13.3,3840x2160,1.16,10,Linux,2205,Gaming
+Razer,Intel,Core i7,32,256,NVIDIA RTX 3060,15.6,2560x1440,2.29,13,Windows 11,2090,Gaming
+ASUS,Intel,Core i9,64,256,NVIDIA RTX 3050,13.3,3840x2160,1.37,7,Windows 11,2533,Gaming
+Apple,Apple,M1 Pro,64,1024,Apple GPU,17.3,3840x2160,2.1,5,macOS,1906,Creative Professional
+Apple,Apple,M3 Max,16,256,Apple GPU,14.0,2880x1800,1.29,8,macOS,1097,Creative Professional
+HP,Intel,Core i3,64,2048,Integrated,13.3,1920x1080,1.26,10,Linux,1593,Creative Professional
+Lenovo,AMD,Ryzen 3,32,512,Integrated,17.3,2560x1440,2.56,7,Windows 11,716,Creative Professional
+Microsoft,AMD,Ryzen 3,32,512,Integrated,16.0,1920x1080,2.55,5,Windows 11,853,Creative Professional
+HP,AMD,Ryzen 7,16,256,NVIDIA RTX 4090,15.6,2880x1800,2.72,15,Linux,2121,Gaming
+Apple,Apple,M1 Max,8,2048,Apple GPU,16.0,3840x2160,1.94,6,macOS,1464,Creative Professional
+ASUS,AMD,Ryzen 9,32,256,NVIDIA RTX 4070,16.0,2560x1440,2.66,17,Linux,2434,Gaming
+HP,AMD,Ryzen 7,8,2048,NVIDIA RTX 4080,15.6,2560x1440,2.4,5,Windows 11,2476,Gaming
+MSI,AMD,Ryzen 5,32,512,Integrated,15.6,2880x1800,2.5,8,Windows 11,882,Creative Professional
+ASUS,Intel,Core i7,64,512,NVIDIA RTX 4090,16.0,2880x1800,2.02,16,Windows 11,2727,Gaming
+Acer,Intel,Core i5,8,256,Integrated,16.0,3840x2160,2.52,18,Windows 11,440,Budget / Basic
+Lenovo,AMD,Ryzen 9,64,512,NVIDIA RTX 4060,15.6,2560x1440,2.58,13,Windows 11,2818,Gaming
+Lenovo,AMD,Ryzen 7,16,2048,NVIDIA RTX 3050,14.0,2880x1800,1.22,9,Windows 11,2166,Gaming
+HP,Intel,Core i3,32,256,Integrated,16.0,2560x1440,2.24,5,Linux,758,Creative Professional
+Dell,Intel,Core i5,32,512,Integrated,14.0,2880x1800,1.45,12,Linux,721,Creative Professional
+HP,Intel,Core i7,16,256,NVIDIA RTX 4070,14.0,1920x1080,1.48,18,Linux,1942,Gaming
+Microsoft,Intel,Core i7,32,256,NVIDIA RTX 4050,15.6,3840x2160,2.61,11,Windows 11,1843,Gaming
+Dell,Intel,Core i9,64,256,NVIDIA RTX 4050,15.6,2880x1800,2.21,7,Windows 11,2631,Gaming
+HP,Intel,Core i3,32,256,Integrated,15.6,1920x1080,2.36,10,Windows 11,696,Creative Professional
+Razer,Intel,Core i5,16,2048,Integrated,13.3,2560x1440,1.17,5,Windows 11,941,Business / General
+MSI,Intel,Core i9,64,2048,NVIDIA RTX 4060,16.0,1920x1080,2.37,8,Linux,3237,Gaming
+Razer,AMD,Ryzen 9,8,1024,NVIDIA RTX 4090,17.3,2880x1800,2.66,18,Windows 11,2509,Gaming
+Apple,Apple,M1 Max,64,1024,Apple GPU,14.0,1920x1080,1.45,16,macOS,2039,Creative Professional
+Apple,Apple,M1,16,256,Apple GPU,15.6,1920x1080,2.12,6,macOS,1024,Business / General
+Lenovo,AMD,Ryzen 7,64,256,NVIDIA RTX 3060,16.0,2560x1440,1.88,16,Windows 11,2398,Gaming
+MSI,AMD,Ryzen 5,16,2048,Integrated,16.0,2880x1800,2.6,12,Windows 11,1087,Business / General
+HP,AMD,Ryzen 5,32,512,Integrated,14.0,1920x1080,1.48,18,Windows 11,875,Creative Professional
+Dell,Intel,Core i9,8,2048,NVIDIA RTX 4080,16.0,2880x1800,1.97,10,Windows 11,2679,Gaming
+Apple,Apple,M1 Max,64,256,Apple GPU,13.3,2880x1800,1.26,11,macOS,1704,Creative Professional
+Lenovo,AMD,Ryzen 7,32,2048,NVIDIA RTX 3060,17.3,2560x1440,1.92,13,Windows 11,2476,Gaming
+MSI,Intel,Core i5,8,2048,Integrated,16.0,2880x1800,2.28,15,Windows 11,854,Business / General
+Dell,AMD,Ryzen 5,16,2048,Integrated,16.0,1920x1080,1.92,13,Linux,1035,Business / General
+Razer,AMD,Ryzen 3,16,256,Integrated,17.3,3840x2160,2.0,8,Linux,582,Budget / Basic
+Razer,AMD,Ryzen 7,32,512,NVIDIA RTX 3060,16.0,2560x1440,2.69,13,Windows 11,2179,Gaming
+Acer,Intel,Core i7,16,256,NVIDIA RTX 4060,16.0,2880x1800,2.35,12,Windows 11,1898,Gaming
+Microsoft,AMD,Ryzen 5,32,512,Integrated,15.6,2560x1440,2.76,15,Windows 11,834,Creative Professional
+Dell,AMD,Ryzen 5,8,256,Integrated,13.3,2880x1800,1.26,11,Windows 11,353,Ultra-Portable / Student
+Acer,AMD,Ryzen 5,64,1024,Integrated,17.3,1920x1080,2.36,14,Linux,1311,Creative Professional
+Apple,Apple,M1,32,256,Apple GPU,17.3,1920x1080,2.53,5,macOS,1270,Creative Professional
+Lenovo,AMD,Ryzen 3,64,1024,Integrated,14.0,1920x1080,1.22,16,Windows 11,1290,Creative Professional
+Microsoft,AMD,Ryzen 9,16,2048,NVIDIA RTX 3050,13.3,2880x1800,1.3,13,Windows 11,2434,Gaming
+HP,Intel,Core i3,8,256,Integrated,16.0,2560x1440,2.43,16,Linux,410,Budget / Basic
+Razer,AMD,Ryzen 9,16,256,NVIDIA RTX 4060,17.3,3840x2160,2.28,8,Windows 11,2062,Gaming
+Dell,AMD,Ryzen 9,8,2048,NVIDIA RTX 4080,13.3,2560x1440,1.31,13,Linux,2702,Gaming
+Razer,Intel,Core i7,32,1024,NVIDIA RTX 4080,17.3,2560x1440,1.85,11,Linux,2439,Gaming
+ASUS,AMD,Ryzen 5,16,256,Integrated,13.3,1920x1080,1.46,9,Linux,496,Budget / Basic
+Razer,Intel,Core i5,32,512,Integrated,16.0,1920x1080,2.25,9,Windows 11,782,Creative Professional
+Acer,AMD,Ryzen 9,32,2048,NVIDIA RTX 4080,16.0,1920x1080,1.97,7,Windows 11,3024,Gaming
+MSI,Intel,Core i7,8,512,NVIDIA RTX 4050,14.0,3840x2160,1.2,6,Windows 11,1778,Gaming
+Microsoft,AMD,Ryzen 5,32,512,Integrated,15.6,2560x1440,2.4,9,Windows 11,744,Creative Professional
+Acer,AMD,Ryzen 5,64,512,Integrated,15.6,3840x2160,2.36,9,Linux,1145,Creative Professional
+HP,Intel,Core i7,64,256,NVIDIA RTX 4060,16.0,2560x1440,2.08,6,Windows 11,2357,Gaming
+Acer,AMD,Ryzen 5,8,1024,Integrated,17.3,1920x1080,2.55,14,Windows 11,737,Business / General
+Apple,Apple,M1 Pro,8,256,Apple GPU,13.3,2880x1800,1.23,5,macOS,938,Creative Professional
+Microsoft,Intel,Core i7,32,1024,NVIDIA RTX 4080,13.3,2880x1800,1.47,14,Windows 11,2402,Gaming
+Acer,Intel,Core i5,16,512,Integrated,17.3,2880x1800,2.32,11,Windows 11,586,Budget / Basic
+Microsoft,AMD,Ryzen 3,32,512,Integrated,17.3,3840x2160,1.89,13,Linux,724,Creative Professional
+Apple,Apple,M2,8,1024,Apple GPU,14.0,2880x1800,1.46,5,macOS,1306,Business / General
+MSI,Intel,Core i7,64,1024,NVIDIA RTX 4050,17.3,1920x1080,2.76,7,Linux,2590,Gaming
+MSI,Intel,Core i7,16,256,NVIDIA RTX 3050,14.0,3840x2160,1.49,7,Windows 11,1699,Gaming
+ASUS,Intel,Core i5,32,2048,Integrated,17.3,3840x2160,2.28,15,Linux,1142,Creative Professional
+MSI,Intel,Core i3,8,256,Integrated,13.3,2880x1800,1.11,5,Linux,367,Budget / Basic
+Microsoft,Intel,Core i7,16,512,NVIDIA RTX 4080,17.3,3840x2160,1.87,16,Linux,2008,Gaming
+HP,AMD,Ryzen 5,16,1024,Integrated,16.0,3840x2160,1.88,13,Windows 11,814,Business / General
+Acer,AMD,Ryzen 5,8,1024,Integrated,15.6,3840x2160,2.38,16,Windows 11,646,Budget / Basic
+HP,Intel,Core i3,64,256,Integrated,15.6,1920x1080,1.87,7,Linux,1058,Creative Professional
+Razer,Intel,Core i3,8,1024,Integrated,13.3,1920x1080,1.21,16,Windows 11,577,Ultra-Portable / Student
+HP,Intel,Core i7,16,2048,NVIDIA RTX 4070,15.6,2880x1800,2.15,6,Linux,2463,Gaming
+Acer,AMD,Ryzen 5,32,512,Integrated,13.3,1920x1080,1.22,10,Linux,877,Creative Professional
+Razer,Intel,Core i3,64,1024,Integrated,16.0,1920x1080,2.2,16,Linux,1254,Creative Professional
+MSI,Intel,Core i3,32,2048,Integrated,14.0,2560x1440,1.6,14,Windows 11,1210,Creative Professional
+Acer,AMD,Ryzen 5,32,256,Integrated,15.6,3840x2160,2.7,16,Windows 11,658,Creative Professional
+HP,AMD,Ryzen 9,64,256,NVIDIA RTX 4070,14.0,2560x1440,1.38,16,Windows 11,2838,Gaming
+Apple,Apple,M3 Max,16,1024,Apple GPU,15.6,2560x1440,2.34,11,macOS,1258,Creative Professional
+Lenovo,AMD,Ryzen 5,64,256,Integrated,17.3,2560x1440,2.53,18,Windows 11,1194,Creative Professional
+Razer,AMD,Ryzen 5,8,1024,Integrated,16.0,2880x1800,2.43,15,Linux,717,Business / General
+Razer,AMD,Ryzen 5,8,256,Integrated,17.3,3840x2160,2.46,15,Linux,427,Budget / Basic
+HP,Intel,Core i9,64,1024,NVIDIA RTX 4080,15.6,3840x2160,2.78,11,Windows 11,3089,Gaming
+Apple,Apple,M2 Pro,64,256,Apple GPU,15.6,1920x1080,2.32,15,macOS,1732,Creative Professional
+Dell,AMD,Ryzen 5,8,2048,Integrated,14.0,3840x2160,1.28,9,Linux,859,Business / General
+Dell,Intel,Core i3,64,1024,Integrated,15.6,1920x1080,2.55,10,Windows 11,1287,Creative Professional
+HP,Intel,Core i7,32,1024,NVIDIA RTX 4050,15.6,1920x1080,2.01,5,Linux,2241,Gaming
+Razer,Intel,Core i7,64,2048,NVIDIA RTX 4090,14.0,2880x1800,1.21,14,Linux,3169,Gaming
+Apple,Apple,M1 Pro,64,256,Apple GPU,16.0,1920x1080,2.32,14,macOS,1693,Creative Professional
+ASUS,Intel,Core i9,32,512,NVIDIA RTX 3060,15.6,2560x1440,2.04,15,Linux,2401,Gaming
+ASUS,Intel,Core i9,8,256,NVIDIA RTX 3060,17.3,2560x1440,2.29,8,Linux,2009,Gaming
+Lenovo,AMD,Ryzen 7,64,1024,AMD Radeon RX 6000,15.6,2880x1800,2.49,16,Windows 11,1724,Gaming
+ASUS,Intel,Core i9,16,1024,NVIDIA RTX 4060,13.3,2880x1800,1.14,8,Windows 11,2303,Gaming
+HP,AMD,Ryzen 9,32,256,NVIDIA RTX 4080,16.0,1920x1080,2.28,5,Linux,2539,Gaming
+Acer,Intel,Core i7,64,256,NVIDIA RTX 3050,13.3,1920x1080,1.29,15,Linux,2374,Gaming
+Apple,Apple,M2 Max,64,2048,Apple GPU,13.3,3840x2160,1.13,12,macOS,2180,Creative Professional
+Apple,Apple,M2,16,1024,Apple GPU,14.0,2880x1800,1.57,5,macOS,1380,Business / General
+Microsoft,AMD,Ryzen 9,64,256,NVIDIA RTX 4050,16.0,3840x2160,2.54,11,Linux,2684,Gaming
+Microsoft,Intel,Core i7,8,2048,NVIDIA RTX 3050,15.6,2560x1440,2.76,6,Linux,2045,Gaming
+ASUS,AMD,Ryzen 7,16,512,NVIDIA RTX 4060,13.3,1920x1080,1.24,16,Linux,1893,Gaming
+HP,Intel,Core i5,8,1024,Integrated,17.3,2880x1800,2.68,9,Linux,671,Budget / Basic
+MSI,Intel,Core i3,32,512,Integrated,17.3,1920x1080,2.18,6,Windows 11,773,Creative Professional
+Apple,Apple,M1 Pro,8,2048,Apple GPU,15.6,2560x1440,2.32,18,macOS,1591,Creative Professional
+Dell,Intel,Core i9,16,256,NVIDIA RTX 4050,15.6,2560x1440,2.63,5,Linux,2094,Gaming
+MSI,Intel,Core i3,8,2048,Integrated,13.3,2560x1440,1.54,14,Windows 11,947,Business / General
+Microsoft,Intel,Core i5,32,256,Integrated,15.6,2560x1440,2.15,8,Linux,785,Creative Professional
+Acer,Intel,Core i5,32,1024,Integrated,15.6,1920x1080,2.09,10,Linux,985,Creative Professional
+Dell,AMD,Ryzen 3,64,256,Integrated,14.0,2560x1440,1.34,17,Windows 11,1165,Creative Professional
+Dell,Intel,Core i5,8,2048,Integrated,13.3,2560x1440,1.22,10,Linux,862,Business / General
+Acer,Intel,Core i5,64,2048,Integrated,15.6,1920x1080,2.28,16,Linux,1556,Creative Professional
+HP,Intel,Core i3,32,512,Integrated,15.6,1920x1080,2.16,11,Linux,732,Creative Professional
+Acer,Intel,Core i9,8,512,NVIDIA RTX 4070,15.6,1920x1080,2.31,15,Windows 11,2164,Gaming
+ASUS,AMD,Ryzen 9,16,1024,NVIDIA RTX 3050,14.0,2560x1440,1.45,13,Linux,2211,Gaming
+HP,AMD,Ryzen 7,8,1024,NVIDIA RTX 3060,17.3,2560x1440,2.38,8,Windows 11,1998,Gaming
+Lenovo,AMD,Ryzen 9,8,1024,NVIDIA RTX 4050,15.6,3840x2160,2.03,12,Windows 11,2118,Gaming
+Microsoft,Intel,Core i7,16,512,NVIDIA RTX 4070,14.0,2560x1440,1.33,17,Windows 11,1973,Gaming
+Apple,Apple,M1 Pro,16,2048,Apple GPU,17.3,3840x2160,2.37,9,macOS,1528,Creative Professional
+Acer,Intel,Core i9,64,256,NVIDIA RTX 4090,13.3,3840x2160,1.49,5,Windows 11,2979,Gaming
+Dell,Intel,Core i3,8,512,Integrated,17.3,1920x1080,2.23,16,Windows 11,534,Budget / Basic
+HP,Intel,Core i7,8,512,NVIDIA RTX 4090,17.3,1920x1080,2.31,15,Linux,2136,Gaming
+Lenovo,AMD,Ryzen 9,8,1024,NVIDIA RTX 4070,17.3,1920x1080,2.03,15,Windows 11,2384,Gaming
+MSI,Intel,Core i9,32,2048,NVIDIA RTX 4060,17.3,3840x2160,2.17,12,Windows 11,2861,Gaming
+HP,AMD,Ryzen 3,32,256,Integrated,17.3,2560x1440,2.74,6,Linux,733,Creative Professional
+Apple,Apple,M2 Pro,16,1024,Apple GPU,17.3,1920x1080,1.97,5,macOS,1365,Creative Professional
+Lenovo,Intel,Core i3,32,2048,Integrated,17.3,2880x1800,2.59,17,Windows 11,1166,Creative Professional
+HP,Intel,Core i7,32,256,NVIDIA RTX 4090,16.0,1920x1080,2.29,9,Linux,2300,Gaming
+Razer,Intel,Core i3,64,512,Integrated,17.3,2880x1800,1.93,7,Windows 11,1191,Creative Professional
+Apple,Apple,M3 Pro,16,512,Apple GPU,14.0,2560x1440,1.59,8,macOS,1245,Creative Professional
+HP,AMD,Ryzen 3,64,256,Integrated,15.6,2880x1800,1.86,15,Linux,1175,Creative Professional
+Microsoft,AMD,Ryzen 7,64,1024,NVIDIA RTX 3060,13.3,1920x1080,1.18,14,Windows 11,2584,Gaming
+Acer,AMD,Ryzen 5,32,2048,Integrated,13.3,1920x1080,1.41,16,Linux,1231,Creative Professional
+Acer,Intel,Core i7,64,2048,NVIDIA RTX 4070,16.0,2880x1800,2.65,6,Linux,3033,Gaming
+Dell,Intel,Core i7,32,2048,NVIDIA RTX 3060,16.0,2880x1800,1.82,7,Windows 11,2575,Gaming
+Dell,AMD,Ryzen 7,16,256,NVIDIA RTX 3060,15.6,1920x1080,2.1,7,Linux,1843,Gaming
+HP,AMD,Ryzen 7,64,512,NVIDIA RTX 4090,16.0,2880x1800,2.68,11,Linux,2786,Gaming
+Apple,Apple,M2 Max,16,512,Apple GPU,14.0,1920x1080,1.32,9,macOS,1203,Creative Professional
+Razer,Intel,Core i5,8,1024,Integrated,15.6,3840x2160,2.54,14,Windows 11,678,Budget / Basic
+Acer,AMD,Ryzen 7,8,512,NVIDIA RTX 4080,15.6,1920x1080,2.42,12,Linux,1904,Gaming
+Lenovo,AMD,Ryzen 7,16,512,NVIDIA RTX 4060,14.0,3840x2160,1.53,18,Windows 11,1995,Gaming
+Microsoft,Intel,Core i5,8,512,Integrated,16.0,2560x1440,2.6,8,Windows 11,458,Budget / Basic
+ASUS,AMD,Ryzen 3,64,2048,Integrated,17.3,3840x2160,2.36,14,Windows 11,1628,Creative Professional
+Lenovo,AMD,Ryzen 3,16,2048,Integrated,17.3,2560x1440,2.52,9,Windows 11,996,Business / General
+Apple,Apple,M2 Max,32,1024,Apple GPU,16.0,3840x2160,1.84,10,macOS,1544,Creative Professional
+Lenovo,AMD,Ryzen 9,16,1024,NVIDIA RTX 3060,15.6,3840x2160,2.23,9,Windows 11,2423,Gaming
+MSI,Intel,Core i7,8,512,NVIDIA RTX 4090,13.3,3840x2160,1.34,13,Linux,2193,Gaming
+Microsoft,AMD,Ryzen 5,64,1024,Integrated,15.6,2880x1800,2.59,17,Windows 11,1288,Creative Professional
+ASUS,AMD,Ryzen 7,8,1024,NVIDIA RTX 4070,16.0,2560x1440,2.0,12,Windows 11,2096,Gaming
+Microsoft,AMD,Ryzen 7,32,256,NVIDIA RTX 4060,15.6,1920x1080,1.95,16,Linux,1965,Gaming
+Razer,Intel,Core i7,32,2048,NVIDIA RTX 4060,13.3,2880x1800,1.17,7,Linux,2416,Gaming
+Dell,Intel,Core i9,16,256,NVIDIA RTX 3060,15.6,2880x1800,2.67,8,Windows 11,2069,Gaming
+ASUS,Intel,Core i9,32,512,AMD Radeon RX 6000,15.6,3840x2160,2.39,10,Windows 11,1427,Gaming
+Apple,Apple,M1,16,512,Apple GPU,16.0,3840x2160,2.55,8,macOS,1131,Business / General
+Microsoft,AMD,Ryzen 9,32,2048,NVIDIA RTX 4090,15.6,3840x2160,2.16,10,Linux,3045,Gaming
+Dell,AMD,Ryzen 9,64,2048,NVIDIA RTX 4080,16.0,2880x1800,2.26,11,Linux,3434,Gaming
+Apple,Apple,M1 Pro,64,1024,Apple GPU,13.3,1920x1080,1.38,7,macOS,1922,Creative Professional
+MSI,Intel,Core i3,8,256,Integrated,15.6,1920x1080,2.5,17,Linux,342,Budget / Basic
+HP,Intel,Core i5,8,1024,Integrated,14.0,2560x1440,1.45,9,Linux,594,Budget / Basic
+ASUS,Intel,Core i7,8,2048,NVIDIA RTX 4050,13.3,2560x1440,1.27,18,Windows 11,2004,Gaming
+Apple,Apple,M2,16,1024,Apple GPU,14.0,2880x1800,1.11,9,macOS,1344,Business / General
+Microsoft,AMD,Ryzen 7,8,256,NVIDIA RTX 4090,15.6,2560x1440,2.66,16,Linux,2001,Gaming
+Acer,AMD,Ryzen 3,64,1024,Integrated,16.0,1920x1080,1.93,15,Linux,1372,Creative Professional
+HP,Intel,Core i7,64,256,NVIDIA RTX 3060,17.3,1920x1080,1.86,13,Linux,2396,Gaming
+Apple,Apple,M3,64,1024,Apple GPU,13.3,3840x2160,1.13,11,macOS,2016,Creative Professional
+Apple,Apple,M1,32,512,Apple GPU,16.0,3840x2160,2.23,18,macOS,1456,Creative Professional
+Dell,AMD,Ryzen 5,64,2048,Integrated,16.0,2880x1800,1.85,6,Windows 11,1656,Creative Professional
+ASUS,AMD,Ryzen 5,64,2048,Integrated,16.0,1920x1080,1.87,8,Windows 11,1545,Creative Professional
+Apple,Apple,M1 Pro,32,1024,Apple GPU,15.6,3840x2160,1.86,18,macOS,1459,Creative Professional
+Dell,AMD,Ryzen 5,16,512,Integrated,17.3,2880x1800,2.72,13,Linux,654,Budget / Basic
+ASUS,AMD,Ryzen 5,32,2048,Integrated,16.0,1920x1080,2.31,15,Linux,1300,Creative Professional
+ASUS,AMD,Ryzen 9,8,256,AMD Radeon RX 6000,17.3,1920x1080,2.64,11,Windows 11,914,Gaming
+Dell,Intel,Core i3,8,512,Integrated,13.3,2880x1800,1.47,9,Windows 11,575,Budget / Basic
+Dell,AMD,Ryzen 3,32,1024,Integrated,17.3,2880x1800,2.73,16,Linux,956,Creative Professional
+Dell,AMD,Ryzen 3,64,1024,Integrated,14.0,1920x1080,1.17,7,Windows 11,1280,Creative Professional
+Microsoft,Intel,Core i5,8,512,Integrated,14.0,2560x1440,1.43,11,Linux,403,Budget / Basic
+Apple,Apple,M1 Pro,16,1024,Apple GPU,17.3,1920x1080,2.7,12,macOS,1339,Creative Professional
+Dell,AMD,Ryzen 3,32,1024,Integrated,13.3,1920x1080,1.29,18,Linux,925,Creative Professional
+Lenovo,Intel,Core i5,8,2048,Integrated,13.3,2560x1440,1.42,8,Windows 11,844,Business / General
+Microsoft,Intel,Core i9,16,512,NVIDIA RTX 4060,17.3,2880x1800,2.6,16,Linux,2193,Gaming
+ASUS,AMD,Ryzen 5,16,512,Integrated,16.0,3840x2160,1.89,14,Windows 11,615,Budget / Basic
+HP,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,16.0,3840x2160,2.8,15,Windows 11,2261,Gaming
+Lenovo,Intel,Core i3,8,512,Integrated,16.0,2560x1440,2.06,14,Windows 11,440,Budget / Basic
+Razer,AMD,Ryzen 5,8,512,Integrated,16.0,2560x1440,2.3,11,Windows 11,483,Budget / Basic
+ASUS,Intel,Core i3,16,1024,Integrated,16.0,1920x1080,2.05,16,Linux,764,Business / General
+HP,AMD,Ryzen 9,64,512,AMD Radeon RX 6000,13.3,3840x2160,1.34,6,Windows 11,1866,Gaming
+MSI,AMD,Ryzen 9,64,256,NVIDIA RTX 4070,13.3,1920x1080,1.38,17,Linux,2811,Gaming
+Dell,AMD,Ryzen 5,32,2048,Integrated,13.3,3840x2160,1.25,16,Linux,1287,Creative Professional
+Microsoft,AMD,Ryzen 3,32,256,Integrated,15.6,3840x2160,1.83,14,Linux,792,Creative Professional
+Lenovo,Intel,Core i3,8,2048,Integrated,16.0,2560x1440,2.26,7,Linux,993,Business / General
+Acer,AMD,Ryzen 5,16,256,Integrated,16.0,1920x1080,2.2,10,Linux,517,Budget / Basic
+HP,Intel,Core i9,64,512,NVIDIA RTX 4080,13.3,2560x1440,1.32,13,Windows 11,2920,Gaming
+HP,AMD,Ryzen 5,64,512,Integrated,14.0,3840x2160,1.29,5,Windows 11,1253,Creative Professional
+HP,Intel,Core i7,64,1024,NVIDIA RTX 4050,16.0,3840x2160,2.48,14,Windows 11,2496,Gaming
+MSI,AMD,Ryzen 9,16,1024,NVIDIA RTX 3060,13.3,1920x1080,1.54,15,Windows 11,2425,Gaming
+Microsoft,AMD,Ryzen 5,16,256,Integrated,13.3,2560x1440,1.14,15,Windows 11,558,Ultra-Portable / Student
+Microsoft,AMD,Ryzen 7,8,1024,NVIDIA RTX 4090,16.0,2880x1800,1.94,8,Linux,2296,Gaming
+HP,Intel,Core i7,16,256,NVIDIA RTX 4070,14.0,2880x1800,1.32,7,Windows 11,1885,Gaming
+ASUS,Intel,Core i9,16,1024,AMD Radeon RX 6000,17.3,1920x1080,2.32,17,Windows 11,1283,Gaming
+HP,AMD,Ryzen 3,32,256,Integrated,16.0,2560x1440,2.31,5,Windows 11,639,Creative Professional
+Razer,AMD,Ryzen 3,8,256,Integrated,15.6,1920x1080,2.15,15,Windows 11,345,Budget / Basic
+MSI,AMD,Ryzen 3,32,256,Integrated,16.0,3840x2160,2.56,12,Linux,773,Creative Professional
+Microsoft,Intel,Core i5,8,512,Integrated,13.3,2560x1440,1.48,12,Windows 11,542,Budget / Basic
+HP,AMD,Ryzen 5,64,1024,Integrated,15.6,2560x1440,2.5,16,Windows 11,1299,Creative Professional
+Dell,Intel,Core i3,64,2048,Integrated,17.3,1920x1080,2.55,6,Linux,1613,Creative Professional
+Lenovo,Intel,Core i9,8,512,NVIDIA RTX 4080,15.6,3840x2160,2.72,17,Linux,2385,Gaming
+ASUS,Intel,Core i5,8,256,Integrated,17.3,2880x1800,2.17,14,Windows 11,339,Budget / Basic
+MSI,AMD,Ryzen 9,16,1024,NVIDIA RTX 4050,13.3,3840x2160,1.42,9,Linux,2308,Gaming
+Microsoft,AMD,Ryzen 7,64,1024,NVIDIA RTX 4060,16.0,2880x1800,2.46,9,Windows 11,2700,Gaming
+Microsoft,Intel,Core i3,16,1024,Integrated,17.3,3840x2160,2.04,15,Windows 11,810,Business / General
+Acer,AMD,Ryzen 9,32,2048,NVIDIA RTX 4070,15.6,1920x1080,1.97,10,Linux,2847,Gaming
+Apple,Apple,M3 Pro,64,2048,Apple GPU,14.0,2560x1440,1.12,11,macOS,2125,Creative Professional
+Microsoft,AMD,Ryzen 7,8,2048,AMD Radeon RX 6000,17.3,2880x1800,1.81,16,Linux,1213,Gaming
+ASUS,AMD,Ryzen 5,32,256,Integrated,13.3,2880x1800,1.14,16,Windows 11,612,Creative Professional
+Razer,AMD,Ryzen 9,16,2048,NVIDIA RTX 4080,14.0,2560x1440,1.24,18,Linux,2812,Gaming
+Apple,Apple,M2,32,2048,Apple GPU,17.3,2880x1800,2.7,7,macOS,1796,Creative Professional
+Dell,Intel,Core i5,8,1024,Integrated,13.3,3840x2160,1.35,13,Linux,591,Ultra-Portable / Student
+Lenovo,AMD,Ryzen 3,32,2048,Integrated,15.6,2560x1440,2.62,14,Linux,1236,Creative Professional
+HP,AMD,Ryzen 7,16,2048,NVIDIA RTX 4050,15.6,3840x2160,2.03,12,Windows 11,2276,Gaming
+Acer,Intel,Core i5,64,512,Integrated,13.3,2560x1440,1.52,8,Linux,1203,Creative Professional
+Lenovo,AMD,Ryzen 9,64,512,AMD Radeon RX 6000,14.0,2880x1800,1.34,6,Windows 11,1700,Gaming
+Microsoft,AMD,Ryzen 3,16,256,Integrated,14.0,3840x2160,1.35,13,Windows 11,434,Ultra-Portable / Student
+Dell,AMD,Ryzen 5,16,512,Integrated,17.3,2880x1800,2.19,10,Linux,525,Budget / Basic
+HP,Intel,Core i9,32,1024,NVIDIA RTX 4070,16.0,1920x1080,2.39,16,Windows 11,2603,Gaming
+HP,Intel,Core i7,16,256,NVIDIA RTX 4080,16.0,2880x1800,1.92,15,Linux,2016,Gaming
+Microsoft,Intel,Core i5,64,256,Integrated,16.0,2560x1440,2.07,9,Windows 11,1025,Creative Professional
+Lenovo,Intel,Core i7,64,2048,NVIDIA RTX 3050,17.3,1920x1080,2.75,15,Windows 11,2842,Gaming
+Dell,AMD,Ryzen 7,64,2048,NVIDIA RTX 4060,17.3,2560x1440,2.29,8,Linux,2971,Gaming
+ASUS,AMD,Ryzen 3,16,256,Integrated,15.6,3840x2160,1.93,10,Linux,468,Budget / Basic
+Acer,AMD,Ryzen 5,32,2048,Integrated,15.6,3840x2160,2.31,12,Windows 11,1274,Creative Professional
+Lenovo,Intel,Core i3,16,2048,Integrated,16.0,3840x2160,1.9,13,Linux,1043,Business / General
+HP,AMD,Ryzen 5,16,2048,Integrated,17.3,2560x1440,2.1,7,Linux,1094,Business / General
+Dell,AMD,Ryzen 7,32,1024,NVIDIA RTX 4080,13.3,2560x1440,1.57,6,Windows 11,2512,Gaming
+Apple,Apple,M1 Pro,16,2048,Apple GPU,15.6,2880x1800,2.26,16,macOS,1648,Creative Professional
+Apple,Apple,M3,64,2048,Apple GPU,16.0,2880x1800,1.91,14,macOS,2287,Creative Professional
+ASUS,AMD,Ryzen 5,64,512,Integrated,17.3,2880x1800,2.57,18,Windows 11,1155,Creative Professional
+Microsoft,AMD,Ryzen 9,32,256,NVIDIA RTX 4060,13.3,3840x2160,1.45,15,Linux,2317,Gaming
+HP,Intel,Core i9,8,1024,NVIDIA RTX 4060,14.0,2560x1440,1.6,16,Windows 11,2264,Gaming
+Razer,Intel,Core i5,8,512,Integrated,15.6,2880x1800,2.16,18,Linux,470,Budget / Basic
+HP,Intel,Core i5,64,1024,Integrated,16.0,3840x2160,2.58,9,Windows 11,1367,Creative Professional
+Razer,AMD,Ryzen 7,8,1024,NVIDIA RTX 4050,16.0,2880x1800,2.52,6,Windows 11,1915,Gaming
+Microsoft,AMD,Ryzen 9,8,1024,NVIDIA RTX 4070,16.0,1920x1080,2.14,9,Linux,2312,Gaming
+Lenovo,Intel,Core i9,16,2048,NVIDIA RTX 4060,17.3,2560x1440,2.73,14,Windows 11,2629,Gaming
+Apple,Apple,M3 Max,8,256,Apple GPU,17.3,2880x1800,2.64,12,macOS,1028,Creative Professional
+Acer,AMD,Ryzen 5,16,2048,Integrated,16.0,1920x1080,1.98,7,Windows 11,1011,Business / General
+HP,Intel,Core i3,16,512,Integrated,16.0,2560x1440,2.73,16,Windows 11,595,Budget / Basic
+Microsoft,AMD,Ryzen 5,64,1024,Integrated,15.6,2560x1440,2.3,17,Linux,1369,Creative Professional
+HP,Intel,Core i3,64,2048,Integrated,14.0,2560x1440,1.11,7,Windows 11,1532,Creative Professional
+Razer,Intel,Core i9,8,512,NVIDIA RTX 3060,17.3,2560x1440,2.68,9,Windows 11,2104,Gaming
+Lenovo,Intel,Core i7,64,256,NVIDIA RTX 4080,14.0,2560x1440,1.11,8,Linux,2508,Gaming
+MSI,Intel,Core i7,64,512,NVIDIA RTX 4080,15.6,2880x1800,1.86,18,Windows 11,2724,Gaming
+Acer,Intel,Core i3,64,2048,Integrated,14.0,3840x2160,1.4,8,Linux,1530,Creative Professional
+Lenovo,AMD,Ryzen 9,64,512,NVIDIA RTX 4060,17.3,3840x2160,2.7,7,Linux,2728,Gaming
+Microsoft,AMD,Ryzen 9,8,256,NVIDIA RTX 4060,16.0,2880x1800,2.37,9,Linux,2065,Gaming
+Dell,Intel,Core i3,64,512,Integrated,14.0,1920x1080,1.55,14,Windows 11,1300,Creative Professional
+Apple,Apple,M2 Pro,16,512,Apple GPU,15.6,2880x1800,2.4,14,macOS,1174,Creative Professional
+Acer,Intel,Core i9,8,256,NVIDIA RTX 4090,16.0,2560x1440,2.52,15,Windows 11,2297,Gaming
+HP,AMD,Ryzen 7,16,2048,AMD Radeon RX 6000,14.0,1920x1080,1.4,13,Windows 11,1256,Gaming
+Lenovo,Intel,Core i9,16,256,NVIDIA RTX 3060,14.0,3840x2160,1.11,13,Windows 11,2139,Gaming
+Apple,Apple,M1,32,256,Apple GPU,14.0,2880x1800,1.41,14,macOS,1368,Creative Professional
+Acer,AMD,Ryzen 5,64,1024,Integrated,13.3,3840x2160,1.33,14,Windows 11,1253,Creative Professional
+Lenovo,AMD,Ryzen 5,64,256,Integrated,13.3,2880x1800,1.52,18,Windows 11,1039,Creative Professional
+Apple,Apple,M3 Pro,64,256,Apple GPU,17.3,2560x1440,2.67,15,macOS,1767,Creative Professional
+Lenovo,Intel,Core i5,16,256,Integrated,14.0,3840x2160,1.51,11,Windows 11,494,Budget / Basic
+ASUS,Intel,Core i9,32,256,NVIDIA RTX 3050,16.0,3840x2160,2.12,5,Linux,2213,Gaming
+MSI,Intel,Core i7,32,256,AMD Radeon RX 6000,17.3,2880x1800,2.16,14,Windows 11,931,Gaming
+Apple,Apple,M1,8,2048,Apple GPU,14.0,2880x1800,1.32,17,macOS,1471,Ultra-Portable / Student
+HP,AMD,Ryzen 9,64,256,AMD Radeon RX 6000,17.3,2880x1800,2.53,13,Windows 11,1630,Gaming
+MSI,AMD,Ryzen 5,64,256,Integrated,17.3,3840x2160,2.3,6,Linux,1192,Creative Professional
+MSI,AMD,Ryzen 7,32,256,NVIDIA RTX 4050,14.0,1920x1080,1.34,14,Linux,2000,Gaming
+HP,AMD,Ryzen 9,64,512,NVIDIA RTX 4080,14.0,1920x1080,1.25,17,Windows 11,2926,Gaming
+Acer,Intel,Core i3,8,2048,Integrated,16.0,1920x1080,2.02,17,Windows 11,975,Business / General
+Lenovo,Intel,Core i9,32,1024,NVIDIA RTX 3060,14.0,3840x2160,1.54,8,Windows 11,2587,Gaming
+MSI,Intel,Core i7,8,256,NVIDIA RTX 4060,17.3,2880x1800,2.34,13,Windows 11,1649,Gaming
+Apple,Apple,M2 Pro,8,1024,Apple GPU,14.0,2560x1440,1.59,11,macOS,1230,Creative Professional
+Lenovo,AMD,Ryzen 7,16,1024,NVIDIA RTX 4070,15.6,2880x1800,1.93,7,Windows 11,2124,Gaming
+Dell,Intel,Core i9,16,256,NVIDIA RTX 3060,17.3,3840x2160,1.82,17,Linux,2124,Gaming
+HP,AMD,Ryzen 5,64,1024,Integrated,13.3,1920x1080,1.51,8,Windows 11,1371,Creative Professional
+MSI,AMD,Ryzen 7,16,1024,AMD Radeon RX 6000,15.6,1920x1080,1.93,8,Windows 11,1119,Gaming
+MSI,AMD,Ryzen 9,64,2048,NVIDIA RTX 3060,14.0,2880x1800,1.27,11,Linux,3253,Gaming
+MSI,Intel,Core i3,32,2048,Integrated,16.0,3840x2160,2.1,11,Linux,1300,Creative Professional
+MSI,AMD,Ryzen 5,32,1024,Integrated,17.3,1920x1080,2.49,17,Linux,1007,Creative Professional
+Dell,Intel,Core i5,64,1024,Integrated,14.0,1920x1080,1.16,8,Linux,1297,Creative Professional
+Razer,AMD,Ryzen 3,8,1024,Integrated,15.6,2560x1440,2.28,11,Linux,687,Budget / Basic
+Dell,Intel,Core i7,8,1024,NVIDIA RTX 4060,16.0,1920x1080,1.96,18,Windows 11,2007,Gaming
+Dell,AMD,Ryzen 5,16,512,Integrated,16.0,1920x1080,2.02,14,Windows 11,678,Budget / Basic
+Razer,AMD,Ryzen 5,8,512,Integrated,17.3,3840x2160,2.7,14,Windows 11,593,Budget / Basic
+Apple,Apple,M2,16,2048,Apple GPU,16.0,2560x1440,1.91,8,macOS,1566,Business / General
+Apple,Apple,M2 Pro,32,256,Apple GPU,14.0,1920x1080,1.37,13,macOS,1344,Creative Professional
+MSI,AMD,Ryzen 3,64,256,Integrated,13.3,2560x1440,1.26,16,Windows 11,1033,Creative Professional
+MSI,Intel,Core i9,32,512,NVIDIA RTX 4090,15.6,3840x2160,2.36,13,Windows 11,2658,Gaming
+MSI,AMD,Ryzen 9,32,256,AMD Radeon RX 6000,17.3,3840x2160,1.83,13,Windows 11,1338,Gaming
+Microsoft,Intel,Core i3,8,256,Integrated,15.6,3840x2160,2.12,9,Linux,413,Budget / Basic
+Lenovo,Intel,Core i3,16,2048,Integrated,14.0,3840x2160,1.43,5,Windows 11,1030,Business / General
+Apple,Apple,M2 Pro,16,1024,Apple GPU,15.6,1920x1080,2.68,15,macOS,1273,Creative Professional
+Lenovo,Intel,Core i5,32,256,Integrated,15.6,2880x1800,2.45,16,Linux,774,Creative Professional
+MSI,AMD,Ryzen 5,64,256,Integrated,14.0,1920x1080,1.41,10,Windows 11,1021,Creative Professional
+MSI,AMD,Ryzen 5,16,1024,Integrated,15.6,2880x1800,2.01,18,Linux,742,Business / General
+HP,Intel,Core i5,32,512,Integrated,14.0,1920x1080,1.29,8,Windows 11,868,Creative Professional
+Razer,AMD,Ryzen 5,64,2048,Integrated,13.3,2560x1440,1.34,13,Windows 11,1555,Creative Professional
+Acer,Intel,Core i5,8,1024,Integrated,13.3,1920x1080,1.46,5,Linux,718,Business / General
+Lenovo,Intel,Core i5,64,1024,Integrated,13.3,3840x2160,1.42,9,Linux,1358,Creative Professional
+Lenovo,Intel,Core i9,64,256,AMD Radeon RX 6000,16.0,3840x2160,2.44,18,Linux,1626,Gaming
+Razer,Intel,Core i7,16,2048,NVIDIA RTX 3060,17.3,1920x1080,2.49,8,Linux,2210,Gaming
+MSI,Intel,Core i9,32,2048,NVIDIA RTX 4050,13.3,2880x1800,1.19,9,Linux,2775,Gaming
+ASUS,Intel,Core i5,32,512,Integrated,15.6,3840x2160,2.08,8,Windows 11,858,Creative Professional
+Acer,Intel,Core i9,32,256,NVIDIA RTX 3060,13.3,1920x1080,1.42,10,Windows 11,2333,Gaming
+Razer,AMD,Ryzen 5,16,2048,Integrated,13.3,2880x1800,1.21,7,Linux,1093,Business / General
+Dell,Intel,Core i7,64,512,AMD Radeon RX 6000,15.6,2880x1800,2.7,14,Windows 11,1404,Gaming
+Razer,AMD,Ryzen 9,8,1024,NVIDIA RTX 4050,13.3,2880x1800,1.22,7,Windows 11,2112,Gaming
+HP,AMD,Ryzen 3,8,256,Integrated,16.0,2560x1440,2.24,6,Windows 11,352,Budget / Basic
+Apple,Apple,M1 Pro,64,2048,Apple GPU,17.3,2560x1440,2.0,18,macOS,2108,Creative Professional
+Razer,AMD,Ryzen 7,64,256,AMD Radeon RX 6000,17.3,2880x1800,2.3,12,Windows 11,1366,Gaming
+Razer,Intel,Core i5,16,1024,Integrated,17.3,2880x1800,2.71,8,Windows 11,782,Business / General
+MSI,AMD,Ryzen 3,8,512,Integrated,14.0,3840x2160,1.28,14,Linux,405,Ultra-Portable / Student
+Apple,Apple,M1,8,2048,Apple GPU,16.0,1920x1080,1.9,17,macOS,1505,Business / General
+Apple,Apple,M2 Pro,16,512,Apple GPU,16.0,2560x1440,2.11,8,macOS,1163,Creative Professional
+Microsoft,AMD,Ryzen 9,16,256,NVIDIA RTX 3060,13.3,1920x1080,1.25,5,Windows 11,2179,Gaming
+Lenovo,Intel,Core i9,64,1024,AMD Radeon RX 6000,17.3,3840x2160,2.55,7,Windows 11,1876,Gaming
+ASUS,Intel,Core i5,8,256,Integrated,15.6,2880x1800,2.8,6,Linux,419,Budget / Basic
+Microsoft,AMD,Ryzen 9,32,2048,NVIDIA RTX 4080,14.0,1920x1080,1.29,5,Linux,3067,Gaming
+MSI,Intel,Core i9,8,1024,NVIDIA RTX 4080,14.0,3840x2160,1.49,18,Windows 11,2497,Gaming
+MSI,Intel,Core i5,16,2048,Integrated,17.3,1920x1080,2.15,13,Linux,903,Business / General
+MSI,AMD,Ryzen 5,64,1024,Integrated,13.3,1920x1080,1.11,14,Linux,1358,Creative Professional
+MSI,Intel,Core i7,8,1024,NVIDIA RTX 4070,14.0,3840x2160,1.44,6,Linux,2120,Gaming
+Microsoft,AMD,Ryzen 3,8,1024,Integrated,13.3,3840x2160,1.51,5,Linux,736,Business / General
+Dell,AMD,Ryzen 9,64,2048,NVIDIA RTX 4050,16.0,2560x1440,2.39,14,Linux,3188,Gaming
+MSI,AMD,Ryzen 3,32,512,Integrated,16.0,2880x1800,2.58,13,Windows 11,763,Creative Professional
+ASUS,Intel,Core i3,64,256,Integrated,17.3,1920x1080,1.98,13,Linux,1006,Creative Professional
+HP,AMD,Ryzen 5,16,512,Integrated,16.0,1920x1080,1.9,16,Linux,529,Budget / Basic
+Apple,Apple,M1 Max,16,1024,Apple GPU,17.3,2880x1800,2.51,12,macOS,1375,Creative Professional
+MSI,Intel,Core i5,8,512,Integrated,14.0,3840x2160,1.32,15,Windows 11,455,Ultra-Portable / Student
+MSI,Intel,Core i3,16,1024,Integrated,17.3,3840x2160,1.85,10,Windows 11,704,Business / General
+Lenovo,AMD,Ryzen 9,64,2048,AMD Radeon RX 6000,15.6,1920x1080,2.49,10,Linux,2212,Gaming
+Microsoft,AMD,Ryzen 3,8,512,Integrated,14.0,2560x1440,1.14,9,Windows 11,496,Budget / Basic
+Razer,AMD,Ryzen 5,16,1024,Integrated,17.3,3840x2160,2.59,10,Windows 11,846,Business / General
+Razer,AMD,Ryzen 7,32,2048,NVIDIA RTX 4060,17.3,2880x1800,2.67,8,Linux,2473,Gaming
+HP,Intel,Core i7,64,256,NVIDIA RTX 3060,14.0,2880x1800,1.28,17,Linux,2422,Gaming
+MSI,Intel,Core i7,16,256,NVIDIA RTX 3050,13.3,2560x1440,1.24,11,Windows 11,1654,Gaming
+Apple,Apple,M1,32,256,Apple GPU,17.3,1920x1080,2.17,12,macOS,1202,Creative Professional
+Lenovo,Intel,Core i5,8,256,Integrated,15.6,1920x1080,2.76,14,Windows 11,479,Budget / Basic
+Acer,Intel,Core i3,32,2048,Integrated,16.0,2560x1440,2.4,13,Windows 11,1108,Creative Professional
+Microsoft,AMD,Ryzen 3,16,1024,Integrated,16.0,1920x1080,1.84,5,Windows 11,804,Business / General
+Apple,Apple,M3,32,256,Apple GPU,17.3,2880x1800,2.69,11,macOS,1344,Creative Professional
+Razer,AMD,Ryzen 5,8,512,Integrated,15.6,1920x1080,1.97,18,Windows 11,518,Budget / Basic
+MSI,AMD,Ryzen 5,8,1024,Integrated,16.0,2560x1440,2.12,14,Linux,606,Budget / Basic
+Razer,Intel,Core i9,32,512,AMD Radeon RX 6000,16.0,2880x1800,2.11,6,Linux,1497,Gaming
+MSI,AMD,Ryzen 9,32,2048,NVIDIA RTX 3060,17.3,3840x2160,2.13,18,Windows 11,2835,Gaming
+Razer,Intel,Core i5,8,2048,Integrated,16.0,2880x1800,2.69,6,Linux,946,Business / General
+Microsoft,AMD,Ryzen 5,8,1024,Integrated,16.0,3840x2160,2.19,5,Linux,679,Budget / Basic
+Microsoft,Intel,Core i3,16,1024,Integrated,17.3,3840x2160,2.8,6,Linux,846,Business / General
+HP,AMD,Ryzen 5,32,1024,Integrated,14.0,3840x2160,1.52,9,Linux,953,Creative Professional
+ASUS,AMD,Ryzen 7,64,2048,NVIDIA RTX 3060,13.3,2560x1440,1.53,8,Windows 11,2973,Gaming
+Lenovo,AMD,Ryzen 7,64,2048,NVIDIA RTX 4070,16.0,3840x2160,2.59,7,Linux,2923,Gaming
+Lenovo,Intel,Core i9,64,1024,NVIDIA RTX 4080,15.6,2880x1800,2.51,13,Windows 11,3188,Gaming
+Apple,Apple,M3 Pro,64,512,Apple GPU,15.6,1920x1080,2.49,12,macOS,1811,Creative Professional
+HP,Intel,Core i7,16,2048,NVIDIA RTX 4060,14.0,2880x1800,1.16,7,Windows 11,2389,Gaming
+Razer,Intel,Core i5,16,512,Integrated,16.0,3840x2160,2.54,6,Linux,616,Budget / Basic
+ASUS,Intel,Core i3,64,512,Integrated,16.0,3840x2160,2.05,8,Linux,1256,Creative Professional
+Apple,Apple,M1,8,256,Apple GPU,17.3,3840x2160,2.76,13,macOS,1014,Business / General
+MSI,AMD,Ryzen 7,32,2048,NVIDIA RTX 4050,15.6,2880x1800,2.16,11,Linux,2407,Gaming
+Apple,Apple,M1 Max,64,512,Apple GPU,13.3,1920x1080,1.6,12,macOS,1886,Creative Professional
+ASUS,Intel,Core i3,32,1024,Integrated,17.3,1920x1080,2.47,18,Windows 11,997,Creative Professional
+Microsoft,AMD,Ryzen 5,32,2048,Integrated,13.3,3840x2160,1.33,18,Linux,1252,Creative Professional
+Razer,Intel,Core i3,64,512,Integrated,15.6,2880x1800,2.16,9,Linux,1206,Creative Professional
+Lenovo,Intel,Core i3,64,256,Integrated,15.6,2880x1800,2.6,8,Windows 11,1087,Creative Professional
+HP,Intel,Core i7,32,1024,NVIDIA RTX 4060,13.3,1920x1080,1.59,18,Windows 11,2241,Gaming
+Lenovo,AMD,Ryzen 3,64,2048,Integrated,14.0,3840x2160,1.22,17,Linux,1523,Creative Professional
+Lenovo,AMD,Ryzen 7,16,2048,NVIDIA RTX 4070,13.3,3840x2160,1.53,11,Linux,2444,Gaming
+Razer,AMD,Ryzen 5,8,512,Integrated,15.6,2560x1440,2.23,15,Windows 11,533,Budget / Basic
+Apple,Apple,M2,64,1024,Apple GPU,16.0,3840x2160,2.02,17,macOS,2047,Creative Professional
+Microsoft,AMD,Ryzen 5,64,256,Integrated,16.0,1920x1080,2.36,17,Linux,1167,Creative Professional
+Razer,AMD,Ryzen 3,32,2048,Integrated,15.6,1920x1080,2.7,10,Linux,1288,Creative Professional
+Microsoft,Intel,Core i7,8,1024,AMD Radeon RX 6000,13.3,2560x1440,1.55,7,Windows 11,911,Gaming
+Microsoft,Intel,Core i5,32,2048,Integrated,17.3,2880x1800,2.57,12,Linux,1191,Creative Professional
+Apple,Apple,M1 Pro,32,256,Apple GPU,15.6,1920x1080,1.86,16,macOS,1379,Creative Professional
+ASUS,AMD,Ryzen 7,64,1024,NVIDIA RTX 3060,17.3,2560x1440,2.66,11,Linux,2592,Gaming
+HP,AMD,Ryzen 5,16,512,Integrated,15.6,1920x1080,2.29,10,Linux,567,Budget / Basic
+Dell,AMD,Ryzen 3,16,1024,Integrated,13.3,2560x1440,1.48,14,Linux,668,Budget / Basic
+Microsoft,Intel,Core i7,8,1024,NVIDIA RTX 4090,13.3,1920x1080,1.42,7,Windows 11,2242,Gaming
+HP,Intel,Core i3,16,2048,Integrated,15.6,2560x1440,2.44,5,Linux,906,Business / General
+MSI,AMD,Ryzen 5,32,256,Integrated,14.0,3840x2160,1.34,15,Windows 11,636,Creative Professional
+Dell,AMD,Ryzen 3,64,256,Integrated,14.0,2560x1440,1.37,6,Linux,1126,Creative Professional
+Lenovo,Intel,Core i7,32,256,NVIDIA RTX 3060,13.3,1920x1080,1.24,10,Windows 11,1939,Gaming
+Acer,Intel,Core i3,32,2048,Integrated,16.0,2560x1440,1.96,11,Linux,1129,Creative Professional
+Lenovo,Intel,Core i5,32,256,Integrated,15.6,2560x1440,2.41,18,Windows 11,706,Creative Professional
+MSI,AMD,Ryzen 3,64,512,Integrated,15.6,3840x2160,2.41,10,Windows 11,1175,Creative Professional
+ASUS,AMD,Ryzen 3,32,256,Integrated,15.6,1920x1080,2.22,14,Windows 11,615,Creative Professional
+ASUS,AMD,Ryzen 9,32,512,NVIDIA RTX 4050,13.3,2880x1800,1.18,12,Windows 11,2376,Gaming
+MSI,Intel,Core i3,16,512,Integrated,14.0,1920x1080,1.32,6,Linux,597,Budget / Basic
+ASUS,AMD,Ryzen 5,64,512,Integrated,13.3,2560x1440,1.59,6,Windows 11,1141,Creative Professional
+Lenovo,Intel,Core i7,16,2048,NVIDIA RTX 3050,13.3,1920x1080,1.38,5,Linux,2204,Gaming
+Lenovo,Intel,Core i3,16,512,Integrated,15.6,2880x1800,2.11,16,Windows 11,666,Budget / Basic
+Microsoft,AMD,Ryzen 9,64,1024,NVIDIA RTX 3050,14.0,2560x1440,1.51,13,Windows 11,2805,Gaming
+Lenovo,Intel,Core i7,64,1024,NVIDIA RTX 3060,17.3,1920x1080,1.85,8,Linux,2647,Gaming
+Acer,Intel,Core i5,8,256,Integrated,14.0,3840x2160,1.5,18,Windows 11,317,Budget / Basic
+Apple,Apple,M3 Max,8,1024,Apple GPU,15.6,2880x1800,2.41,15,macOS,1323,Creative Professional
+Apple,Apple,M1,8,2048,Apple GPU,15.6,2880x1800,2.27,8,macOS,1477,Business / General
+Apple,Apple,M3 Max,8,2048,Apple GPU,15.6,2880x1800,2.72,9,macOS,1453,Creative Professional
+Microsoft,AMD,Ryzen 7,16,1024,NVIDIA RTX 4080,16.0,2560x1440,2.56,8,Linux,2161,Gaming
+HP,AMD,Ryzen 5,64,1024,Integrated,16.0,2560x1440,1.84,8,Linux,1386,Creative Professional
+Lenovo,Intel,Core i7,32,256,NVIDIA RTX 4070,15.6,2560x1440,2.7,8,Linux,2000,Gaming
+Razer,Intel,Core i5,64,2048,Integrated,13.3,2560x1440,1.15,10,Windows 11,1566,Creative Professional
+Apple,Apple,M2 Pro,8,256,Apple GPU,15.6,2560x1440,1.82,11,macOS,1009,Creative Professional
+Razer,Intel,Core i9,32,1024,AMD Radeon RX 6000,14.0,3840x2160,1.3,14,Windows 11,1528,Gaming
+Microsoft,Intel,Core i3,64,512,Integrated,15.6,2560x1440,1.97,12,Linux,1134,Creative Professional
+Acer,AMD,Ryzen 3,64,512,Integrated,17.3,2560x1440,2.56,12,Windows 11,1252,Creative Professional
+Razer,AMD,Ryzen 3,32,1024,Integrated,15.6,1920x1080,2.69,8,Windows 11,1021,Creative Professional
+Microsoft,AMD,Ryzen 7,32,1024,NVIDIA RTX 4090,17.3,1920x1080,2.0,6,Linux,2640,Gaming
+Apple,Apple,M2,64,1024,Apple GPU,14.0,2880x1800,1.34,11,macOS,1950,Creative Professional
+MSI,AMD,Ryzen 3,8,512,Integrated,17.3,2880x1800,1.84,5,Windows 11,445,Budget / Basic
+Acer,AMD,Ryzen 3,32,2048,Integrated,15.6,2560x1440,1.84,9,Linux,1160,Creative Professional
+HP,Intel,Core i7,8,512,NVIDIA RTX 3050,16.0,3840x2160,2.69,17,Linux,1785,Gaming
+Microsoft,Intel,Core i3,16,2048,Integrated,14.0,3840x2160,1.51,16,Windows 11,1025,Business / General
+Apple,Apple,M2 Pro,64,2048,Apple GPU,14.0,2880x1800,1.54,16,macOS,2222,Creative Professional
+Lenovo,Intel,Core i3,16,512,Integrated,17.3,3840x2160,2.71,12,Linux,518,Budget / Basic
+ASUS,AMD,Ryzen 9,64,1024,NVIDIA RTX 3050,13.3,3840x2160,1.16,5,Windows 11,2931,Gaming
+Razer,Intel,Core i9,64,1024,NVIDIA RTX 4070,15.6,3840x2160,2.34,18,Windows 11,3050,Gaming
+Razer,Intel,Core i5,32,512,Integrated,17.3,3840x2160,2.21,11,Windows 11,720,Creative Professional
+Acer,Intel,Core i5,64,2048,Integrated,13.3,2880x1800,1.4,16,Linux,1687,Creative Professional
+Apple,Apple,M2,8,1024,Apple GPU,17.3,1920x1080,2.64,16,macOS,1222,Business / General
+HP,AMD,Ryzen 7,64,512,NVIDIA RTX 4060,17.3,3840x2160,2.35,9,Linux,2416,Gaming
+Razer,Intel,Core i7,32,1024,NVIDIA RTX 4080,16.0,1920x1080,2.2,10,Windows 11,2443,Gaming
+Apple,Apple,M1 Pro,32,2048,Apple GPU,17.3,1920x1080,1.89,6,macOS,1808,Creative Professional
+ASUS,Intel,Core i9,32,256,NVIDIA RTX 4090,15.6,2560x1440,2.48,7,Linux,2535,Gaming
+Razer,Intel,Core i5,64,512,Integrated,13.3,2560x1440,1.4,5,Windows 11,1225,Creative Professional
+Microsoft,AMD,Ryzen 5,64,256,Integrated,15.6,2560x1440,1.98,5,Linux,1052,Creative Professional
+Microsoft,Intel,Core i7,64,512,NVIDIA RTX 4060,14.0,1920x1080,1.16,8,Linux,2501,Gaming
+Apple,Apple,M2,8,512,Apple GPU,16.0,2560x1440,2.21,17,macOS,1168,Business / General
+ASUS,AMD,Ryzen 7,16,256,NVIDIA RTX 3050,16.0,3840x2160,2.48,18,Linux,1717,Gaming
+Dell,Intel,Core i9,16,256,NVIDIA RTX 4090,17.3,3840x2160,2.77,5,Linux,2374,Gaming
+Acer,AMD,Ryzen 3,64,2048,Integrated,14.0,2880x1800,1.36,10,Linux,1689,Creative Professional
+Dell,Intel,Core i5,64,512,Integrated,13.3,2560x1440,1.59,5,Linux,1155,Creative Professional
+MSI,Intel,Core i3,64,256,Integrated,17.3,2880x1800,2.62,6,Linux,1087,Creative Professional
+MSI,Intel,Core i5,64,256,Integrated,14.0,3840x2160,1.5,8,Windows 11,1142,Creative Professional
+HP,AMD,Ryzen 3,64,1024,Integrated,14.0,2560x1440,1.59,11,Windows 11,1361,Creative Professional
+Razer,Intel,Core i7,32,256,NVIDIA RTX 3050,17.3,2880x1800,1.82,7,Linux,1964,Gaming
+Razer,Intel,Core i3,32,512,Integrated,17.3,2880x1800,2.49,16,Linux,725,Creative Professional
+MSI,Intel,Core i9,8,1024,NVIDIA RTX 4090,17.3,3840x2160,2.62,13,Windows 11,2570,Gaming
+MSI,AMD,Ryzen 9,64,512,AMD Radeon RX 6000,14.0,2880x1800,1.3,14,Windows 11,1794,Gaming
+Microsoft,AMD,Ryzen 5,64,2048,Integrated,17.3,1920x1080,2.06,10,Linux,1508,Creative Professional
+Apple,Apple,M2 Max,8,256,Apple GPU,17.3,1920x1080,2.69,13,macOS,903,Creative Professional
+MSI,Intel,Core i9,8,256,NVIDIA RTX 4090,16.0,1920x1080,2.43,18,Linux,2265,Gaming
+Razer,Intel,Core i7,16,512,NVIDIA RTX 3050,16.0,2560x1440,2.03,5,Windows 11,1799,Gaming
+Dell,AMD,Ryzen 5,8,512,Integrated,16.0,1920x1080,1.92,5,Windows 11,477,Budget / Basic
+HP,AMD,Ryzen 9,8,2048,NVIDIA RTX 3050,14.0,3840x2160,1.33,13,Windows 11,2317,Gaming
+MSI,Intel,Core i7,16,256,NVIDIA RTX 4070,16.0,2880x1800,2.79,17,Linux,1937,Gaming
+Dell,AMD,Ryzen 9,8,512,NVIDIA RTX 3060,17.3,2880x1800,2.4,5,Linux,2096,Gaming
+Apple,Apple,M1 Pro,8,1024,Apple GPU,13.3,3840x2160,1.17,10,macOS,1178,Creative Professional
+Lenovo,Intel,Core i3,64,512,Integrated,17.3,1920x1080,1.83,11,Windows 11,1215,Creative Professional
+Acer,Intel,Core i5,32,512,Integrated,15.6,2560x1440,2.74,9,Linux,888,Creative Professional
+Lenovo,AMD,Ryzen 5,8,2048,Integrated,16.0,2880x1800,2.25,5,Linux,1000,Business / General
+HP,Intel,Core i9,32,256,NVIDIA RTX 4090,16.0,3840x2160,2.24,15,Windows 11,2607,Gaming
+HP,AMD,Ryzen 3,32,256,Integrated,16.0,1920x1080,2.34,6,Windows 11,685,Creative Professional
+Razer,Intel,Core i3,16,512,Integrated,14.0,2560x1440,1.25,7,Linux,512,Budget / Basic
+Dell,AMD,Ryzen 7,8,1024,NVIDIA RTX 3060,16.0,2560x1440,2.35,11,Windows 11,1961,Gaming
+Acer,Intel,Core i9,8,2048,NVIDIA RTX 4070,15.6,1920x1080,2.73,6,Linux,2574,Gaming
+ASUS,Intel,Core i5,16,256,Integrated,16.0,2560x1440,2.46,6,Linux,421,Budget / Basic
+Lenovo,Intel,Core i9,8,1024,AMD Radeon RX 6000,14.0,2880x1800,1.27,12,Windows 11,1195,Gaming
+Apple,Apple,M1,8,2048,Apple GPU,14.0,3840x2160,1.37,10,macOS,1502,Business / General
+Acer,AMD,Ryzen 7,16,256,NVIDIA RTX 4050,17.3,2560x1440,2.19,5,Linux,1608,Gaming
+MSI,AMD,Ryzen 9,8,2048,NVIDIA RTX 3060,13.3,2880x1800,1.25,14,Windows 11,2541,Gaming
+HP,AMD,Ryzen 5,64,512,Integrated,15.6,2560x1440,2.12,18,Windows 11,1181,Creative Professional
+Apple,Apple,M2 Pro,32,512,Apple GPU,15.6,1920x1080,2.06,16,macOS,1500,Creative Professional
+Dell,Intel,Core i9,32,2048,NVIDIA RTX 4060,14.0,2560x1440,1.12,15,Linux,2823,Gaming
+Dell,AMD,Ryzen 3,32,512,Integrated,14.0,1920x1080,1.26,8,Windows 11,722,Creative Professional
+Dell,Intel,Core i7,32,1024,NVIDIA RTX 4070,16.0,1920x1080,2.01,6,Linux,2353,Gaming
+Dell,AMD,Ryzen 7,8,1024,NVIDIA RTX 3060,14.0,2560x1440,1.49,13,Linux,1914,Gaming
+Razer,Intel,Core i9,64,2048,NVIDIA RTX 4060,16.0,2880x1800,2.69,16,Linux,3128,Gaming
+MSI,AMD,Ryzen 9,32,512,NVIDIA RTX 4090,17.3,1920x1080,2.31,5,Linux,2665,Gaming
+Razer,AMD,Ryzen 7,16,512,NVIDIA RTX 4050,16.0,3840x2160,2.75,6,Linux,1804,Gaming
+Lenovo,Intel,Core i9,16,256,NVIDIA RTX 3060,15.6,1920x1080,1.99,11,Linux,2082,Gaming
+Razer,Intel,Core i9,64,256,NVIDIA RTX 4090,13.3,3840x2160,1.25,10,Linux,3043,Gaming
+Acer,AMD,Ryzen 7,16,256,NVIDIA RTX 4080,16.0,3840x2160,1.88,5,Linux,2077,Gaming
+MSI,AMD,Ryzen 7,32,256,NVIDIA RTX 4080,16.0,3840x2160,2.7,11,Windows 11,2101,Gaming
+Razer,Intel,Core i5,8,2048,Integrated,15.6,1920x1080,2.77,8,Linux,822,Business / General
+ASUS,Intel,Core i7,8,2048,NVIDIA RTX 4090,15.6,2880x1800,2.77,10,Linux,2590,Gaming
+Acer,Intel,Core i5,16,1024,Integrated,15.6,1920x1080,1.9,8,Linux,669,Budget / Basic
+Microsoft,AMD,Ryzen 5,16,1024,Integrated,13.3,3840x2160,1.18,6,Linux,802,Business / General
+HP,AMD,Ryzen 9,32,1024,NVIDIA RTX 3060,15.6,3840x2160,2.38,7,Windows 11,2472,Gaming
+ASUS,AMD,Ryzen 3,64,256,Integrated,17.3,1920x1080,2.35,8,Linux,1194,Creative Professional
+Lenovo,Intel,Core i5,8,512,Integrated,17.3,2560x1440,2.3,10,Windows 11,483,Budget / Basic
+Acer,AMD,Ryzen 3,32,1024,Integrated,16.0,1920x1080,2.58,17,Linux,909,Creative Professional
+Acer,Intel,Core i7,32,1024,NVIDIA RTX 4050,14.0,2560x1440,1.12,5,Linux,2079,Gaming
+MSI,Intel,Core i3,64,2048,Integrated,16.0,2880x1800,2.38,12,Windows 11,1544,Creative Professional
+Apple,Apple,M3,32,1024,Apple GPU,14.0,1920x1080,1.22,14,macOS,1612,Creative Professional
+MSI,AMD,Ryzen 5,64,1024,Integrated,17.3,2560x1440,1.98,10,Windows 11,1269,Creative Professional
+Microsoft,Intel,Core i5,16,256,Integrated,13.3,3840x2160,1.51,16,Linux,457,Budget / Basic
+Apple,Apple,M2 Max,32,1024,Apple GPU,13.3,1920x1080,1.55,16,macOS,1508,Creative Professional
+Microsoft,AMD,Ryzen 7,64,512,NVIDIA RTX 4060,13.3,2560x1440,1.56,14,Linux,2447,Gaming
+Razer,Intel,Core i3,16,1024,Integrated,16.0,3840x2160,2.57,13,Linux,844,Business / General
+Dell,AMD,Ryzen 9,16,1024,AMD Radeon RX 6000,17.3,3840x2160,2.35,16,Linux,1386,Gaming
+Dell,AMD,Ryzen 5,64,256,Integrated,13.3,2560x1440,1.26,5,Windows 11,1070,Creative Professional
+Lenovo,AMD,Ryzen 3,8,1024,Integrated,16.0,3840x2160,2.31,18,Windows 11,573,Budget / Basic
+Acer,Intel,Core i7,64,2048,NVIDIA RTX 4050,13.3,3840x2160,1.51,11,Linux,2738,Gaming
+HP,Intel,Core i9,8,512,NVIDIA RTX 3060,14.0,2880x1800,1.59,10,Linux,2134,Gaming
+ASUS,Intel,Core i5,64,256,Integrated,13.3,2560x1440,1.25,8,Linux,1114,Creative Professional
+Dell,AMD,Ryzen 5,64,512,Integrated,15.6,2880x1800,2.33,16,Windows 11,1113,Creative Professional
+Acer,AMD,Ryzen 5,32,2048,Integrated,16.0,1920x1080,2.76,18,Windows 11,1122,Creative Professional
+MSI,Intel,Core i3,8,1024,Integrated,14.0,1920x1080,1.55,10,Windows 11,624,Budget / Basic
+Apple,Apple,M2 Max,64,256,Apple GPU,17.3,2880x1800,2.4,5,macOS,1745,Creative Professional
+Razer,Intel,Core i9,8,512,AMD Radeon RX 6000,17.3,1920x1080,2.16,13,Linux,1034,Gaming
+ASUS,AMD,Ryzen 9,32,512,NVIDIA RTX 4070,13.3,3840x2160,1.12,9,Linux,2570,Gaming
+Microsoft,Intel,Core i3,32,2048,Integrated,13.3,1920x1080,1.4,6,Windows 11,1160,Creative Professional
+Dell,Intel,Core i3,16,256,Integrated,14.0,2880x1800,1.14,6,Windows 11,497,Budget / Basic
+Dell,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,17.3,2560x1440,2.1,15,Windows 11,2259,Gaming
+MSI,Intel,Core i7,64,2048,NVIDIA RTX 4080,17.3,3840x2160,1.97,7,Linux,3054,Gaming
+Lenovo,AMD,Ryzen 9,8,512,NVIDIA RTX 4080,17.3,2880x1800,2.19,6,Linux,2285,Gaming
+Acer,AMD,Ryzen 3,16,512,Integrated,15.6,2560x1440,2.39,7,Windows 11,514,Budget / Basic
+MSI,Intel,Core i7,32,1024,NVIDIA RTX 4050,13.3,3840x2160,1.11,9,Linux,2100,Gaming
+Lenovo,AMD,Ryzen 9,32,2048,NVIDIA RTX 4090,17.3,2560x1440,2.2,18,Windows 11,3134,Gaming
+MSI,AMD,Ryzen 7,8,256,NVIDIA RTX 4050,16.0,3840x2160,2.26,10,Windows 11,1599,Gaming
+Dell,AMD,Ryzen 5,8,512,Integrated,13.3,1920x1080,1.18,7,Linux,462,Budget / Basic
+HP,AMD,Ryzen 9,8,512,NVIDIA RTX 4050,14.0,3840x2160,1.47,12,Linux,1921,Gaming
+Razer,AMD,Ryzen 9,8,1024,NVIDIA RTX 4090,14.0,1920x1080,1.29,6,Windows 11,2611,Gaming
+MSI,Intel,Core i5,8,1024,Integrated,15.6,1920x1080,1.98,11,Windows 11,585,Budget / Basic
+Apple,Apple,M3 Pro,8,512,Apple GPU,14.0,2560x1440,1.55,8,macOS,1049,Creative Professional
+Microsoft,AMD,Ryzen 7,8,256,NVIDIA RTX 4060,17.3,1920x1080,2.42,13,Linux,1700,Gaming
+MSI,Intel,Core i5,16,256,Integrated,16.0,2560x1440,1.98,6,Linux,582,Budget / Basic
+MSI,AMD,Ryzen 5,8,2048,Integrated,14.0,1920x1080,1.3,13,Windows 11,917,Ultra-Portable / Student
+MSI,Intel,Core i3,16,1024,Integrated,16.0,2880x1800,2.6,11,Windows 11,815,Business / General
+Lenovo,Intel,Core i3,32,512,Integrated,13.3,2560x1440,1.19,14,Linux,774,Creative Professional
+Acer,Intel,Core i7,16,512,NVIDIA RTX 3060,16.0,2880x1800,2.4,8,Linux,1869,Gaming
+Razer,Intel,Core i7,32,2048,NVIDIA RTX 3060,17.3,3840x2160,2.36,17,Linux,2433,Gaming
+Lenovo,AMD,Ryzen 3,8,512,Integrated,13.3,1920x1080,1.11,11,Windows 11,559,Ultra-Portable / Student
+Microsoft,AMD,Ryzen 3,16,2048,Integrated,17.3,2880x1800,2.79,12,Windows 11,1065,Business / General
+HP,Intel,Core i5,16,512,Integrated,15.6,1920x1080,2.26,15,Linux,515,Budget / Basic
+Acer,AMD,Ryzen 9,16,256,AMD Radeon RX 6000,17.3,2560x1440,1.81,11,Linux,1003,Gaming
+Acer,AMD,Ryzen 7,8,256,NVIDIA RTX 4080,17.3,2560x1440,2.14,9,Linux,1821,Gaming
+ASUS,AMD,Ryzen 5,32,2048,Integrated,16.0,2560x1440,2.09,7,Linux,1108,Creative Professional
+Lenovo,Intel,Core i5,32,2048,Integrated,17.3,3840x2160,2.05,16,Linux,1232,Creative Professional
+Apple,Apple,M3 Pro,32,512,Apple GPU,13.3,2880x1800,1.34,7,macOS,1368,Creative Professional
+Apple,Apple,M2 Pro,32,256,Apple GPU,13.3,2560x1440,1.13,18,macOS,1317,Creative Professional
+Lenovo,Intel,Core i5,8,1024,Integrated,17.3,2560x1440,2.04,13,Linux,557,Budget / Basic
+HP,Intel,Core i3,8,256,Integrated,14.0,3840x2160,1.23,7,Linux,388,Budget / Basic
+Razer,AMD,Ryzen 5,8,256,Integrated,15.6,1920x1080,2.17,13,Linux,476,Budget / Basic
+ASUS,Intel,Core i5,16,1024,Integrated,14.0,3840x2160,1.1,6,Linux,726,Business / General
+Apple,Apple,M1 Pro,64,1024,Apple GPU,16.0,2560x1440,2.36,8,macOS,1958,Creative Professional
+Apple,Apple,M2 Max,8,2048,Apple GPU,13.3,2560x1440,1.19,14,macOS,1589,Creative Professional
+Dell,Intel,Core i7,32,1024,NVIDIA RTX 4090,16.0,1920x1080,2.57,16,Windows 11,2603,Gaming
+ASUS,Intel,Core i9,64,512,NVIDIA RTX 3050,15.6,2880x1800,2.19,12,Linux,2779,Gaming
+Razer,Intel,Core i9,32,256,NVIDIA RTX 4080,13.3,3840x2160,1.58,12,Linux,2415,Gaming
+Dell,AMD,Ryzen 9,8,1024,NVIDIA RTX 3050,17.3,1920x1080,2.57,5,Windows 11,2164,Gaming
+Razer,Intel,Core i7,64,256,NVIDIA RTX 4060,13.3,1920x1080,1.46,13,Linux,2335,Gaming
+Razer,AMD,Ryzen 9,8,1024,NVIDIA RTX 4060,13.3,2880x1800,1.34,14,Linux,2338,Gaming
+HP,AMD,Ryzen 7,64,512,NVIDIA RTX 4080,16.0,2880x1800,2.02,12,Linux,2726,Gaming
+Apple,Apple,M1 Pro,16,256,Apple GPU,13.3,1920x1080,1.5,6,macOS,1085,Creative Professional
+Razer,AMD,Ryzen 3,64,2048,Integrated,16.0,2880x1800,2.7,15,Linux,1512,Creative Professional
+ASUS,Intel,Core i9,16,1024,NVIDIA RTX 3050,15.6,1920x1080,2.12,6,Windows 11,2229,Gaming
+Razer,Intel,Core i9,8,2048,NVIDIA RTX 3050,13.3,3840x2160,1.31,11,Linux,2483,Gaming
+MSI,AMD,Ryzen 9,32,512,NVIDIA RTX 3060,17.3,3840x2160,2.28,7,Windows 11,2395,Gaming
+MSI,Intel,Core i3,16,256,Integrated,16.0,3840x2160,2.41,15,Windows 11,588,Budget / Basic
+Apple,Apple,M1 Max,64,256,Apple GPU,17.3,3840x2160,1.83,6,macOS,1694,Creative Professional
+HP,AMD,Ryzen 7,32,1024,NVIDIA RTX 4090,15.6,3840x2160,1.95,9,Linux,2587,Gaming
+Razer,AMD,Ryzen 5,64,1024,Integrated,16.0,1920x1080,1.92,7,Windows 11,1262,Creative Professional
+ASUS,AMD,Ryzen 7,64,256,NVIDIA RTX 3050,13.3,2560x1440,1.17,11,Windows 11,2345,Gaming
+Dell,Intel,Core i3,64,512,Integrated,16.0,1920x1080,1.85,7,Windows 11,1113,Creative Professional
+HP,AMD,Ryzen 9,64,512,NVIDIA RTX 3050,17.3,2880x1800,2.23,11,Linux,2605,Gaming
+Lenovo,Intel,Core i5,64,2048,Integrated,16.0,3840x2160,1.91,17,Windows 11,1675,Creative Professional
+Microsoft,Intel,Core i5,64,256,Integrated,13.3,3840x2160,1.51,11,Linux,1121,Creative Professional
+Microsoft,AMD,Ryzen 9,8,256,NVIDIA RTX 4070,14.0,2880x1800,1.56,9,Linux,2033,Gaming
+Microsoft,Intel,Core i5,16,256,Integrated,17.3,1920x1080,2.39,17,Windows 11,482,Budget / Basic
+ASUS,Intel,Core i3,32,256,Integrated,13.3,3840x2160,1.36,12,Windows 11,728,Creative Professional
+ASUS,AMD,Ryzen 5,32,2048,Integrated,16.0,2880x1800,2.19,9,Windows 11,1288,Creative Professional
+HP,Intel,Core i7,16,512,NVIDIA RTX 4080,13.3,1920x1080,1.4,15,Linux,2145,Gaming
+HP,AMD,Ryzen 3,32,512,Integrated,13.3,2560x1440,1.48,6,Linux,896,Creative Professional
+Lenovo,Intel,Core i3,16,2048,Integrated,13.3,3840x2160,1.47,12,Windows 11,1063,Business / General
+Acer,AMD,Ryzen 7,8,256,NVIDIA RTX 4060,15.6,2880x1800,2.44,17,Windows 11,1694,Gaming
+Lenovo,AMD,Ryzen 7,64,256,NVIDIA RTX 4080,13.3,2560x1440,1.57,7,Linux,2638,Gaming
+Lenovo,Intel,Core i5,16,1024,Integrated,13.3,2880x1800,1.57,14,Linux,688,Budget / Basic
+Acer,Intel,Core i9,64,512,NVIDIA RTX 3060,14.0,2560x1440,1.57,17,Linux,2786,Gaming
+MSI,Intel,Core i3,64,2048,Integrated,16.0,2880x1800,2.22,15,Windows 11,1660,Creative Professional
+Lenovo,Intel,Core i7,64,1024,NVIDIA RTX 4090,17.3,2560x1440,2.61,10,Linux,2909,Gaming
+HP,AMD,Ryzen 3,8,256,Integrated,15.6,3840x2160,2.43,14,Linux,378,Budget / Basic
+Dell,AMD,Ryzen 3,64,1024,Integrated,17.3,2880x1800,2.75,17,Windows 11,1306,Creative Professional
+MSI,Intel,Core i5,64,2048,Integrated,14.0,2560x1440,1.12,5,Linux,1626,Creative Professional
+ASUS,AMD,Ryzen 3,32,512,Integrated,15.6,3840x2160,2.17,9,Windows 11,863,Creative Professional
+Lenovo,AMD,Ryzen 5,8,512,Integrated,15.6,1920x1080,1.81,16,Windows 11,454,Budget / Basic
+Microsoft,Intel,Core i5,16,1024,Integrated,13.3,1920x1080,1.25,11,Windows 11,720,Ultra-Portable / Student
+MSI,Intel,Core i3,8,2048,Integrated,15.6,3840x2160,2.11,16,Linux,843,Business / General
+MSI,Intel,Core i7,16,256,NVIDIA RTX 4060,13.3,2560x1440,1.26,17,Windows 11,1809,Gaming
+Dell,AMD,Ryzen 7,64,1024,NVIDIA RTX 4080,13.3,3840x2160,1.5,12,Linux,2778,Gaming
+Apple,Apple,M3 Max,32,1024,Apple GPU,14.0,3840x2160,1.36,12,macOS,1644,Creative Professional
+Dell,Intel,Core i7,32,512,NVIDIA RTX 3050,15.6,2880x1800,2.76,5,Linux,2065,Gaming
+Microsoft,AMD,Ryzen 5,8,256,Integrated,14.0,2560x1440,1.13,16,Linux,388,Ultra-Portable / Student
+Microsoft,Intel,Core i9,8,256,NVIDIA RTX 3050,15.6,2560x1440,2.39,6,Linux,1810,Gaming
+MSI,Intel,Core i7,64,2048,NVIDIA RTX 4050,16.0,3840x2160,2.51,9,Windows 11,2888,Gaming
+MSI,Intel,Core i7,64,512,NVIDIA RTX 4050,17.3,1920x1080,2.22,18,Windows 11,2461,Gaming
+Razer,AMD,Ryzen 9,8,1024,NVIDIA RTX 3060,14.0,2880x1800,1.12,12,Linux,2218,Gaming
+Dell,AMD,Ryzen 7,16,1024,NVIDIA RTX 3060,14.0,3840x2160,1.5,15,Windows 11,2101,Gaming
+Dell,AMD,Ryzen 5,8,1024,Integrated,15.6,2560x1440,2.6,5,Windows 11,645,Budget / Basic
+Apple,Apple,M3,64,1024,Apple GPU,17.3,3840x2160,2.54,15,macOS,1943,Creative Professional
+Dell,Intel,Core i3,32,1024,Integrated,13.3,1920x1080,1.49,16,Linux,1034,Creative Professional
+Acer,Intel,Core i7,16,256,NVIDIA RTX 4060,14.0,2560x1440,1.35,12,Windows 11,1710,Gaming
+Dell,AMD,Ryzen 9,16,1024,NVIDIA RTX 3050,15.6,1920x1080,2.64,8,Windows 11,2292,Gaming
+MSI,AMD,Ryzen 9,8,256,NVIDIA RTX 4080,15.6,2560x1440,1.92,14,Linux,2146,Gaming
+Dell,AMD,Ryzen 7,8,256,AMD Radeon RX 6000,17.3,2880x1800,2.65,17,Windows 11,737,Gaming
+ASUS,Intel,Core i5,32,2048,Integrated,15.6,1920x1080,2.15,8,Linux,1294,Creative Professional
+Lenovo,AMD,Ryzen 9,8,2048,NVIDIA RTX 4060,15.6,1920x1080,2.19,16,Windows 11,2503,Gaming
+Microsoft,AMD,Ryzen 3,8,2048,Integrated,17.3,2880x1800,1.91,8,Linux,880,Business / General
+Apple,Apple,M1,16,512,Apple GPU,13.3,1920x1080,1.17,17,macOS,1128,Ultra-Portable / Student
+Dell,AMD,Ryzen 9,32,256,NVIDIA RTX 4090,15.6,2880x1800,2.14,14,Linux,2593,Gaming
+MSI,AMD,Ryzen 7,16,256,NVIDIA RTX 4050,14.0,2560x1440,1.27,13,Linux,1650,Gaming
+MSI,Intel,Core i5,64,512,Integrated,15.6,2880x1800,2.11,12,Linux,1189,Creative Professional
+Razer,AMD,Ryzen 5,32,1024,Integrated,13.3,3840x2160,1.42,14,Linux,1038,Creative Professional
+HP,AMD,Ryzen 3,64,2048,Integrated,14.0,2880x1800,1.25,17,Linux,1699,Creative Professional
+Acer,AMD,Ryzen 9,32,1024,NVIDIA RTX 4050,14.0,2880x1800,1.3,18,Windows 11,2515,Gaming
+MSI,AMD,Ryzen 3,32,2048,Integrated,15.6,3840x2160,2.52,17,Windows 11,1129,Creative Professional
+Dell,Intel,Core i5,8,1024,Integrated,13.3,2560x1440,1.26,8,Windows 11,568,Budget / Basic
+HP,AMD,Ryzen 7,64,256,NVIDIA RTX 3050,13.3,2880x1800,1.56,6,Windows 11,2393,Gaming
+Acer,Intel,Core i7,8,1024,NVIDIA RTX 4060,14.0,1920x1080,1.16,15,Linux,2023,Gaming
+ASUS,AMD,Ryzen 5,8,512,Integrated,14.0,2560x1440,1.12,8,Linux,437,Budget / Basic
+MSI,Intel,Core i7,64,512,NVIDIA RTX 4080,13.3,3840x2160,1.45,10,Windows 11,2777,Gaming
+MSI,AMD,Ryzen 7,8,1024,AMD Radeon RX 6000,15.6,3840x2160,2.63,10,Windows 11,863,Gaming
+Apple,Apple,M3 Max,64,1024,Apple GPU,13.3,3840x2160,1.54,5,macOS,1946,Creative Professional
+HP,Intel,Core i5,16,2048,Integrated,15.6,3840x2160,2.21,14,Linux,934,Business / General
+MSI,Intel,Core i9,8,1024,NVIDIA RTX 4080,17.3,2880x1800,2.28,17,Windows 11,2396,Gaming
+Razer,Intel,Core i9,8,256,NVIDIA RTX 4080,16.0,2880x1800,1.88,12,Windows 11,2190,Gaming
+Lenovo,Intel,Core i9,8,2048,NVIDIA RTX 4080,13.3,3840x2160,1.35,17,Linux,2605,Gaming
+HP,AMD,Ryzen 7,64,256,NVIDIA RTX 3060,15.6,2880x1800,2.09,5,Windows 11,2447,Gaming
+Razer,AMD,Ryzen 9,64,2048,NVIDIA RTX 4060,13.3,2560x1440,1.48,12,Linux,3234,Gaming
+Razer,AMD,Ryzen 3,32,1024,Integrated,14.0,3840x2160,1.11,17,Windows 11,1003,Creative Professional
+Acer,Intel,Core i7,8,256,NVIDIA RTX 4050,16.0,2880x1800,2.13,6,Windows 11,1578,Gaming
+HP,AMD,Ryzen 5,16,256,Integrated,13.3,3840x2160,1.26,8,Windows 11,488,Budget / Basic
+Lenovo,AMD,Ryzen 5,16,1024,Integrated,13.3,1920x1080,1.54,9,Linux,672,Budget / Basic
+Acer,Intel,Core i5,8,1024,Integrated,14.0,2560x1440,1.48,11,Linux,576,Budget / Basic
+MSI,AMD,Ryzen 5,64,512,Integrated,16.0,3840x2160,2.41,11,Linux,1283,Creative Professional
+Acer,AMD,Ryzen 5,32,2048,Integrated,17.3,1920x1080,2.18,9,Linux,1295,Creative Professional
+MSI,AMD,Ryzen 7,64,1024,NVIDIA RTX 4070,15.6,2560x1440,1.92,15,Linux,2803,Gaming
+ASUS,AMD,Ryzen 3,32,512,Integrated,14.0,1920x1080,1.49,13,Linux,809,Creative Professional
+ASUS,Intel,Core i3,64,2048,Integrated,13.3,3840x2160,1.4,5,Linux,1561,Creative Professional
+Acer,Intel,Core i3,16,1024,Integrated,15.6,1920x1080,2.06,6,Linux,773,Business / General
+Dell,AMD,Ryzen 9,16,1024,NVIDIA RTX 4080,13.3,2560x1440,1.41,8,Windows 11,2605,Gaming
+HP,AMD,Ryzen 9,64,256,NVIDIA RTX 4080,14.0,2560x1440,1.36,12,Windows 11,2980,Gaming
+Acer,Intel,Core i3,16,256,Integrated,13.3,2560x1440,1.12,10,Linux,593,Budget / Basic
+Apple,Apple,M2 Pro,32,2048,Apple GPU,13.3,3840x2160,1.41,9,macOS,1731,Creative Professional
+Lenovo,AMD,Ryzen 3,8,1024,Integrated,17.3,3840x2160,2.66,16,Windows 11,643,Budget / Basic
+HP,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,17.3,1920x1080,2.38,9,Linux,2366,Gaming
+Acer,AMD,Ryzen 5,64,2048,Integrated,16.0,2560x1440,1.99,9,Windows 11,1677,Creative Professional
+Apple,Apple,M2 Pro,64,2048,Apple GPU,17.3,2560x1440,2.42,12,macOS,2218,Creative Professional
+Acer,AMD,Ryzen 5,64,256,Integrated,16.0,2560x1440,1.97,16,Windows 11,1076,Creative Professional
+Apple,Apple,M2 Pro,32,2048,Apple GPU,13.3,1920x1080,1.22,15,macOS,1789,Creative Professional
+Razer,AMD,Ryzen 9,64,1024,NVIDIA RTX 3060,16.0,2880x1800,2.64,12,Linux,2984,Gaming
+Dell,Intel,Core i3,32,256,Integrated,14.0,2560x1440,1.2,15,Windows 11,605,Creative Professional
+Apple,Apple,M2 Max,16,256,Apple GPU,14.0,1920x1080,1.3,9,macOS,1150,Creative Professional
+Acer,AMD,Ryzen 3,64,2048,Integrated,13.3,3840x2160,1.14,9,Windows 11,1534,Creative Professional
+Microsoft,Intel,Core i5,8,2048,Integrated,14.0,2880x1800,1.19,12,Windows 11,970,Ultra-Portable / Student
+Razer,AMD,Ryzen 7,32,2048,NVIDIA RTX 4070,15.6,3840x2160,2.3,13,Linux,2532,Gaming
+Razer,AMD,Ryzen 9,64,2048,NVIDIA RTX 4070,17.3,2560x1440,1.98,5,Windows 11,3289,Gaming
+Microsoft,AMD,Ryzen 7,16,1024,NVIDIA RTX 4070,13.3,1920x1080,1.53,11,Windows 11,2202,Gaming
+Lenovo,AMD,Ryzen 9,64,256,AMD Radeon RX 6000,13.3,2560x1440,1.21,14,Linux,1644,Gaming
+ASUS,AMD,Ryzen 5,8,1024,Integrated,14.0,3840x2160,1.45,14,Windows 11,719,Business / General
+Razer,Intel,Core i3,8,512,Integrated,13.3,3840x2160,1.13,10,Linux,451,Budget / Basic
+Apple,Apple,M2,32,512,Apple GPU,16.0,2880x1800,1.89,17,macOS,1392,Creative Professional
+Razer,Intel,Core i5,8,1024,Integrated,15.6,2880x1800,2.11,8,Linux,682,Budget / Basic
+Lenovo,Intel,Core i5,64,1024,Integrated,15.6,1920x1080,1.92,8,Linux,1344,Creative Professional
+Apple,Apple,M2 Max,32,2048,Apple GPU,17.3,2560x1440,2.78,6,macOS,1897,Creative Professional
+HP,AMD,Ryzen 7,64,1024,NVIDIA RTX 4050,13.3,3840x2160,1.13,12,Windows 11,2603,Gaming
+Acer,AMD,Ryzen 5,64,1024,Integrated,13.3,3840x2160,1.56,17,Linux,1351,Creative Professional
+Apple,Apple,M3,16,2048,Apple GPU,17.3,3840x2160,1.85,14,macOS,1542,Business / General
+Razer,AMD,Ryzen 5,32,256,Integrated,14.0,2880x1800,1.53,17,Windows 11,782,Creative Professional
+Dell,AMD,Ryzen 7,8,2048,NVIDIA RTX 3060,14.0,3840x2160,1.35,5,Linux,2145,Gaming
+Dell,AMD,Ryzen 5,8,2048,Integrated,16.0,3840x2160,2.42,8,Windows 11,809,Business / General
+Lenovo,AMD,Ryzen 7,64,512,NVIDIA RTX 3060,13.3,1920x1080,1.2,14,Linux,2532,Gaming
+HP,Intel,Core i9,32,1024,NVIDIA RTX 4090,16.0,3840x2160,1.92,8,Linux,2813,Gaming
+Razer,Intel,Core i9,16,256,NVIDIA RTX 4070,14.0,2880x1800,1.53,16,Linux,2260,Gaming
+MSI,Intel,Core i7,16,512,NVIDIA RTX 4070,17.3,2880x1800,2.07,7,Linux,1928,Gaming
+Apple,Apple,M2 Max,16,2048,Apple GPU,14.0,1920x1080,1.56,17,macOS,1540,Creative Professional
+Microsoft,Intel,Core i5,32,2048,Integrated,15.6,1920x1080,2.1,12,Linux,1273,Creative Professional
+Acer,AMD,Ryzen 3,32,512,Integrated,16.0,3840x2160,2.44,11,Linux,783,Creative Professional
+Acer,AMD,Ryzen 7,8,256,NVIDIA RTX 3060,14.0,2560x1440,1.21,14,Linux,1606,Gaming
+Apple,Apple,M3 Pro,8,1024,Apple GPU,13.3,2880x1800,1.25,10,macOS,1227,Creative Professional
+Acer,AMD,Ryzen 7,64,512,NVIDIA RTX 3060,13.3,2880x1800,1.16,11,Windows 11,2455,Gaming
+ASUS,Intel,Core i3,16,1024,Integrated,14.0,3840x2160,1.12,8,Windows 11,668,Budget / Basic
+ASUS,AMD,Ryzen 7,64,2048,AMD Radeon RX 6000,16.0,3840x2160,2.45,11,Linux,1876,Gaming
+Microsoft,AMD,Ryzen 5,64,256,Integrated,16.0,2880x1800,1.82,11,Windows 11,1010,Creative Professional
+Razer,AMD,Ryzen 7,8,512,NVIDIA RTX 4080,13.3,1920x1080,1.39,17,Windows 11,1913,Gaming
+Lenovo,Intel,Core i3,16,1024,Integrated,15.6,2560x1440,2.63,17,Linux,702,Business / General
+Lenovo,AMD,Ryzen 5,64,512,Integrated,15.6,2880x1800,2.15,17,Linux,1241,Creative Professional
+Apple,Apple,M1,16,256,Apple GPU,17.3,2560x1440,2.59,18,macOS,1018,Business / General
+MSI,Intel,Core i7,16,2048,NVIDIA RTX 4050,15.6,1920x1080,1.99,18,Windows 11,2260,Gaming
+ASUS,AMD,Ryzen 9,16,512,NVIDIA RTX 3060,14.0,3840x2160,1.18,6,Windows 11,2135,Gaming
+ASUS,AMD,Ryzen 3,32,2048,Integrated,16.0,3840x2160,2.17,13,Windows 11,1179,Creative Professional
+Lenovo,Intel,Core i7,32,512,NVIDIA RTX 3060,17.3,3840x2160,2.11,9,Linux,2022,Gaming
+Razer,Intel,Core i3,32,512,Integrated,16.0,2560x1440,1.94,16,Windows 11,818,Creative Professional
+Apple,Apple,M2,32,256,Apple GPU,17.3,2880x1800,1.82,7,macOS,1259,Creative Professional
+Apple,Apple,M3 Pro,8,2048,Apple GPU,16.0,1920x1080,2.41,9,macOS,1454,Creative Professional
+Razer,AMD,Ryzen 5,64,256,Integrated,16.0,2880x1800,2.2,10,Windows 11,1131,Creative Professional
+ASUS,Intel,Core i9,64,256,NVIDIA RTX 4070,15.6,2560x1440,2.69,9,Windows 11,2866,Gaming
+MSI,Intel,Core i3,64,512,Integrated,14.0,1920x1080,1.11,13,Windows 11,1109,Creative Professional
+Acer,AMD,Ryzen 5,16,2048,Integrated,14.0,2560x1440,1.19,12,Linux,1094,Ultra-Portable / Student
+Apple,Apple,M1 Max,16,1024,Apple GPU,15.6,3840x2160,2.64,16,macOS,1334,Creative Professional
+Razer,Intel,Core i9,32,512,AMD Radeon RX 6000,17.3,2560x1440,2.42,18,Linux,1428,Gaming
+Razer,Intel,Core i3,16,512,Integrated,15.6,2880x1800,2.41,18,Linux,685,Budget / Basic
+ASUS,Intel,Core i9,32,512,NVIDIA RTX 4050,14.0,1920x1080,1.22,8,Windows 11,2307,Gaming
+Lenovo,AMD,Ryzen 3,64,256,Integrated,15.6,3840x2160,2.7,15,Linux,1177,Creative Professional
+Lenovo,Intel,Core i5,16,2048,Integrated,14.0,3840x2160,1.28,11,Linux,928,Ultra-Portable / Student
+ASUS,AMD,Ryzen 7,64,1024,AMD Radeon RX 6000,14.0,1920x1080,1.11,8,Linux,1559,Gaming
+MSI,AMD,Ryzen 9,16,256,NVIDIA RTX 3050,17.3,2880x1800,2.72,14,Linux,2068,Gaming
+Dell,Intel,Core i7,32,256,NVIDIA RTX 3050,16.0,3840x2160,2.08,16,Linux,1922,Gaming
+MSI,AMD,Ryzen 3,16,1024,Integrated,16.0,2560x1440,2.8,11,Windows 11,664,Budget / Basic
+MSI,AMD,Ryzen 7,32,2048,NVIDIA RTX 3050,16.0,2560x1440,2.13,16,Windows 11,2493,Gaming
+HP,AMD,Ryzen 5,8,2048,Integrated,16.0,1920x1080,2.43,7,Windows 11,914,Business / General
+ASUS,AMD,Ryzen 5,16,2048,Integrated,13.3,3840x2160,1.56,11,Windows 11,1065,Business / General
+Microsoft,AMD,Ryzen 9,16,2048,NVIDIA RTX 4080,13.3,1920x1080,1.14,14,Windows 11,2755,Gaming
+Microsoft,Intel,Core i5,8,2048,Integrated,15.6,3840x2160,1.8,18,Windows 11,800,Business / General
+Microsoft,AMD,Ryzen 9,16,2048,NVIDIA RTX 4090,15.6,2560x1440,2.31,7,Windows 11,2877,Gaming
+Dell,AMD,Ryzen 3,16,512,Integrated,17.3,3840x2160,2.28,7,Windows 11,690,Budget / Basic
+ASUS,Intel,Core i7,8,1024,AMD Radeon RX 6000,17.3,2560x1440,2.69,10,Linux,1001,Gaming
+ASUS,Intel,Core i7,64,256,NVIDIA RTX 4050,15.6,2560x1440,2.6,5,Windows 11,2310,Gaming
+Acer,AMD,Ryzen 5,64,512,Integrated,16.0,2880x1800,2.0,10,Windows 11,1267,Creative Professional
+Lenovo,AMD,Ryzen 5,32,2048,Integrated,16.0,3840x2160,2.71,10,Linux,1216,Creative Professional
+HP,AMD,Ryzen 5,64,512,Integrated,17.3,3840x2160,2.61,13,Linux,1168,Creative Professional
+Apple,Apple,M2 Pro,64,2048,Apple GPU,16.0,2880x1800,2.13,7,macOS,2139,Creative Professional
+Acer,AMD,Ryzen 9,8,1024,AMD Radeon RX 6000,15.6,2560x1440,2.11,17,Windows 11,1164,Gaming
+MSI,AMD,Ryzen 7,8,2048,NVIDIA RTX 4060,13.3,1920x1080,1.52,9,Linux,2214,Gaming
+Lenovo,Intel,Core i3,8,1024,Integrated,15.6,3840x2160,2.13,7,Windows 11,717,Business / General
+Microsoft,Intel,Core i9,16,1024,NVIDIA RTX 4080,16.0,1920x1080,2.65,16,Linux,2572,Gaming
+Lenovo,AMD,Ryzen 3,32,1024,Integrated,14.0,2880x1800,1.51,9,Windows 11,1008,Creative Professional
+Lenovo,AMD,Ryzen 3,64,256,Integrated,14.0,1920x1080,1.1,9,Linux,1034,Creative Professional
+HP,Intel,Core i9,64,256,NVIDIA RTX 3050,16.0,2880x1800,2.26,16,Linux,2519,Gaming
+Microsoft,AMD,Ryzen 7,8,256,AMD Radeon RX 6000,15.6,2880x1800,2.22,9,Linux,686,Gaming
+HP,Intel,Core i9,16,2048,NVIDIA RTX 4070,16.0,2880x1800,1.96,13,Windows 11,2635,Gaming
+Razer,AMD,Ryzen 7,16,2048,NVIDIA RTX 4050,17.3,2560x1440,2.09,14,Windows 11,2123,Gaming
+Lenovo,Intel,Core i7,16,256,NVIDIA RTX 4090,16.0,2560x1440,2.45,12,Windows 11,2101,Gaming
+Lenovo,AMD,Ryzen 7,8,256,NVIDIA RTX 3060,16.0,2880x1800,2.1,12,Windows 11,1707,Gaming
+Acer,Intel,Core i5,64,512,Integrated,13.3,2560x1440,1.31,8,Linux,1104,Creative Professional
+Lenovo,Intel,Core i9,8,1024,NVIDIA RTX 4090,15.6,2880x1800,2.03,12,Linux,2537,Gaming
+ASUS,Intel,Core i9,32,2048,NVIDIA RTX 4050,17.3,3840x2160,2.47,7,Windows 11,2777,Gaming
+Microsoft,AMD,Ryzen 5,16,512,Integrated,13.3,3840x2160,1.55,5,Linux,616,Budget / Basic
+Lenovo,AMD,Ryzen 3,32,2048,Integrated,17.3,3840x2160,2.01,15,Windows 11,1200,Creative Professional
+Razer,AMD,Ryzen 5,16,512,Integrated,16.0,2880x1800,1.96,10,Linux,618,Budget / Basic
+Dell,Intel,Core i5,8,1024,Integrated,16.0,2560x1440,1.99,12,Windows 11,735,Business / General
+Razer,Intel,Core i5,16,2048,Integrated,15.6,3840x2160,2.49,15,Linux,1021,Business / General
+MSI,AMD,Ryzen 3,8,2048,Integrated,13.3,1920x1080,1.15,18,Linux,942,Ultra-Portable / Student
+Lenovo,Intel,Core i5,16,1024,Integrated,16.0,3840x2160,2.53,11,Windows 11,650,Budget / Basic
+MSI,AMD,Ryzen 3,8,1024,Integrated,13.3,2880x1800,1.27,18,Linux,640,Ultra-Portable / Student
+HP,Intel,Core i7,16,2048,NVIDIA RTX 4050,15.6,2880x1800,2.42,13,Windows 11,2174,Gaming
+Acer,AMD,Ryzen 5,32,1024,Integrated,17.3,2880x1800,2.34,13,Linux,975,Creative Professional
+Dell,AMD,Ryzen 3,64,2048,Integrated,15.6,3840x2160,2.46,6,Linux,1569,Creative Professional
+Dell,AMD,Ryzen 9,32,1024,NVIDIA RTX 4070,13.3,1920x1080,1.3,16,Linux,2748,Gaming
+Lenovo,Intel,Core i5,32,256,Integrated,14.0,3840x2160,1.13,10,Linux,638,Creative Professional
+Acer,Intel,Core i7,64,512,NVIDIA RTX 3060,15.6,2560x1440,2.23,13,Linux,2586,Gaming
+MSI,Intel,Core i7,8,1024,NVIDIA RTX 3060,13.3,3840x2160,1.44,9,Linux,2027,Gaming
+Acer,AMD,Ryzen 5,8,512,Integrated,13.3,2560x1440,1.3,15,Windows 11,428,Ultra-Portable / Student
+HP,Intel,Core i7,32,2048,NVIDIA RTX 4090,13.3,2560x1440,1.39,7,Windows 11,2763,Gaming
+ASUS,AMD,Ryzen 5,8,256,Integrated,17.3,1920x1080,2.46,7,Linux,481,Budget / Basic
+Microsoft,AMD,Ryzen 9,8,2048,NVIDIA RTX 4090,17.3,1920x1080,1.98,14,Windows 11,2741,Gaming
+Dell,AMD,Ryzen 7,64,256,NVIDIA RTX 4050,17.3,1920x1080,2.33,12,Linux,2287,Gaming
+MSI,AMD,Ryzen 7,8,256,NVIDIA RTX 4060,15.6,3840x2160,1.97,5,Linux,1675,Gaming
+Razer,AMD,Ryzen 9,8,512,NVIDIA RTX 3050,14.0,3840x2160,1.35,17,Windows 11,2014,Gaming

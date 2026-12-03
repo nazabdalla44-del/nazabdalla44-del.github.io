@@ -1,0 +1,15 @@
+===== Evaluation Metrics =====
+Accuracy : 0.9475
+Precision: 0.9050
+Recall   : 1.0000
+F1-score : 0.9501
+
+Classification Report:
+              precision    recall  f1-score   support
+
+  meningioma       1.00      0.90      0.94       400
+    no tumor       0.90      1.00      0.95       400
+
+    accuracy                           0.95       800
+   macro avg       0.95      0.95      0.95       800
+weighted avg       0.95      0.95      0.95       800

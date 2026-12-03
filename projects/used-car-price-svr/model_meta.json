@@ -1,0 +1,29 @@
+{
+  "brands": [
+    "BMW",
+    "Ford",
+    "Honda",
+    "Hyundai",
+    "Kia",
+    "Mercedes",
+    "Nissan",
+    "Toyota"
+  ],
+  "fuel_types": [
+    "Diesel",
+    "Hybrid",
+    "Petrol"
+  ],
+  "features": [
+    "Car_Age_Years",
+    "Mileage_km",
+    "Engine_Size_L",
+    "Brand_enc",
+    "Fuel_Type_enc"
+  ],
+  "metrics": {
+    "MAE": 7005.98,
+    "RMSE": 8778.5,
+    "R2": 0.5101
+  }
+}

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MNIST Digit Predictor</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+        background: #f5f7fb;
+        color: #1f2937;
+      }
+      .app {
+        max-width: 720px;
+        margin: 0 auto;
+        background: white;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      }
+      canvas {
+        display: block;
+        border: 2px solid #111827;
+        background: black;
+        cursor: crosshair;
+        margin-bottom: 16px;
+      }
+      .controls {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      #predictBtn {
+        background: #2563eb;
+        color: white;
+      }
+      #clearBtn {
+        background: #e5e7eb;
+        color: #111827;
+      }
+      #result {
+        padding: 12px;
+        background: #f9fafb;
+        border-radius: 8px;
+      }
+      #confidences {
+        padding-left: 20px;
+      }
+      .confidence-row {
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <h1>Draw a digit</h1>
+      <p>Draw a single handwritten digit on the canvas and predict it.</p>
+      <canvas id="canvas" width="280" height="280"></canvas>
+      <div class="controls">
+        <button id="predictBtn">Predict</button>
+        <button id="clearBtn">Clear</button>
+      </div>
+      <div id="result">
+        <p><strong>Prediction:</strong> <span id="predictedDigit">--</span></p>
+        <p><strong>Confidence:</strong> <span id="confidence">--</span>%</p>
+        <ul id="confidences"></ul>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById('canvas');
+      const ctx = canvas.getContext('2d');
+      const predictBtn = document.getElementById('predictBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const predictedDigit = document.getElementById('predictedDigit');
+      const confidence = document.getElementById('confidence');
+      const confidencesList = document.getElementById('confidences');
+
+      function resizeCanvas() {
+        ctx.fillStyle = 'black';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
+      let drawing = false;
+
+      canvas.addEventListener('mousedown', (event) => {
+        drawing = true;
+        ctx.beginPath();
+        const pos = getPosition(event);
+        ctx.moveTo(pos.x, pos.y);
+      });
+
+      canvas.addEventListener('mousemove', (event) => {
+        if (!drawing) return;
+        const pos = getPosition(event);
+        ctx.lineWidth = 14;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = 'white';
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseleave', stopDrawing);
+
+      function stopDrawing() {
+        drawing = false;
+      }
+
+      function getPosition(event) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((event.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((event.clientY - rect.top) / rect.height) * canvas.height,
+        };
+      }
+
+      clearBtn.addEventListener('click', () => {
+        resizeCanvas();
+        predictedDigit.textContent = '--';
+        confidence.textContent = '--';
+        confidencesList.innerHTML = '';
+      });
+
+      predictBtn.addEventListener('click', async () => {
+        const image = canvas.toDataURL('image/png');
+        predictedDigit.textContent = 'Thinking...';
+        confidence.textContent = '--';
+        confidencesList.innerHTML = '';
+
+        try {
+          const response = await fetch('/predict', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ image })
+          });
+
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || 'Prediction failed');
+          }
+
+          predictedDigit.textContent = data.predicted_digit;
+          confidence.textContent = data.confidence;
+          confidencesList.innerHTML = data.confidences
+            .map((item) => `<li class="confidence-row">${item.digit}: ${item.confidence}%</li>`)
+            .join('');
+        } catch (error) {
+          predictedDigit.textContent = 'Error';
+          confidence.textContent = '--';
+          confidencesList.innerHTML = `<li>${error.message}</li>`;
+        }
+      });
+
+      resizeCanvas();
+    </script>
+  </body>
+</html>

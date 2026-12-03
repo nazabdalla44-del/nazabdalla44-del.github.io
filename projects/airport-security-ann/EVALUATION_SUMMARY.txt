@@ -1,0 +1,33 @@
+======================================================================
+AI AIRPORT SECURITY ASSISTANT - MODEL EVALUATION SUMMARY
+======================================================================
+
+DATASET INFORMATION:
+  Total samples: 5,000
+  Train samples: 3,000 (60%)
+  Val samples: 1,000 (20%)
+  Test samples: 1,000 (20%)
+  Input features: 14
+  Output classes: 3
+
+BEST MODEL ARCHITECTURE:
+  Variant: Variant 1 (Small)
+  Layers: 64 → 32 → 16 → 3
+  Activation: ReLU (hidden), Softmax (output)
+  Dropout: 0.3, 0.3, 0.2
+  Optimizer: Adam
+  Loss: Sparse Categorical Crossentropy
+  Training epochs: 50
+
+TEST SET PERFORMANCE:
+  Accuracy:  0.8470 (84.70%)
+  Precision: 0.8475
+  Recall:    0.8470
+  F1-Score:  0.8471
+
+CLASS DISTRIBUTION:
+  High-Risk         48 samples (  4.8%)
+  Normal           510 samples ( 51.0%)
+  Secondary        442 samples ( 44.2%)
+
+======================================================================
