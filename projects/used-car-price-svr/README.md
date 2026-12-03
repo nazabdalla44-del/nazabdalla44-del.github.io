@@ -20,4 +20,4 @@ python used_car_price_chatbot.py
 Checked and run in November 2026. Fix: Two encoder files the app needs were saved in a different folder; they're now next to the app.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
