@@ -1,4 +1,4 @@
-# Hi, I'm Nazy 👋💖
+# Hi, I'm Naz Diyari 👋
 
 **3rd-year Computer Science student** from Sulaymaniyah, Kurdistan (Vocational Institute of Sulaymani, VIS) with a **Diploma Certificate in AI** from CIS.
 
