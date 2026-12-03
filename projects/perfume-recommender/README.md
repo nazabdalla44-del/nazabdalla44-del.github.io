@@ -23,4 +23,4 @@ python app.py
 Checked and run in November 2026. Fix: The web page file was empty, so I rebuilt the quiz page. The app now loads the version-safe `_fixed` model (XGBoost stored as JSON) so it works on new XGBoost versions.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
