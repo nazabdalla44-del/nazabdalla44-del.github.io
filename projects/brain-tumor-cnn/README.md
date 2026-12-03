@@ -27,4 +27,4 @@ python app.py
 Checked and run in November 2026. Fix: The app looked for a model file that wasn't in the folder; it now finds `brain_tumor_cnn_final.keras` automatically from its own folder.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
