@@ -23,4 +23,4 @@ python app.py
 Checked and run in November 2026. Fix: The saved model file belonged to a different dataset, so every prediction failed. I added `train_model.py` (same pipeline as the notebook) and retrained the correct model.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
