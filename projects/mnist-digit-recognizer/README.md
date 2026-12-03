@@ -21,4 +21,4 @@ python tkinter_app.py  # desktop version
 Checked and run in November 2026.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
