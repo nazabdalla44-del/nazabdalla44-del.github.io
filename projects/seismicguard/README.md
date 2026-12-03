@@ -24,4 +24,4 @@ streamlit run app.py
 Checked and run in November 2026. Fix: Compressed the saved model from 27 MB to 5.6 MB so it fits GitHub's upload limit (predictions unchanged).
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
