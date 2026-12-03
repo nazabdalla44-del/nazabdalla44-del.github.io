@@ -1,6 +1,6 @@
 # Hi, I'm Nazy 👋💖
 
-**AI & Machine Learning student** from Sulaymaniyah, Kurdistan — 3rd year IT at the Vocational Institute of Sulaymani (VIS), plus an intensive AI course at CIS.
+**3rd-year Computer Science student** from Sulaymaniyah, Kurdistan (Vocational Institute of Sulaymani, VIS) with a **Diploma Certificate in AI** from CIS.
 
 I train models in Google Colab and turn them into real apps: Flask web apps, Streamlit dashboards and desktop chatbots. I'm especially excited about **voice and language AI for Kurdish**.
 
