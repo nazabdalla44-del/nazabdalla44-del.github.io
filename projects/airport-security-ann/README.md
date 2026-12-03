@@ -24,4 +24,4 @@ python app.py
 Checked and run in November 2026. Fix: The app now always runs from its own folder, so the model files are found even when started from VS Code or another directory.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
