@@ -59,7 +59,7 @@
 <header><div class="wrap">
   <span class="hello">👋 Hi, I'm Nazy</span>
   <h1>I build <span>AI that understands</span><br>images, voices & people.</h1>
-  <p>AI &amp; Machine Learning student from Sulaymaniyah, Kurdistan. I train models in Colab, then turn them into real apps people can actually use — web apps, chatbots and desktop tools.</p>
+  <p>3rd-year Computer Science student from Sulaymaniyah, Kurdistan, with a Diploma Certificate in AI. I train models in Colab, then turn them into real apps people can actually use — web apps, chatbots and desktop tools.</p>
   <a class="btn main" href="#projects">See my projects ✨</a>
   <a class="btn ghost" id="gh-link" href="https://github.com">My GitHub</a>
   <div class="stats">
@@ -73,7 +73,7 @@
 <section id="about"><div class="wrap about">
   <div class="box">
     <h2>About me</h2>
-    <p>I'm in my third year of a five-year IT program at the Vocational Institute of Sulaymani (VIS), and I completed an intensive AI course at CIS. I love the full journey of a project: making or finding the data, training and testing models, fixing what breaks, and shipping something with a friendly interface.</p>
+    <p>I'm a third-year Computer Science student at the Vocational Institute of Sulaymani (VIS), and I hold a Diploma Certificate in Artificial Intelligence from CIS. I love the full journey of a project: making or finding the data, training and testing models, fixing what breaks, and shipping something with a friendly interface.</p>
     <p>I've worked on medical imaging, voice recognition, recommendation systems, safety prediction and computer vision. I care about building AI for <b>our</b> region — tools that work for Kurdish speakers and local needs.</p>
   </div>
   <div class="box">
@@ -112,10 +112,10 @@
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
   const projects = [
-    {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"assets/brain.jpg", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor, served by a Flask API.", tags:["CNN","Keras","Flask","Medical imaging"]},
+    {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"projects/brain-tumor-cnn/training_curves.png", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor, served by a Flask API.", tags:["CNN","Keras","Flask","Medical imaging"]},
     {slug:"gender-voice-classifier", title:"Gender Recognition from Voice", emoji:"🎙️", metric:"99.88% cross-validated accuracy", desc:"34 acoustic features from librosa + an SVM & Random Forest soft-voting ensemble, with a drag-and-drop web app.", tags:["Audio","librosa","SVM","Random Forest"]},
-    {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"assets/airport.jpg", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests a passenger screening level, with explanations, history and PDF reports.", tags:["ANN","Keras","Flask","SQLite"]},
-    {slug:"seismicguard", title:"SeismicGuard", img:"assets/seismic.jpg", metric:"≈84% out-of-fold accuracy", desc:"Two-stage hybrid pipeline (custom KNN seismic index + Random Forest) that rates building safety after an earthquake.", tags:["Hybrid ML","Random Forest","Streamlit"]},
+    {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"projects/airport-security-ann/model_comparison.png", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests a passenger screening level, with explanations, history and PDF reports.", tags:["ANN","Keras","Flask","SQLite"]},
+    {slug:"seismicguard", title:"SeismicGuard", img:"projects/seismicguard/fold_metrics_and_confusion_matrix.png", metric:"≈84% out-of-fold accuracy", desc:"Two-stage hybrid pipeline (custom KNN seismic index + Random Forest) that rates building safety after an earthquake.", tags:["Hybrid ML","Random Forest","Streamlit"]},
     {slug:"perfume-recommender", title:"Hybrid Perfume Recommender", emoji:"🌸", metric:"5 models working together", desc:"K-Means + KNN + Random Forest + XGBoost + Decision Tree recommend a perfume from a scent quiz.", tags:["XGBoost","KNN","K-Means","Flask"]},
     {slug:"mnist-digit-recognizer", title:"Handwritten Digit Recognizer", emoji:"✍️", metric:"Web + desktop apps", desc:"Draw a digit and a neural network guesses it, with a live network visualization in the desktop version.", tags:["Deep learning","Keras","tkinter"]},
     {slug:"object-detection-yolo", title:"Real-Time Object Detection", emoji:"📱", metric:"80 object classes, live webcam", desc:"A phone detector with on-screen alerts and a COCO object detector for images or live camera.", tags:["YOLOv8","OpenCV","Computer vision"]},
