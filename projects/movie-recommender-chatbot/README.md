@@ -21,4 +21,4 @@ python movie_app.py
 Checked and run in November 2026. Fix: The model folder path was hard-coded to one computer; it now looks next to the script.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
