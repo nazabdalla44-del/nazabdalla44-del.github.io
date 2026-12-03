@@ -19,4 +19,4 @@ Classifies shoppers as **Light, Medium or Heavy** buyers from what's in their ba
 Checked and run in November 2026.
 
 ---
-Made by **Nazy** 💖 — [back to portfolio](../../README.md)
+Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
