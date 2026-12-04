@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet Naz Gull — an AI virtual host by Naz Diyari</title>
+<meta name="description" content="Naz Gull: a talking, moving AI virtual host that speaks Kurdish and English, made by Naz Diyari.">
+<style>
+  :root{
+    --bg:#fff8fb; --card:#fff; --ink:#2e1a27; --muted:#7a5d6e;
+    --pink:#e0438c; --pink2:#ff8fc0; --soft:#ffe6f1; --line:#f6d3e3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--pink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  nav{border-bottom:1px solid var(--line);background:rgba(255,248,251,.9)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav a{text-decoration:none;font-weight:700}
+  header{padding:36px 0 6px;text-align:center}
+  h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 6px;line-height:1.1}
+  h1 span{background:linear-gradient(90deg,var(--pink),var(--pink2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin:0 auto;max-width:640px}
+  .stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stats span{background:var(--soft);color:#a3245f;border-radius:999px;padding:5px 14px;font-weight:700;font-size:.88rem}
+
+  .demo{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start;padding:28px 0}
+  .stage{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#f7b6c9;box-shadow:0 18px 40px rgba(224,67,140,.22);cursor:pointer;user-select:none}
+  .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+  .stage video.hidden{opacity:0}
+  .bubble{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.95);border-radius:16px;padding:10px 14px;font-size:.95rem;box-shadow:0 6px 18px rgba(0,0,0,.12);opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+  .bubble.show{opacity:1;transform:none}
+  .bubble small{display:block;color:var(--muted);margin-top:4px;font-size:.8rem}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:700;color:#a3245f;pointer-events:none}
+  .sparkle{position:absolute;font-size:1.6rem;pointer-events:none;animation:float 1.4s ease-out forwards}
+  @keyframes float{from{opacity:1;transform:translateY(0) scale(.8)}to{opacity:0;transform:translateY(-120px) scale(1.3)}}
+  .start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(255,230,241,.55);backdrop-filter:blur(3px);border:0;cursor:pointer;font:inherit;color:var(--ink);z-index:3}
+  .start b{background:var(--pink);color:#fff;padding:12px 22px;border-radius:999px;font-size:1.05rem;box-shadow:0 8px 20px rgba(224,67,140,.3)}
+  .start.gone{display:none}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+  .panel h2{margin:0 0 4px;font-size:1.15rem}
+  .panel .hint{color:var(--muted);margin:0 0 12px;font-size:.9rem}
+  .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .lang{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+  .lang button{border:0;background:transparent;padding:7px 16px;border-radius:999px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+  .lang button[aria-pressed=true]{background:var(--pink);color:#fff}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted);cursor:pointer}
+  .toggle input{accent-color:var(--pink)}
+  .ask{display:flex;gap:8px;margin-bottom:16px}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font:inherit;background:#fffafc}
+  .ask input:focus{outline:2px solid var(--pink2);border-color:transparent}
+  .ask button{border:0;background:var(--pink);color:#fff;border-radius:14px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+  .grid.moves{grid-template-columns:repeat(4,1fr)}
+  .grid button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 8px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink);transition:.15s}
+  .grid button:hover{background:var(--soft);border-color:var(--pink2)}
+  .ask button:disabled,.grid button:disabled{opacity:.5;cursor:wait}
+
+  section{padding:14px 0 34px}
+  section h2{margin:0 0 14px}
+  .pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+  .pipe div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;position:relative}
+  .pipe div b{display:block;font-size:1.7rem}
+  .pipe div span{font-weight:700;display:block;margin:4px 0}
+  .pipe div p{margin:0;color:var(--muted);font-size:.85rem}
+  .pipe div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--pink);font-weight:800;z-index:1}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+  .cards div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+  .cards h3{margin:0 0 6px;font-size:1rem}
+  .cards p{margin:0;color:var(--muted);font-size:.92rem}
+  footer{padding:30px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
+  @media(max-width:860px){.pipe{grid-template-columns:1fr 1fr}.pipe div::after{display:none}}
+  @media(max-width:760px){.demo{grid-template-columns:1fr}.stage{max-width:360px;margin:0 auto;width:100%}.grid.moves{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../../">← Naz Diyari's portfolio</a><span>💃 Naz Gull</span></div></nav>
+
+<header class="wrap">
+  <h1>Meet <span>Naz Gull</span></h1>
+  <p>An AI virtual host I designed and built. She talks in Kurdish and English with lip-synced video, waves, claps, flips her hair, and pouts if you poke her too much 😤</p>
+  <div class="stats"><span>🗣️ 2 languages</span><span>🎬 8 lip-synced answers</span><span>💃 10 moves</span><span>⚡ ~2 min per clip on a laptop GPU</span></div>
+</header>
+
+<main class="wrap">
+  <div class="demo">
+    <div class="stage" id="stage" title="Tap her!">
+      <video id="vA" muted playsinline loop preload="auto" src="media/idle.mp4"></video>
+      <video id="vB" class="hidden" playsinline preload="auto"></video>
+      <div class="badge" id="badge">● Live demo</div>
+      <div class="bubble" id="bubble"></div>
+      <button class="start" id="start" aria-label="Start Naz Gull with sound">
+        <b>🔊 Tap to meet Naz Gull</b>
+        <span>(turn your sound on)</span>
+      </button>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <div class="lang" role="group" aria-label="Language">
+          <button id="langEn" aria-pressed="true">English</button>
+          <button id="langKu" aria-pressed="false">کوردی</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="both" checked> <span id="bothLabel">Show subtitles in both languages</span></label>
+      </div>
+
+      <h2 id="askTitle">Ask her something 💬</h2>
+      <p class="hint" id="askHint">Type in English or Kurdish, like "hi", "who made you?" or "سڵاو".</p>
+      <form class="ask" id="askForm">
+        <input id="askInput" autocomplete="off" placeholder="Say something to Naz Gull…" aria-label="Message to Naz Gull">
+        <button id="askBtn">Send</button>
+      </form>
+
+      <h2 id="talkTitle">Or tap a question</h2>
+      <div class="grid" id="talkGrid"></div>
+
+      <h2 id="moveTitle">Her moves ✨</h2>
+      <div class="grid moves" id="moveGrid"></div>
+      <p class="hint" style="margin:0">💡 <span id="tapHint">Tap Naz Gull herself to get a reaction. Don't poke her too many times!</span></p>
+    </div>
+  </div>
+</main>
+
+<section class="wrap">
+  <h2>How one answer is made 🛠️</h2>
+  <div class="pipe">
+    <div><b>✍️</b><span>1. Script</span><p>I write the line in English and Sorani Kurdish</p></div>
+    <div><b>🎙️</b><span>2. Voice</span><p>Gemini text-to-speech, styled like a warm Sulaymaniyah girl</p></div>
+    <div><b>🧍‍♀️</b><span>3. Base video</span><p>Her idle clip, made from one AI image</p></div>
+    <div><b>👄</b><span>4. Lip-sync</span><p>LatentSync 1.5 on my laptop's RTX 4050, ~2 min per answer</p></div>
+    <div><b>💃</b><span>5. Show time</span><p>This page plays the answer, then a matching move</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>What's inside 🧩</h2>
+  <div class="cards">
+    <div><h3>🎨 Character & moves</h3><p>Designed with AI image tools, then animated into short clips: wave, clap, hair flip, heart hands, happy, pout, hmph, think and goodbye.</p></div>
+    <div><h3>🎙️ Kurdish voice</h3><p>Most AI voices don't speak Sorani well. I tuned the voice prompt and pronunciation hints until her Kurdish sounded natural.</p></div>
+    <div><h3>👄 Local lip-sync</h3><p>No cloud GPU: the whole lip-sync pipeline runs on my own laptop, with a custom face-tracking helper to keep her mouth steady.</p></div>
+    <div><h3>🧠 Brain (full version)</h3><p>The full version listens through a microphone in Kurdish or English and answers from a knowledge base (BM25 search + Gemini), full-screen on a smart board.</p></div>
+  </div>
+</section>
+
+<footer>Made with 💖 by Naz Diyari · Sulaymaniyah, Kurdistan</footer>
+
+<script>
+  // ---------- content ----------
+  const ANSWERS = {
+    hello: {after:"wave",  en:{text:"Hi! I'm Naz Gull, a virtual host made with AI. Nice to meet you!", label:"👋 Say hi"},
+                           ku:{text:"سڵاو! من ناز گوڵم، میوانداری ڤێرچواڵ کە بە زیرەکی دەستکرد دروست کراوم. خۆشحاڵم بە ناسینت!", label:"👋 سڵاو"}},
+    about: {after:"clap",  en:{text:"I can talk in Kurdish and English, I wave, I clap, and sometimes I even pout!", label:"✨ What can you do?"},
+                           ku:{text:"من دەتوانم بە کوردی و ئینگلیزی قسە بکەم، دەست ڕادەوەشێنم، چەپڵە لێدەدەم، و جاری وایە زیزیش دەبم!", label:"✨ چی دەتوانیت بکەیت؟"}},
+    maker: {after:"heart", en:{text:"Naz built me from scratch: my face, my voice, my moves and my brain. Pretty cool, right?", label:"💻 Who made you?"},
+                           ku:{text:"ناز منی دروست کردووە: ڕووخسارم، دەنگم، جووڵەکانم و مێشکم. جوانە، وا نییە؟", label:"💻 کێ دروستی کردوویت؟"}},
+    bye:   {after:"bye",   en:{text:"Thanks for visiting! Bye bye, and have a lovely day!", label:"🌸 Bye!"},
+                           ku:{text:"سوپاس بۆ سەردانەکەت! خوات لەگەڵ، ڕۆژێکی خۆشت بێت!", label:"🌸 خوات لەگەڵ"}}
+  };
+  const VIDEO = { hello:"demo_hello", about:"demo_about", maker:"demo_maker", bye:"demo_bye" };
+  const MOVES = [["wave","👋","Wave","دەست"],["clap","👏","Clap","چەپڵە"],["hair","💁‍♀️","Hair flip","قژ"],["heart","🫶","Heart","دڵ"],
+                 ["happy","🥳","Happy","دڵخۆش"],["pout","😤","Pout","زیز"],["hmph","🙄","Hmph","هەمف"],["think","🤔","Think","بیرکردنەوە"]];
+  // keyword matching for the "ask" box (English, Kurdish script and Kurdish in Latin letters)
+  const INTENTS = [
+    ["bye",   /\b(bye|goodbye|see (you|ya)|good ?night|later)\b|خوات لەگەڵ|بەخێر بڕۆ|xwat legel/i],
+    ["maker", /\b(who (made|built|created)|your (maker|creator)|made you|built you)\b|کێ.*(دروست|کرد)|دروستکەر/i],
+    ["about", /\b(what can you|what do you|can you|abilities|skills|about you|who are you|your name)\b|چی دەتوانی|تۆ کێیت|ناوت/i],
+    ["hello", /\b(hi+|hello|hey+|salam|slaw|silaw|good (morning|afternoon|evening))\b|سڵاو|سلاو|بەیانی باش|ئێوارە باش/i]
+  ];
+  const UI = {
+    en:{ask:"Ask her something 💬", askHint:'Type in English or Kurdish, like "hi", "who made you?" or "سڵاو".', ph:"Say something to Naz Gull…", send:"Send",
+        talk:"Or tap a question", moves:"Her moves ✨", tap:"Tap Naz Gull herself to get a reaction. Don't poke her too many times!", both:"Show subtitles in both languages",
+        unknown:"Hmm 🤔 I only know a few things in this demo. Try “hi”, “what can you do?”, “who made you?” or “bye” 🌸",
+        poke:["Hehe, hi! 💕","That tickles! 😄","Okay okay, I see you 👀"], annoyed:"Hey! Stop poking me 😤", lang:"ltr"},
+    ku:{ask:"شتێکی لێ بپرسە 💬", askHint:"بە کوردی یان ئینگلیزی بنووسە، وەک «سڵاو» یان «کێ دروستی کردوویت؟».", ph:"شتێک بە ناز گوڵ بڵێ…", send:"ناردن",
+        talk:"یان پرسیارێک هەڵبژێرە", moves:"جووڵەکانی ✨", tap:"دەست لە ناز گوڵ بدە بۆ ئەوەی کاردانەوە بکات. بەڵام زۆر مەیکە!", both:"ژێرنووس بە هەردوو زمان",
+        unknown:"هممم 🤔 لەم دیمۆیەدا تەنها چەند شتێک دەزانم. «سڵاو»، «چی دەتوانیت بکەیت؟»، «کێ دروستی کردوویت؟» یان «خوات لەگەڵ» تاقی بکەرەوە 🌸",
+        poke:["هەهە، سڵاو! 💕","قتقتەم دێت! 😄","باشە باشە، دەتبینم 👀"], annoyed:"ئای! بەسە دەستم لێ مەدە 😤", lang:"rtl"}
+  };
+
+  // ---------- player ----------
+  const vA = document.getElementById("vA"), vB = document.getElementById("vB");
+  const stage = document.getElementById("stage"), bubble = document.getElementById("bubble"), startBtn = document.getElementById("start");
+  let lang = "en", busy = false, started = false, pokes = 0, pokeTimer, lastAction = Date.now();
+
+  function setButtons(disabled){ document.querySelectorAll(".grid button, #askBtn").forEach(b => b.disabled = disabled); }
+  function say(main, sub, rtl){
+    bubble.innerHTML = ""; bubble.dir = rtl ? "rtl" : "ltr";
+    bubble.append(document.createTextNode(main));
+    if (sub){ const s = document.createElement("small"); s.textContent = sub; s.dir = rtl ? "ltr" : "rtl"; bubble.append(s); }
+    bubble.classList.add("show");
+  }
+  function hush(){ bubble.classList.remove("show"); }
+  function sparkles(chars){
+    for (let i = 0; i < 5; i++){
+      const s = document.createElement("div"); s.className = "sparkle";
+      s.textContent = chars[i % chars.length];
+      s.style.left = (15 + Math.random() * 65) + "%"; s.style.top = (35 + Math.random() * 30) + "%";
+      s.style.animationDelay = (i * 0.12) + "s";
+      stage.appendChild(s); setTimeout(() => s.remove(), 2000);
+    }
+  }
+  function play(src, opts = {}){
+    return new Promise(resolve => {
+      vB.src = src; vB.muted = !started; vB.currentTime = 0;
+      const done = () => { vB.classList.add("hidden"); if (!opts.keepBubble) hush(); vB.onended = vB.onerror = null; resolve(); };
+      vB.onended = done; vB.onerror = done;
+      vB.play().then(() => { vB.classList.remove("hidden"); if (opts.onStart) opts.onStart(); }).catch(done);
+    });
+  }
+  async function run(steps){
+    if (busy) return; busy = true; setButtons(true); lastAction = Date.now();
+    try { for (const s of steps) await play(s.src, s); }
+    finally { busy = false; setButtons(false); lastAction = Date.now(); }
+  }
+
+  function answer(key){
+    const a = ANSWERS[key], other = lang === "en" ? "ku" : "en";
+    const both = document.getElementById("both").checked;
+    const file = (lang === "ku" ? "ku_" : "") + VIDEO[key];
+    run([
+      {src:`media/talk/${file}.mp4`, onStart:() => say(a[lang].text, both ? a[other].text : "", lang === "ku")},
+      {src:`media/${a.after}.mp4`, onStart:() => { if (a.after === "heart") sparkles(["💖","💕","✨"]); if (a.after === "clap") sparkles(["✨","🎉","💫"]); }}
+    ]);
+  }
+  function move(id){
+    run([{src:`media/${id}.mp4`, onStart:() => {
+      if (id === "heart") sparkles(["💖","💕"]); if (id === "happy") sparkles(["🎉","✨","🥳"]);
+      if (id === "pout" || id === "hmph") sparkles(["💢"]);
+    }}]);
+  }
+
+  // ---------- ask box ----------
+  document.getElementById("askForm").onsubmit = e => {
+    e.preventDefault();
+    const input = document.getElementById("askInput"), text = input.value.trim();
+    if (!text || busy) return; input.value = "";
+    const hit = INTENTS.find(([, re]) => re.test(text));
+    if (hit) { answer(hit[0]); return; }
+    run([{src:"media/think.mp4", onStart:() => say(UI[lang].unknown, "", lang === "ku")}]);
+  };
+
+  // ---------- poking her ----------
+  stage.addEventListener("click", e => {
+    if (!started || e.target === startBtn || busy) return;
+    pokes++; clearTimeout(pokeTimer); pokeTimer = setTimeout(() => pokes = 0, 6000);
+    if (pokes >= 4){ pokes = 0;
+      run([{src:`media/${Math.random() < .5 ? "pout" : "hmph"}.mp4`, onStart:() => { say(UI[lang].annoyed, "", lang === "ku"); sparkles(["💢"]); }}]);
+    } else {
+      const r = ["happy","heart","hair"][pokes - 1];
+      run([{src:`media/${r}.mp4`, onStart:() => { say(UI[lang].poke[pokes - 1], "", lang === "ku"); if (r !== "hair") sparkles(["💖","✨"]); }}]);
+    }
+  });
+
+  // ---------- she keeps moving while you wait ----------
+  setInterval(() => {
+    if (!started || busy || Date.now() - lastAction < 14000) return;
+    const pick = ["idle2","think","hair","heart"][Math.floor(Math.random() * 4)];
+    run([{src:`media/${pick}.mp4`}]);
+  }, 4000);
+
+  // ---------- buttons + language ----------
+  function render(){
+    const u = UI[lang];
+    document.getElementById("askTitle").textContent = u.ask;
+    document.getElementById("askHint").textContent = u.askHint;
+    document.getElementById("askInput").placeholder = u.ph;
+    document.getElementById("askInput").dir = u.lang;
+    document.getElementById("askBtn").textContent = u.send;
+    document.getElementById("talkTitle").textContent = u.talk;
+    document.getElementById("moveTitle").textContent = u.moves;
+    document.getElementById("tapHint").textContent = u.tap;
+    document.getElementById("bothLabel").textContent = u.both;
+    const g = document.getElementById("talkGrid"); g.innerHTML = "";
+    Object.keys(ANSWERS).forEach(k => { const b = document.createElement("button"); b.textContent = ANSWERS[k][lang].label; b.dir = u.lang; b.onclick = () => answer(k); g.appendChild(b); });
+    const mg = document.getElementById("moveGrid"); mg.innerHTML = "";
+    MOVES.forEach(([id, emo, en, ku]) => { const b = document.createElement("button"); b.textContent = `${emo} ${lang === "ku" ? ku : en}`; b.onclick = () => move(id); mg.appendChild(b); });
+    document.getElementById("langEn").setAttribute("aria-pressed", lang === "en");
+    document.getElementById("langKu").setAttribute("aria-pressed", lang === "ku");
+    setButtons(busy);
+  }
+  document.getElementById("langEn").onclick = () => { lang = "en"; render(); };
+  document.getElementById("langKu").onclick = () => { lang = "ku"; render(); };
+  render();
+
+  vA.play().catch(() => {});
+  startBtn.onclick = e => { e.stopPropagation(); started = true; startBtn.classList.add("gone"); vA.play().catch(() => {}); answer("hello"); };
+</script>
+</body>
+</html>

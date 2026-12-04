@@ -10,6 +10,7 @@ I train models in Google Colab and turn them into real apps: Flask web apps, Str
 
 | Project | What it does | Key result |
 |---|---|---|
+| [💃 Naz Gull — AI Virtual Host](projects/naz-gull-ai-host) | A talking, moving AI host that speaks Kurdish and English with AI voice and lip-synced video ([live demo](https://nazabdalla44-del.github.io/projects/naz-gull-ai-host/)) | Kurdish + English |
 | [🧠 Brain Tumor MRI Classifier (CNN)](projects/brain-tumor-cnn) | A convolutional neural network that looks at a brain MRI image and classifies it as **meningioma** or **no tumor**, served through a small Flask API | 94.75% accuracy |
 | [🛫 AI Airport Security Assistant (ANN)](projects/airport-security-ann) | An artificial neural network that suggests a passenger screening level — **Normal**, **Secondary** or **High-Risk** — from 14 travel features, with a web UI, prediction history and PDF reports | 84.7% accuracy |
 | [🏚️ SeismicGuard — Post-Earthquake Safety Classifier](projects/seismicguard) | A two-stage hybrid ML pipeline that rates a building **Green / Yellow / Red** after an earthquake, with a Streamlit web app | ≈84% OOF accuracy |

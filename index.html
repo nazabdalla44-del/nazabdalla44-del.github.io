@@ -39,7 +39,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(224,67,140,.14)}
-  .card img{width:100%;height:170px;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+  .card img{width:100%;height:170px;object-fit:cover;object-position:top;background:#fff;border-bottom:1px solid var(--line)}
   .card .emoji{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#ffe6f1,#fff4f9);border-bottom:1px solid var(--line)}
   .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
   .card h3{margin:0 0 6px;font-size:1.1rem}
@@ -63,10 +63,10 @@
   <a class="btn main" href="#projects">See my projects ✨</a>
   <a class="btn ghost" id="gh-link" href="https://github.com">My GitHub</a>
   <div class="stats">
-    <div><b>12</b>AI projects</div>
+    <div><b>13</b>AI projects</div>
     <div><b>5</b>deep learning models</div>
     <div><b>94.75%</b>best CNN accuracy</div>
-    <div><b>🇮🇶</b>Kurdistan Region</div>
+    <div><b>📍</b>Kurdistan Region</div>
   </div>
 </div></header>
 
@@ -94,7 +94,7 @@
 
 <section id="voice"><div class="wrap"><div class="voice">
   <h2>🎙️ Why voice AI</h2>
-  <p>One of my favourite projects is my voice classifier: it turns raw audio into 34 acoustic features (pitch, MFCCs, spectral shape) and gets 99.9% cross-validated accuracy. Working with audio showed me how few AI tools really understand Kurdish. I want to help change that — collecting and cleaning Kurdish speech data, testing voices with native-speaker ears, and building models for Sorani and Iraqi Arabic.</p>
+  <p>I built Naz Gull, a virtual host who speaks Kurdish and English with her own AI voice and lip-synced video. Another favourite is my voice classifier: it turns raw audio into 34 acoustic features (pitch, MFCCs, spectral shape) and gets 99.9% cross-validated accuracy. Working with audio showed me how few AI tools really understand Kurdish. I want to help change that — collecting and cleaning Kurdish speech data, testing voices with native-speaker ears, and building models for Sorani and Iraqi Arabic.</p>
 </div></div></section>
 
 <section id="contact"><div class="wrap" style="text-align:center">
@@ -112,6 +112,7 @@
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
   const projects = [
+    {slug:"naz-gull-ai-host", title:"Naz Gull — AI Virtual Host", img:"projects/naz-gull-ai-host/media/card.jpg", metric:"Talks Kurdish + English · lip-synced", desc:"A talking, moving AI host: Gemini voice, LatentSync lip-sync on my laptop GPU, and animated moves. Try the live demo!", tags:["Voice AI","Lip-sync","Kurdish","Gemini"], demo:"projects/naz-gull-ai-host/"},
     {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"projects/brain-tumor-cnn/training_curves.png", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor, served by a Flask API.", tags:["CNN","Keras","Flask","Medical imaging"]},
     {slug:"gender-voice-classifier", title:"Gender Recognition from Voice", emoji:"🎙️", metric:"99.88% cross-validated accuracy", desc:"34 acoustic features from librosa + an SVM & Random Forest soft-voting ensemble, with a drag-and-drop web app.", tags:["Audio","librosa","SVM","Random Forest"]},
     {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"projects/airport-security-ann/model_comparison.png", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests a passenger screening level, with explanations, history and PDF reports.", tags:["ANN","Keras","Flask","SQLite"]},
@@ -134,7 +135,7 @@
         <div class="metric">${esc(p.metric)}</div>
         <p>${esc(p.desc)}</p>
         <div class="chips">${p.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-        <a class="code" href="${repoBase}${p.slug}" target="_blank" rel="noopener">View code →</a>
+        <div>${p.demo ? `<a class="code" href="${p.demo}" style="margin-right:14px">▶ Live demo</a>` : ""}<a class="code" href="${repoBase}${p.slug}" target="_blank" rel="noopener">View code →</a></div>
       </div>
     </article>`).join("");
 </script>

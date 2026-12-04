@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 uploads/
 prediction_history.db
+publish-portfolio.bat
+publish-log.txt
