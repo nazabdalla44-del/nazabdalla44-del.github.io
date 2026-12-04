@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorani TTS Listening Test — by Naz Diyari</title>
+<meta name="description" content="A blind, native-speaker listening test for Central Kurdish (Sorani) text-to-speech voices.">
+<style>
+  :root{--bg:#fff8fb;--card:#fff;--ink:#2e1a27;--muted:#7a5d6e;--pink:#e0438c;--pink2:#ff8fc0;--soft:#ffe6f1;--line:#f6d3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:var(--pink)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  nav{border-bottom:1px solid var(--line)} nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav a{text-decoration:none;font-weight:700}
+  h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:30px 0 8px}
+  h1 span{background:linear-gradient(90deg,var(--pink),var(--pink2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+  .card h2{margin:0 0 8px;font-size:1.15rem}
+  .muted{color:var(--muted)}
+  .btn{display:inline-block;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:700;padding:11px 20px;border-radius:14px;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:#fff;color:var(--pink);border:2px solid var(--pink)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .tabs{display:flex;gap:8px;margin:0 0 18px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .progress{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+  .progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--pink2));width:0;transition:width .3s}
+  .sentence{font-size:1.45rem;line-height:1.9;text-align:right;direction:rtl;background:var(--soft);border-radius:16px;padding:14px 18px;margin:8px 0 14px}
+  .focus{display:inline-block;background:#fff3f8;color:#a3245f;border-radius:99px;padding:2px 10px;font-size:.82rem;font-weight:700}
+  audio{width:100%;margin:6px 0 16px}
+  .scale{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+  .scale button{flex:1;min-width:56px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 6px;font:inherit;cursor:pointer}
+  .scale button b{display:block;font-size:1.2rem}
+  .scale button small{color:var(--muted);font-size:.74rem}
+  .scale button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+  .scale button[aria-pressed=true] small{color:#ffe6f1}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+  .tags label{border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem;background:#fff}
+  .tags input{accent-color:var(--pink);margin-right:5px}
+  .tags label:has(input:checked){background:var(--soft);border-color:var(--pink2)}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;min-height:56px}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  table{width:100%;border-collapse:collapse;font-size:.93rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  th{color:var(--muted);font-weight:700}
+  .bar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;min-width:90px}
+  .bar div{height:100%;background:var(--pink)}
+  .empty{padding:30px;text-align:center;color:var(--muted)}
+  footer{padding:30px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="../../">← Naz Diyari's portfolio</a><span>🎧 Sorani TTS test</span></div></nav>
+<main class="wrap">
+  <h1>How well do AI voices speak <span>Sorani Kurdish</span>?</h1>
+  <p class="lead">A blind listening test I built to compare Central Kurdish (Sorani) text-to-speech voices. Each clip is played without the voice's name, in random order. A native speaker rates how natural it sounds and marks every mistake.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabResults" aria-selected="true">📊 Results</button>
+    <button role="tab" id="tabTest" aria-selected="false">🎧 Take the test</button>
+    <button role="tab" id="tabAbout" aria-selected="false">📋 Method</button>
+  </div>
+
+  <!-- RESULTS -->
+  <section id="viewResults">
+    <div class="card" id="resultsCard"><div class="empty">Loading results…</div></div>
+  </section>
+
+  <!-- TEST -->
+  <section id="viewTest" hidden>
+    <div class="card" id="testIntro">
+      <h2>Before you start 🎧</h2>
+      <p class="muted">Use headphones if you can. For each clip: listen, give two scores, tick any mistakes, then press Next. You don't see which voice is playing. Your answers stay in your browser, and at the end you can download them.</p>
+      <div class="row"><span class="muted" id="testSize"></span><button class="btn" id="startTest">Start the test</button></div>
+    </div>
+    <div class="card" id="trial" hidden>
+      <div class="row"><b id="trialCount"></b><span class="focus" id="trialFocus"></span></div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="sentence" id="trialText"></div>
+      <audio id="player" controls preload="auto"></audio>
+      <b>How natural does it sound?</b>
+      <div class="scale" id="natScale"></div>
+      <b>How correct is the pronunciation?</b>
+      <div class="scale" id="proScale"></div>
+      <b>Mistakes you heard</b>
+      <div class="tags" id="tags"></div>
+      <textarea id="note" placeholder="Optional note, e.g. which word was wrong"></textarea>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" id="back">← Back</button><button class="btn" id="next" disabled>Next →</button></div>
+    </div>
+    <div class="card" id="done" hidden>
+      <h2>Thank you! 💖</h2>
+      <p class="muted">Here's how the voices scored in your test.</p>
+      <div id="myResults"></div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="dlCsv">⬇ Download my answers (CSV)</button><button class="btn ghost" id="dlJson">⬇ results.json</button><button class="btn ghost" id="restart">Start over</button></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="viewAbout" hidden>
+    <div class="card">
+      <h2>Test sentences</h2>
+      <p class="muted">15 sentences chosen to hit the hard parts of Sorani: the letters ڵ ڕ ێ ۆ ڤ ح ع غ, place and person names, numbers and dates, questions and exclamations, abbreviations, and English tech words mixed into Kurdish.</p>
+      <table id="sentTable"><thead><tr><th>#</th><th>Focus</th><th style="text-align:right">Sentence</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Scores & mistake tags</h2>
+      <p class="muted"><b>Naturalness</b> and <b>pronunciation</b> are each rated 1–5 (a Mean Opinion Score, MOS). Mistakes are tagged so we can see <i>what kind</i> of errors each voice makes, not just how many.</p>
+      <ul id="tagList" class="muted"></ul>
+    </div>
+    <div class="card">
+      <h2>Voices tested</h2>
+      <div id="voiceList" class="muted">Loading…</div>
+    </div>
+  </section>
+</main>
+<footer>Made with 💖 by Naz Diyari · Sulaymaniyah, Kurdistan</footer>
+
+<script>
+  const TAGS = [
+    ["letter","Wrong letter / sound"],["stress","Wrong stress or rhythm"],["skip","Skipped or added word"],
+    ["number","Number / date read wrong"],["name","Name read wrong"],["english","English word read wrong"],
+    ["intonation","Wrong question / emotion tone"],["glitch","Robotic sound or glitch"]
+  ];
+  const NAT = ["Very unnatural","Unnatural","OK","Natural","Like a human"];
+  const PRO = ["Many errors","Several errors","A few errors","One small error","Perfect"];
+  let SENT = [], MAN = {voices:[], clips:[]}, OFFICIAL = null;
+  let order = [], idx = 0, answers = {};
+
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem("soraniTest") || "null"); } catch(e){ return null; } },
+    set(v){ try { localStorage.setItem("soraniTest", JSON.stringify(v)); } catch(e){} }
+  };
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // ---------- tabs ----------
+  const views = {Results:"viewResults", Test:"viewTest", About:"viewAbout"};
+  Object.keys(views).forEach(k => $("tab"+k).onclick = () => {
+    Object.keys(views).forEach(j => { $("tab"+j).setAttribute("aria-selected", j === k); $(views[j]).hidden = j !== k; });
+  });
+
+  // ---------- summary maths ----------
+  function summarize(rows){
+    const by = {};
+    rows.forEach(r => {
+      const v = by[r.voice] ||= {n:0, nat:0, pro:0, tags:{}};
+      v.n++; v.nat += r.naturalness; v.pro += r.pronunciation;
+      (r.tags || []).forEach(t => v.tags[t] = (v.tags[t] || 0) + 1);
+    });
+    return Object.entries(by).map(([voice, v]) => ({voice, n:v.n, nat:v.nat / v.n, pro:v.pro / v.n, tags:v.tags}))
+      .sort((a, b) => (b.nat + b.pro) - (a.nat + a.pro));
+  }
+  function voiceName(id){ const v = MAN.voices.find(x => x.id === id); return v ? v.name : id; }
+  function table(rows){
+    const s = summarize(rows);
+    if (!s.length) return '<div class="empty">No ratings yet.</div>';
+    const tagHead = TAGS.map(t => `<th title="${esc(t[1])}">${esc(t[0])}</th>`).join("");
+    return `<div style="overflow-x:auto"><table><thead><tr><th>Voice</th><th>Naturalness</th><th>Pronunciation</th>${tagHead}</tr></thead><tbody>` +
+      s.map(v => `<tr><td><b>${esc(voiceName(v.voice))}</b><br><small class="muted">${v.n} clips</small></td>
+        <td>${v.nat.toFixed(2)}<div class="bar"><div style="width:${v.nat / 5 * 100}%"></div></div></td>
+        <td>${v.pro.toFixed(2)}<div class="bar"><div style="width:${v.pro / 5 * 100}%"></div></div></td>
+        ${TAGS.map(t => `<td>${v.tags[t[0]] || 0}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+  }
+
+  // ---------- results tab ----------
+  function renderOfficial(){
+    const c = $("resultsCard");
+    if (!OFFICIAL || !OFFICIAL.ratings || !OFFICIAL.ratings.length){
+      const m = OFFICIAL && OFFICIAL.measured;
+      c.innerHTML = `<h2>Native-speaker ratings coming soon ⏳</h2><p class="muted">All ${MAN.clips.length} clips are ready. I'm doing the blind native-speaker ratings next. You can take the test yourself right now.</p>` +
+        (m ? `<h2 style="margin-top:18px">First measurements 📏</h2><ul>${m.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : "");
+      return;
+    }
+    c.innerHTML = `<h2>Native-speaker ratings (${esc(OFFICIAL.rater || "Naz Diyari")}, ${esc(OFFICIAL.date || "")})</h2>
+      <p class="muted">Higher is better (1–5). The tag columns count how many clips had each kind of mistake.</p>${table(OFFICIAL.ratings)}
+      ${OFFICIAL.findings ? `<h2 style="margin-top:18px">What I found 🔍</h2><ul>${OFFICIAL.findings.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}`;
+  }
+
+  // ---------- test ----------
+  function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function buildScale(el, labels, key){
+    el.innerHTML = "";
+    labels.forEach((l, i) => { const b = document.createElement("button"); b.innerHTML = `<b>${i + 1}</b><small>${esc(l)}</small>`;
+      b.onclick = () => { cur()[key] = i + 1; save(); showTrial(); }; el.appendChild(b); });
+  }
+  function cur(){ const k = order[idx].file; return answers[k] ||= {tags:[], note:""}; }
+  function save(){ store.set({order, idx, answers}); }
+  function showTrial(){
+    const clip = order[idx], s = SENT.find(x => x.id === clip.sentence), a = cur();
+    $("trialCount").textContent = `Clip ${idx + 1} of ${order.length}`;
+    $("trialFocus").textContent = s ? s.focus : "";
+    $("bar").style.width = (idx / order.length * 100) + "%";
+    $("trialText").textContent = s ? s.text : "";
+    const src = "audio/" + clip.file;
+    if (!$("player").src.endsWith(src)) $("player").src = src;
+    [...$("natScale").children].forEach((b, i) => b.setAttribute("aria-pressed", a.naturalness === i + 1));
+    [...$("proScale").children].forEach((b, i) => b.setAttribute("aria-pressed", a.pronunciation === i + 1));
+    [...$("tags").querySelectorAll("input")].forEach(inp => inp.checked = a.tags.includes(inp.value));
+    $("note").value = a.note || "";
+    $("next").disabled = !(a.naturalness && a.pronunciation);
+    $("next").textContent = idx === order.length - 1 ? "Finish ✓" : "Next →";
+    $("back").disabled = idx === 0;
+  }
+  function rows(){
+    return order.filter(c => answers[c.file] && answers[c.file].naturalness).map(c => ({
+      voice:c.voice, sentence:c.sentence, file:c.file, naturalness:answers[c.file].naturalness,
+      pronunciation:answers[c.file].pronunciation, tags:answers[c.file].tags, note:answers[c.file].note || ""}));
+  }
+  function finish(){
+    $("trial").hidden = true; $("done").hidden = false; $("myResults").innerHTML = table(rows());
+  }
+  function download(name, text, type){
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; a.click();
+  }
+  $("startTest").onclick = () => {
+    const saved = store.get();
+    if (saved && saved.order && saved.order.length === MAN.clips.length && saved.idx < saved.order.length){ ({order, idx, answers} = saved); }
+    else { order = shuffle(MAN.clips.slice()); idx = 0; answers = {}; }
+    $("testIntro").hidden = true; $("trial").hidden = false; save(); showTrial();
+  };
+  $("next").onclick = () => { if (idx < order.length - 1){ idx++; save(); showTrial(); } else { idx = order.length; save(); finish(); } };
+  $("back").onclick = () => { if (idx > 0){ idx--; save(); showTrial(); } };
+  $("note").oninput = e => { cur().note = e.target.value; save(); };
+  $("restart").onclick = () => { store.set(null); answers = {}; $("done").hidden = true; $("testIntro").hidden = false; };
+  $("dlCsv").onclick = () => {
+    const head = ["voice","sentence","file","naturalness","pronunciation","tags","note"];
+    const q = v => `"${String(v).replace(/"/g, '""')}"`;
+    download("sorani-tts-ratings.csv", "﻿" + [head.join(","), ...rows().map(r => [r.voice, r.sentence, r.file, r.naturalness, r.pronunciation, r.tags.join("|"), r.note].map(q).join(","))].join("\n"), "text/csv");
+  };
+  $("dlJson").onclick = () => download("results.json", JSON.stringify({rater:"", date:new Date().toISOString().slice(0, 10), ratings:rows()}, null, 1), "application/json");
+
+  // ---------- load data ----------
+  Promise.all([
+    fetch("sentences.json").then(r => r.json()),
+    fetch("manifest.json").then(r => r.ok ? r.json() : {voices:[], clips:[]}).catch(() => ({voices:[], clips:[]})),
+    fetch("results.json").then(r => r.ok ? r.json() : null).catch(() => null)
+  ]).then(([s, m, res]) => {
+    SENT = s; MAN = m; OFFICIAL = res;
+    $("sentTable").querySelector("tbody").innerHTML = SENT.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.focus)}</td><td dir="rtl" style="text-align:right">${esc(x.text)}</td></tr>`).join("");
+    $("tagList").innerHTML = TAGS.map(t => `<li><b>${esc(t[0])}</b>: ${esc(t[1])}</li>`).join("");
+    $("voiceList").innerHTML = MAN.voices.length ? "<ul>" + MAN.voices.map(v => `<li><b>${esc(v.name)}</b>: ${esc(v.about || "")}${v.license ? ` <small>(license: ${esc(v.license)})</small>` : ""}</li>`).join("") + "</ul>" : "Clips are being generated.";
+    $("testSize").textContent = MAN.clips.length ? `${MAN.clips.length} clips · about ${Math.ceil(MAN.clips.length * 0.4)} minutes` : "The audio clips are being generated. Check back soon!";
+    $("startTest").disabled = !MAN.clips.length;
+    buildScale($("natScale"), NAT, "naturalness"); buildScale($("proScale"), PRO, "pronunciation");
+    $("tags").innerHTML = TAGS.map(t => `<label><input type="checkbox" value="${t[0]}">${esc(t[1])}</label>`).join("");
+    $("tags").querySelectorAll("input").forEach(inp => inp.onchange = () => {
+      const a = cur(); a.tags = inp.checked ? [...new Set([...a.tags, inp.value])] : a.tags.filter(t => t !== inp.value); save();
+    });
+    renderOfficial();
+  });
+</script>
+</body>
+</html>

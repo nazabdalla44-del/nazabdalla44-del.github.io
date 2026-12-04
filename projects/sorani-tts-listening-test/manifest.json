@@ -1,0 +1,168 @@
+{
+ "voices": [
+  {
+   "id": "vekol",
+   "name": "Vekol-TTS",
+   "about": "Open Sorani voice model (RevgeAI), runs on a normal laptop CPU",
+   "license": "CC BY-NC 4.0"
+  },
+  {
+   "id": "gemini",
+   "name": "Gemini TTS (Callirrhoe)",
+   "about": "Google's multilingual voice, asked to speak Sulaymaniyah Sorani",
+   "license": "Google API output"
+  }
+ ],
+ "clips": [
+  {
+   "voice": "vekol",
+   "sentence": "s01",
+   "file": "vekol_s01.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s02",
+   "file": "vekol_s02.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s03",
+   "file": "vekol_s03.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s04",
+   "file": "vekol_s04.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s05",
+   "file": "vekol_s05.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s06",
+   "file": "vekol_s06.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s07",
+   "file": "vekol_s07.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s08",
+   "file": "vekol_s08.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s09",
+   "file": "vekol_s09.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s10",
+   "file": "vekol_s10.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s11",
+   "file": "vekol_s11.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s12",
+   "file": "vekol_s12.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s13",
+   "file": "vekol_s13.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s14",
+   "file": "vekol_s14.mp3"
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s15",
+   "file": "vekol_s15.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s01",
+   "file": "gemini_s01.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s02",
+   "file": "gemini_s02.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s03",
+   "file": "gemini_s03.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s04",
+   "file": "gemini_s04.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s05",
+   "file": "gemini_s05.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s06",
+   "file": "gemini_s06.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s07",
+   "file": "gemini_s07.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s08",
+   "file": "gemini_s08.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s09",
+   "file": "gemini_s09.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s10",
+   "file": "gemini_s10.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s11",
+   "file": "gemini_s11.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s12",
+   "file": "gemini_s12.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s13",
+   "file": "gemini_s13.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s14",
+   "file": "gemini_s14.mp3"
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s15",
+   "file": "gemini_s15.mp3"
+  }
+ ]
+}
