@@ -1,7 +1,353 @@
 {
- "rater": "",
+ "rater": "Naz Diyari (native Sorani speaker, Sulaymaniyah)",
  "date": "2026-12-04",
- "ratings": [],
+ "ratings": [
+  {
+   "voice": "vekol",
+   "sentence": "s14",
+   "file": "vekol_s14.mp3",
+   "naturalness": 3,
+   "pronunciation": 5,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s09",
+   "file": "gemini_s09.mp3",
+   "naturalness": 4,
+   "pronunciation": 5,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s15",
+   "file": "gemini_s15.mp3",
+   "naturalness": 5,
+   "pronunciation": 4,
+   "tags": [
+    "stress"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s03",
+   "file": "gemini_s03.mp3",
+   "naturalness": 5,
+   "pronunciation": 5,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s06",
+   "file": "vekol_s06.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "stress",
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s10",
+   "file": "vekol_s10.mp3",
+   "naturalness": 4,
+   "pronunciation": 3,
+   "tags": [
+    "stress",
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s09",
+   "file": "vekol_s09.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s13",
+   "file": "vekol_s13.mp3",
+   "naturalness": 4,
+   "pronunciation": 3,
+   "tags": [
+    "glitch",
+    "intonation"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s13",
+   "file": "gemini_s13.mp3",
+   "naturalness": 4,
+   "pronunciation": 3,
+   "tags": [
+    "letter",
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s15",
+   "file": "vekol_s15.mp3",
+   "naturalness": 3,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s01",
+   "file": "vekol_s01.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s08",
+   "file": "vekol_s08.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "letter",
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s04",
+   "file": "gemini_s04.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s07",
+   "file": "gemini_s07.mp3",
+   "naturalness": 5,
+   "pronunciation": 5,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s11",
+   "file": "vekol_s11.mp3",
+   "naturalness": 2,
+   "pronunciation": 2,
+   "tags": [
+    "skip",
+    "english",
+    "glitch",
+    "letter",
+    "intonation",
+    "stress"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s14",
+   "file": "gemini_s14.mp3",
+   "naturalness": 4,
+   "pronunciation": 5,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s05",
+   "file": "gemini_s05.mp3",
+   "naturalness": 4,
+   "pronunciation": 5,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s12",
+   "file": "gemini_s12.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s08",
+   "file": "gemini_s08.mp3",
+   "naturalness": 5,
+   "pronunciation": 5,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s11",
+   "file": "gemini_s11.mp3",
+   "naturalness": 4,
+   "pronunciation": 5,
+   "tags": [],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s04",
+   "file": "vekol_s04.mp3",
+   "naturalness": 2,
+   "pronunciation": 3,
+   "tags": [
+    "number",
+    "glitch",
+    "letter"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s12",
+   "file": "vekol_s12.mp3",
+   "naturalness": 1,
+   "pronunciation": 2,
+   "tags": [
+    "glitch",
+    "stress",
+    "intonation"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s05",
+   "file": "vekol_s05.mp3",
+   "naturalness": 1,
+   "pronunciation": 3,
+   "tags": [
+    "glitch",
+    "number"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s01",
+   "file": "gemini_s01.mp3",
+   "naturalness": 3,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s02",
+   "file": "gemini_s02.mp3",
+   "naturalness": 4,
+   "pronunciation": 4,
+   "tags": [
+    "glitch",
+    "name"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s10",
+   "file": "gemini_s10.mp3",
+   "naturalness": 3,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s02",
+   "file": "vekol_s02.mp3",
+   "naturalness": 2,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s03",
+   "file": "vekol_s03.mp3",
+   "naturalness": 2,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "vekol",
+   "sentence": "s07",
+   "file": "vekol_s07.mp3",
+   "naturalness": 2,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  },
+  {
+   "voice": "gemini",
+   "sentence": "s06",
+   "file": "gemini_s06.mp3",
+   "naturalness": 2,
+   "pronunciation": 4,
+   "tags": [
+    "glitch"
+   ],
+   "note": ""
+  }
+ ],
+ "findings": [
+  "Gemini TTS won clearly. Naturalness was 4.0 against 2.8 out of 5, and pronunciation was 4.4 against 3.5.",
+  "Vekol's weakest spots were text that isn't plain Kurdish words. The English-words sentence (s11) scored 2/5 with skipped words. The abbreviation 'د.' (s12) scored 1/5 for naturalness. Numbers were read wrong in the date (s04) and the price (s05). This confirms the clip-length hint from the first measurements.",
+  "On plain Kurdish sentences, Vekol held up well: 4/5 on s01, s08 (ڕ ڵ ێ) and s09 (ح ع غ). With a text-normalization step that turns numbers, abbreviations and English words into Kurdish words first, it could be a good free, offline voice.",
+  "I heard a robotic sound or glitch on all 15 Vekol clips and on 10 of 15 Gemini clips. Some of Gemini's glitches may come from cutting its 5-sentence recordings apart, so that's the next thing I'll check.",
+  "Gemini's few pronunciation slips were a name (s02) and a letter in the storytelling sentence (s13)."
+ ],
  "measured": [
   "Speed: Vekol-TTS made each sentence in 0.25–0.89 seconds on an ordinary laptop CPU (about 0.5 s on average), offline, from a 77 MB model.",
   "Speed: Gemini TTS needs the internet and an API key. It took 7–11 seconds per 5-sentence recording in the cloud, and its free plan only allows a few recordings a day.",

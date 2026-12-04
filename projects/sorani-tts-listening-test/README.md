@@ -17,6 +17,15 @@ How well do AI voices speak **Central Kurdish (Sorani)**? I built a blind listen
 - Answers are saved in the browser and can be downloaded as CSV or JSON.
 - Gemini read 5 sentences per recording to stay inside the free daily limit. I cut the recordings apart automatically at the silences, then checked that each clip's length matches its sentence.
 
+## Results (native-speaker ratings, Dec 2026)
+| Voice | Naturalness (1–5) | Pronunciation (1–5) |
+| --- | --- | --- |
+| Gemini TTS | **4.0** | **4.4** |
+| Vekol-TTS | 2.8 | 3.5 |
+
+- Vekol struggled with numbers, the abbreviation "د." and English words. On plain Kurdish sentences it scored 4/5.
+- A text-normalization step (numbers, abbreviations and English written out as Kurdish words) is the clear next improvement for offline Sorani TTS.
+
 ## First measurements
 - Vekol made each sentence in about 0.5 s on a normal laptop CPU, fully offline.
 - On the sentence with numbers and the one with English words, Vekol's clips are about half as long as Gemini's. It may be skipping digits and Latin-script words, and the listening test will confirm it.
