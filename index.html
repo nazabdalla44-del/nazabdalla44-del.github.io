@@ -120,6 +120,7 @@
         <li>Custom web and mobile apps</li>
         <li>Updates and fixes for an existing site</li>
       </ul>
+      <a class="code" href="projects/demo-cafe-menu/" style="font-weight:700;text-decoration:none;margin-bottom:12px">☕ See a sample café website →</a>
       <a class="btn main" href="mailto:naz.abdalla44@gmail.com?subject=Website%20or%20app%20request">Ask about a website or app</a>
     </div>
     <div class="pkg">
@@ -167,6 +168,7 @@
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
   const projects = [
+    {slug:"demo-cafe-menu", title:"Café Menu & Ordering Website", emoji:"☕", metric:"English + Kurdish · works on phones", desc:"A sample website for a local café: a menu customers browse on their phone, a cart, and orders sent straight to WhatsApp. Demo of what I build for shops.", tags:["Website","Kurdish","Mobile-first","Client demo"], demo:"projects/demo-cafe-menu/"},
     {slug:"naz-gull-ai-host", title:"Naz Gull — AI Virtual Host", img:"projects/naz-gull-ai-host/media/card.jpg", metric:"Talks Kurdish + English · lip-synced", desc:"A talking, moving AI host: Gemini voice, LatentSync lip-sync on my laptop GPU, and animated moves. Try the live demo!", tags:["Voice AI","Lip-sync","Kurdish","Gemini"], demo:"projects/naz-gull-ai-host/"},
     {slug:"sorani-tts-listening-test", title:"Sorani Kurdish TTS Listening Test", emoji:"🎧", metric:"Gemini 4.0 vs Vekol 2.8 naturalness · 30 blind clips", desc:"A blind listening test I built to compare AI voices speaking Sorani Kurdish: an offline Piper model vs Gemini TTS, on numbers, names, English words and more.", tags:["Voice AI","Kurdish","Evaluation","Piper"], demo:"projects/sorani-tts-listening-test/"},
     {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"projects/brain-tumor-cnn/training_curves.png", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor, served by a Flask API.", tags:["CNN","Keras","Flask","Medical imaging"]},
