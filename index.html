@@ -49,18 +49,26 @@
   .card a.code{font-weight:700;text-decoration:none}
   .voice{background:linear-gradient(135deg,#2e1a27,#5b2346);color:#fff;border-radius:26px;padding:40px}
   .voice h2{color:#fff} .voice p{color:#f3d6e4}
+  .hire{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:26px}
+  .pkg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+  .pkg .ico{font-size:2.2rem;width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#ffe6f1,#fff4f9);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .pkg h3{margin:0 0 6px;font-size:1.2rem} .pkg p{color:var(--muted);margin:0 0 12px;font-size:.95rem}
+  .pkg ul{margin:0 0 18px;padding-left:20px;flex:1} .pkg li{margin-bottom:6px;font-size:.93rem}
+  .how{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 24px}
+  .how span{background:var(--soft);color:#a3245f;border-radius:14px;padding:10px 16px;font-weight:600;font-size:.9rem}
   footer{padding:40px 0;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
   @media(max-width:760px){.about{grid-template-columns:1fr} nav .links{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap">
   <span class="hello">👋 Hi, I'm Naz</span>
   <h1>I build <span>AI that understands</span><br>images, voices & people.</h1>
   <p>17-year-old AI developer and 3rd-year Computer Science student from Sulaymaniyah, Kurdistan, with a Diploma Certificate in AI. I train deep-learning models, then turn them into real apps people can actually use — web apps, chatbots, desktop tools and a talking virtual host.</p>
   <a class="btn main" href="#projects">See my projects ✨</a>
+  <a class="btn ghost" href="#hire">Hire me 💼</a>
   <a class="btn ghost" href="Naz-Diyari-CV.pdf" download>Download my CV 📄</a>
   <a class="btn ghost" id="gh-link" href="https://github.com">My GitHub</a>
   <div class="stats">
@@ -98,9 +106,53 @@
   <p>I built Naz Gull, a virtual host who speaks Kurdish and English with her own AI voice and lip-synced video. Another favourite is my voice classifier: it turns raw audio into 34 acoustic features (pitch, MFCCs, spectral shape) and gets 99.9% cross-validated accuracy. Working with audio showed me how few AI tools really understand Kurdish. I want to help change that — collecting and cleaning Kurdish speech data, testing voices with native-speaker ears, and building models for Sorani and Iraqi Arabic.</p>
 </div></div></section>
 
+<section id="hire"><div class="wrap">
+  <h2>Hire me 💼</h2>
+  <p class="sub">Need something built, designed or written? I work with shops, small businesses, students and creators, in Sulaymaniyah or online.</p>
+  <div class="hire">
+    <div class="pkg">
+      <div class="ico">🌐</div>
+      <h3>Websites &amp; Apps</h3>
+      <p>A clean, modern home for your business on the web or on phones.</p>
+      <ul>
+        <li>Business websites and landing pages</li>
+        <li>Online menus, catalogs and order pages</li>
+        <li>Custom web and mobile apps</li>
+        <li>Updates and fixes for an existing site</li>
+      </ul>
+      <a class="btn main" href="mailto:naz.abdalla44@gmail.com?subject=Website%20or%20app%20request">Ask about a website or app</a>
+    </div>
+    <div class="pkg">
+      <div class="ico">🤖</div>
+      <h3>AI Tools &amp; Chatbots</h3>
+      <p>Smart tools that save you time and answer your customers.</p>
+      <ul>
+        <li>Chatbots that answer questions about your business</li>
+        <li>Custom AI models trained on your data</li>
+        <li>Recommendation and prediction tools</li>
+        <li>Image and voice AI, including Kurdish voice</li>
+      </ul>
+      <a class="btn main" href="mailto:naz.abdalla44@gmail.com?subject=AI%20tool%20request">Ask about an AI tool</a>
+    </div>
+    <div class="pkg">
+      <div class="ico">🎨</div>
+      <h3>Design, Writing &amp; Translation</h3>
+      <p>Visuals and words that make your brand stand out.</p>
+      <ul>
+        <li>Posters, flyers and social media posts</li>
+        <li>Book covers and book design</li>
+        <li>Writing: proposals, articles and content</li>
+        <li>Translation: English ⇄ Kurdish (Sorani)</li>
+      </ul>
+      <a class="btn main" href="mailto:naz.abdalla44@gmail.com?subject=Design%2C%20writing%20or%20translation%20request">Ask about design or writing</a>
+    </div>
+  </div>
+  <div class="how"><span>1 · Tell me what you need 💬</span><span>2 · Get a free quote 💌</span><span>3 · I build it ✨</span><span>4 · You review and approve ✅</span></div>
+</div></section>
+
 <section id="contact"><div class="wrap" style="text-align:center">
   <h2>Let's work together 💌</h2>
-  <p class="sub">Open to internships, part-time work and collaborations in AI, especially voice and language AI.</p>
+  <p class="sub">Open to freelance projects, internships, part-time work and collaborations, especially in AI and voice and language AI.</p>
   <a class="btn main" href="mailto:naz.abdalla44@gmail.com">Email me 💌</a>
   <a class="btn ghost" href="Naz-Diyari-CV.pdf" download>Download my CV 📄</a>
   <a class="btn ghost" id="gh-link2" href="https://github.com">Find me on GitHub</a>
