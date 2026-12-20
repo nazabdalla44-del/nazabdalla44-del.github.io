@@ -1,4 +1,4 @@
-# ☕ Café Menu & Ordering Website (demo)
+# ☕ Café Website + AI Helper “Ask Gul” (demo)
 
 A sample website for a local café, built to show shops what I can make for them. **Gul & Bean is not a real café.**
 
@@ -6,6 +6,12 @@ A sample website for a local café, built to show shops what I can make for them
 - English ⇄ Kurdish (Sorani) switch, with right-to-left layout and Kurdish numbers
 - Cart with quantities and total in IQD
 - "Order on WhatsApp" builds the order message (in a real shop it opens WhatsApp with the message ready)
+- **Ask Gul**, a chat helper that understands Kurdish (Sorani) and English:
+  - suggests items by taste (cold, hot, sweet, fruity), caffeine, breakfast or budget ("something cold under 5,000", "کەمتر لە ٤٠٠٠ دینار")
+  - handles spelling variants and Kurdish/Arabic digits
+  - adds items straight to the order and suggests pairings
+  - answers opening hours, location and how to order
+  - runs fully in the browser, so a shop pays nothing per message
 - One HTML file, no frameworks, loads fast on any phone
 
 **Live demo:** [open it](https://nazabdalla44-del.github.io/projects/demo-cafe-menu/)

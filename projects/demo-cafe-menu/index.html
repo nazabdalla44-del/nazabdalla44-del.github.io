@@ -51,6 +51,31 @@
   .close{margin-top:10px;width:100%;border:2px solid var(--coffee);background:none;color:var(--coffee);font-weight:700;border-radius:14px;padding:10px;cursor:pointer}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 16px 0}
   footer a{color:var(--pink);font-weight:700}
+
+  .fab{position:fixed;z-index:6;bottom:86px;inset-inline-end:16px;border:none;border-radius:99px;background:linear-gradient(135deg,var(--pink),#ff8fc0);color:#fff;font-weight:700;padding:13px 18px;font-size:.95rem;box-shadow:0 10px 24px rgba(224,67,140,.35);cursor:pointer}
+  .chat{position:fixed;z-index:8;inset-inline-end:12px;bottom:12px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 24px));background:var(--card);border-radius:24px;box-shadow:0 18px 50px rgba(59,42,34,.28);display:none;flex-direction:column;overflow:hidden}
+  .chat.on{display:flex}
+  .chat .top{background:linear-gradient(135deg,var(--coffee),#b07253);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+  .chat .top .av{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+  .chat .top b{display:block} .chat .top small{opacity:.85;font-size:.78rem}
+  .chat .top button{margin-inline-start:auto;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;border-radius:10px;font-size:1.1rem;cursor:pointer}
+  .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fdf9f5}
+  .b{max-width:85%;padding:10px 13px;border-radius:16px;font-size:.9rem;white-space:pre-wrap}
+  .b.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-end-start-radius:4px}
+  .b.me{background:var(--coffee);color:#fff;align-self:flex-end;border-end-end-radius:4px}
+  .b.typing{color:var(--muted);letter-spacing:3px}
+  .picks{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+  .pick{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+  .pick .e{font-size:1.5rem} .pick .n{flex:1;font-size:.88rem} .pick .n small{display:block;color:var(--coffee);font-weight:700}
+  .pick button{border:none;background:var(--coffee);color:#fff;border-radius:10px;padding:7px 10px;font-weight:700;font-size:.8rem;cursor:pointer}
+  .pick button.done{background:#25a35a}
+  .chips2{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0;background:#fff;border-top:1px solid var(--line)}
+  .chips2 button{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 11px;font-size:.8rem;cursor:pointer;color:var(--ink)}
+  .ask{display:flex;gap:8px;padding:10px 12px 12px;background:#fff}
+  .ask input{flex:1;border:1px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;font-size:.9rem;outline:none}
+  .ask input:focus{border-color:var(--coffee)}
+  .ask button{border:none;background:var(--coffee);color:#fff;border-radius:14px;width:46px;font-size:1.1rem;cursor:pointer}
+  [dir=rtl] .ask button{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -80,6 +105,14 @@
   <p class="note" id="waNote"></p>
   <button class="close" id="closeBtn" onclick="closeCart()"></button>
 </div></div>
+
+<button class="fab" id="fab" onclick="openChat()"></button>
+<div class="chat" id="chat" role="dialog" aria-label="Café assistant">
+  <div class="top"><div class="av">🌷</div><div><b id="cTitle"></b><small id="cSub"></small></div><button onclick="closeChat()" aria-label="Close">✕</button></div>
+  <div class="log" id="log"></div>
+  <div class="chips2" id="chips"></div>
+  <form class="ask" onsubmit="event.preventDefault();send()"><input id="q" autocomplete="off"><button aria-label="Send">➤</button></form>
+</div>
 
 <script>
 const T = {
@@ -118,7 +151,7 @@ const byKey = k => all.find(x => x.key===k);
 const toKu = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const money = n => { const s = n.toLocaleString("en-US"); return lang==="ku" ? toKu(s)+" "+T.ku.iqd : s+" "+T.en.iqd; };
 
-function render(){
+var render = function(){
   const t = T[lang];
   document.documentElement.lang = lang==="ku" ? "ckb" : "en";
   document.body.dir = lang==="ku" ? "rtl" : "ltr";
@@ -154,6 +187,117 @@ function fillCart(){
 function openCart(){ fillCart(); document.getElementById("modal").classList.add("on"); }
 function closeCart(){ document.getElementById("modal").classList.remove("on"); }
 function toggleLang(){ lang = lang==="en"?"ku":"en"; render(); if(document.getElementById("modal").classList.contains("on")) fillCart(); }
+// ---------- "Ask Gul" café assistant (runs in the browser, no API cost) ----------
+const TAGS = {hot0:"hot tea caffeine cheap popular", hot1:"hot coffee caffeine strong", hot2:"hot coffee caffeine milk",
+  hot3:"hot coffee caffeine milk sweet popular", cold0:"cold coffee caffeine milk popular", cold1:"cold fruit nocaf fresh cheap",
+  cold2:"cold fruit nocaf sweet milk", sweet0:"sweet dessert warm nocaf popular", sweet1:"sweet dessert nocaf",
+  sweet2:"sweet dessert nocaf cheap", breakfast0:"breakfast food filling nocaf popular", breakfast1:"breakfast food sweet nocaf"};
+all.forEach(it => it.tags = TAGS[it.key].split(" "));
+const PAIR = {sweet0:"hot1", sweet1:"hot2", sweet2:"hot0", breakfast0:"hot0", breakfast1:"hot0", hot1:"sweet0", hot0:"sweet2", cold0:"sweet1"};
+const C = {
+  en:{fab:"💬 Ask Gul", title:"Ask Gul", sub:"Café helper · demo", ph:"Ask me… e.g. something cold under 5,000",
+    hi:"Hi! 👋 I'm Gul, the café's helper. Tell me what you feel like: something cold, sweet, cheap, no caffeine, or a full breakfast.",
+    found:"Here's what I'd pick for you:", close:"I couldn't find an exact match, but these are close:",
+    under:"Everything here is under", none:"Sorry, nothing on the menu is that cheap 🙈 The cheapest thing is",
+    hours:"We're open every day from 8am to 11pm 🕗", place:"We're in Sulaymaniyah 📍 (this is a demo café, so there's no real address).",
+    order:"Tap + Add on anything you like, then press “Order on WhatsApp” at the bottom. Your order message is written for you 💬",
+    thanks:"You're welcome! Enjoy ☕💖", hello:"Hello! 😊 What are you in the mood for?",
+    lost:"Hmm, I'm not sure I got that 🙈 Try one of these:", add:"+ Add", added:"Added ✓", addedMsg:"Added {a} to your order ✅",
+    tip:"Tip: {a} goes really well with {b} 😋",
+    chips:["Something cold 🧊","Something sweet 🍰","No caffeine 🌿","Under 4,000 IQD 💸","Breakfast 🍳","Opening hours 🕗"]},
+  ku:{fab:"💬 پرسیار لە گوڵ", title:"پرسیار لە گوڵ بکە", sub:"یاریدەدەری کافێ · نموونە", ph:"پرسیار بکە… بۆ نموونە: شتێکی سارد کەمتر لە ٥٠٠٠",
+    hi:"سڵاو! 👋 من گوڵم، یاریدەدەری کافێکە. پێم بڵێ حەزت لە چییە: شتێکی سارد، شیرین، هەرزان، بێ کافایین، یان نانی بەیانی.",
+    found:"ئەمانە پێشنیاری منن بۆ تۆ:", close:"شتێکی تەواو وەک ئەوەم نەدۆزییەوە، بەڵام ئەمانە نزیکن:",
+    under:"هەموو ئەمانە کەمترن لە", none:"ببورە، هیچ شتێک لە مینیوەکەدا ئەوەندە هەرزان نییە 🙈 هەرزانترینیان",
+    hours:"ڕۆژانە کراوەین لە ٨ی بەیانی تا ١١ی شەو 🕗", place:"ئێمە لە سلێمانین 📍 (ئەمە کافێیەکی نموونەییە، ناونیشانی ڕاستەقینەی نییە).",
+    order:"+ زیادکردن لەسەر هەر شتێک دابگرە کە حەزت لێیە، پاشان لە خوارەوە «داواکردن بە واتسئاپ» دابگرە. نامەی داواکارییەکەت بۆت دەنووسرێت 💬",
+    thanks:"سوپاس بۆ تۆ! نۆشی گیان ☕💖", hello:"سڵاو! 😊 حەزت لە چییە؟",
+    lost:"ببورە، باش تێنەگەیشتم 🙈 یەکێک لەمانە تاقی بکەرەوە:", add:"+ زیادکردن", added:"زیادکرا ✓", addedMsg:"{a} زیادکرا بۆ داواکارییەکەت ✅",
+    tip:"پێشنیار: {a} زۆر خۆشە لەگەڵ {b} 😋",
+    chips:["شتێکی سارد 🧊","شتێکی شیرین 🍰","بێ کافایین 🌿","کەمتر لە ٤٠٠٠ دینار 💸","نانی بەیانی 🍳","کاتی کردنەوە 🕗"]}
+};
+// normalize: lowercase, unify Arabic/Kurdish letter variants and digits so typos still match
+const norm = t => t.toLowerCase()
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+  .replace(/ك/g,"ک").replace(/[يى]/g,"ی").replace(/ة/g,"ە").replace(/ە/g,"ه").replace(/ڵ/g,"ل").replace(/ڕ/g,"ر")
+  .replace(/ێ/g,"ی").replace(/ۆ/g,"و").replace(/[ًٌٍَُِّْـ]/g,"").replace(/,/g,"");
+const KW = {
+  cold:["cold","iced","ice","chill","refresh","summer","سارد","سههول","فینک","بارد"],
+  hot:["hot","warm","گهرم","گرم","حار"],
+  sweet:["sweet","dessert","cake","sugar","sweets","شیرین","شیرینی","کیک","حلو"],
+  coffee:["coffee","espresso","latte","cappuccino","قاوه","قهوه","لاتی","کاپوچینو"],
+  tea:["tea","چای","شای"],
+  breakfast:["breakfast","hungry","food","eat","morning","meal","نانی بهیانی","بهیانی","برسی","خواردن","فطور","جوعان"],
+  fruit:["fruit","juice","strawberry","lemon","mint","smoothie","میوه","شهربهت","شلیک","لیمو","نهعنا","عصیر"],
+  nocaf:["no caffeine","decaf","without caffeine","caffeine free","caffeine-free","no coffee","without coffee","بی کافایین","بی کافیین","بی قاوه","بێ کافایین"],
+  cheap:["cheap","budget","cheapest","affordable","هرزان","ههرزان","رخیص"],
+  popular:["best","recommend","popular","suggest","surprise","favorite","favourite","باشترین","پیشنیار","چی باشه","خوشترین"],
+  hours:["open","hour","close","time","when","کات","کراوه","کهی","داخراو","دوام"],
+  place:["where","location","address","map","لهکوی","له کوی","ناونیشان","شوین"],
+  order:["order","whatsapp","deliver","how do i buy","pay","داواکاری","داوا","گهیاندن","واتسئاپ","واتساپ"],
+  thanks:["thank","thx","سوپاس","مهمنون","شکرا"],
+  hello:["hi","hello","hey","salam","سلاو","سلام","چونی","مرحبا"]
+};
+const has = (t,k) => KW[k].some(w => { const n=norm(w); return /^[a-z ]+$/.test(n) ? new RegExp("(^|[^a-z])"+n).test(t) : t.includes(n); });
+let chatLang = null;
+const L = () => C[chatLang || lang];
+function budget(t){
+  const m = t.match(/(\d+(?:\.\d+)?)\s*(k|thousand|ههزار|الف)?/); if(!m) return null;
+  let v = parseFloat(m[1]); if(m[2] || v < 100) v *= 1000; return v >= 500 ? v : null;
+}
+function think(raw){
+  const t = norm(raw), l = (/[\u0600-\u06FF]/.test(raw) ? "ku" : "en"); chatLang = l; const c = C[l];
+  const want = ["cold","hot","sweet","coffee","tea","breakfast","fruit","nocaf","cheap","popular"].filter(k=>has(t,k));
+  const cap = budget(t);
+  if(!want.length && cap===null){
+    if(has(t,"hours")) return {text:c.hours};
+    if(has(t,"place")) return {text:c.place};
+    if(has(t,"order")) return {text:c.order};
+    if(has(t,"thanks")) return {text:c.thanks};
+    if(has(t,"hello")) return {text:c.hello, chips:true};
+    return {text:c.lost, chips:true};
+  }
+  const tagsWanted = want.filter(k=>!["cheap","popular","nocaf"].includes(k)).map(k=>k==="hot"?"hot":k);
+  const ok = it => (!want.includes("nocaf") || !it.tags.includes("caffeine")) && (cap===null || it.p <= cap)
+                   && (!want.includes("cheap") || it.p <= 3500);
+  let pool = all.filter(ok);
+  if(cap!==null && !pool.length){ const ch=[...all].sort((a,b)=>a.p-b.p)[0]; return {text:`${c.none} ${ch[l]} (${moneyL(ch.p,l)}).`, items:[ch]}; }
+  const drinkFirst = it => (!tagsWanted.length && want.includes("nocaf") && (it.tags.includes("cold")||it.tags.includes("hot"))) ? 1 : 0;
+  const score = it => drinkFirst(it) + tagsWanted.filter(g => it.tags.includes(g) || (g==="hot" && it.tags.includes("warm"))).length + (it.tags.includes("popular")?0.3:0);
+  pool.sort((a,b)=>score(b)-score(a) || a.p-b.p);
+  const exact = pool.filter(it => tagsWanted.every(g => it.tags.includes(g) || (g==="hot" && it.tags.includes("warm"))));
+  const picks = (exact.length ? exact : pool).slice(0,3);
+  let text = exact.length || !tagsWanted.length ? c.found : c.close;
+  if(cap!==null) text += `\n(${c.under} ${moneyL(cap,l)})`;
+  return {text, items:picks};
+}
+const moneyL = (n,l) => { const s=n.toLocaleString("en-US"); return l==="ku" ? toKu(s)+" "+T.ku.iqd : s+" "+T.en.iqd; };
+const log = () => document.getElementById("log");
+function bubble(text, who){ const d=document.createElement("div"); d.className="b "+who; d.textContent=text; log().appendChild(d); log().scrollTop=1e6; return d; }
+function showPicks(items){
+  const l = chatLang || lang, c = C[l], box = document.createElement("div"); box.className="picks";
+  items.forEach(it => { const r=document.createElement("div"); r.className="pick";
+    r.innerHTML = `<span class="e">${it.e}</span><span class="n">${it[l]}<small>${moneyL(it.p,l)}</small></span><button>${c.add}</button>`;
+    r.querySelector("button").onclick = e => { add(it.key); e.target.textContent=c.added; e.target.className="done";
+      bubble(c.addedMsg.replace("{a}",it[l]),"bot"); const pk=PAIR[it.key];
+      if(pk){ const p=byKey(pk); setTimeout(()=>{ bubble(c.tip.replace("{a}",it[l]).replace("{b}",p[l]),"bot"); showPicks([p]); },500); } };
+    box.appendChild(r); });
+  log().appendChild(box); log().scrollTop=1e6;
+}
+function drawChips(){ const c=L(); document.getElementById("chips").innerHTML = c.chips.map(x=>`<button type="button">${x}</button>`).join("");
+  document.querySelectorAll("#chips button").forEach(b=>b.onclick=()=>send(b.textContent)); }
+function send(text){
+  const q=document.getElementById("q"); text = (text ?? q.value).trim(); if(!text) return; q.value="";
+  bubble(text,"me"); const typing=bubble("•••","bot typing");
+  setTimeout(()=>{ typing.remove(); const r=think(text); bubble(r.text,"bot"); if(r.items) showPicks(r.items); if(r.chips) drawChips(); else drawChips(); },650);
+}
+function chatTexts(){ const c=L(); document.getElementById("fab").textContent=C[lang].fab; document.getElementById("cTitle").textContent=c.title;
+  document.getElementById("cSub").textContent=c.sub; document.getElementById("q").placeholder=c.ph; drawChips(); }
+function openChat(){ const ch=document.getElementById("chat"); ch.classList.add("on"); document.getElementById("fab").style.display="none";
+  if(!log().children.length){ chatLang=lang; chatTexts(); bubble(L().hi,"bot"); } }
+function closeChat(){ document.getElementById("chat").classList.remove("on"); document.getElementById("fab").style.display=""; }
+const _render = render; render = function(){ _render(); chatLang = lang; chatTexts(); };
+
 render();
 </script>
 </body>
