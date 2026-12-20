@@ -133,6 +133,7 @@
         <li>Recommendation and prediction tools</li>
         <li>Image and voice AI, including Kurdish voice</li>
       </ul>
+      <a class="code" href="projects/birsima/" style="font-weight:700;text-decoration:none;margin-bottom:12px">🍽️ Try Birsima, my AI food finder →</a>
       <a class="btn main" href="mailto:naz.abdalla44@gmail.com?subject=AI%20tool%20request">Ask about an AI tool</a>
     </div>
     <div class="pkg">
@@ -168,6 +169,7 @@
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
   const projects = [
+    {slug:"birsima", title:"Birsima: AI Food Finder", emoji:"🍽️", metric:"40 places · 305 dishes · Kurdish + English", desc:"Describe what you are craving, in Kurdish or English (sauce, spice, protein, budget, healthy, for sharing), and it finds the best dishes across 40 restaurants and bakeries. Each place has its own menu, plus a multi-restaurant cart.", tags:["AI search","Kurdish NLP","Food delivery","Web app"], demo:"projects/birsima/"},
     {slug:"demo-cafe-menu", title:"Café Website + AI Helper “Ask Gul”", emoji:"☕", metric:"Chatbot in Kurdish + English · WhatsApp orders", desc:"A sample site for a local café: phone menu, cart and WhatsApp ordering, plus Gul, a chat helper that understands Kurdish and English and suggests items by taste, budget or caffeine.", tags:["Website","Chatbot","Kurdish NLP","Client demo"], demo:"projects/demo-cafe-menu/"},
     {slug:"naz-gull-ai-host", title:"Naz Gull — AI Virtual Host", img:"projects/naz-gull-ai-host/media/card.jpg", metric:"Talks Kurdish + English · lip-synced", desc:"A talking, moving AI host: Gemini voice, LatentSync lip-sync on my laptop GPU, and animated moves. Try the live demo!", tags:["Voice AI","Lip-sync","Kurdish","Gemini"], demo:"projects/naz-gull-ai-host/"},
     {slug:"sorani-tts-listening-test", title:"Sorani Kurdish TTS Listening Test", emoji:"🎧", metric:"Gemini 4.0 vs Vekol 2.8 naturalness · 30 blind clips", desc:"A blind listening test I built to compare AI voices speaking Sorani Kurdish: an offline Piper model vs Gemini TTS, on numbers, names, English words and more.", tags:["Voice AI","Kurdish","Evaluation","Piper"], demo:"projects/sorani-tts-listening-test/"},
