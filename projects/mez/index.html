@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mez — Pick your exact table | Demo by Naz Diyari</title>
+<meta name="description" content="Mez lets guests see a restaurant's floors and seating chart, pick the exact table and view they want, and reserve it. Kurdish and English. Demo by Naz Diyari.">
+<style>
+  :root{--bg:#f7f4ef;--card:#fff;--ink:#1f2a24;--muted:#7b857f;--g:#1f6f54;--g2:#2f9a76;--gold:#c79a3b;--pink:#e0438c;--soft:#eef5f1;--line:#e3e7e2;--taken:#cfd4d1;--small:#efe7da}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  button,input,select,textarea{font:inherit}
+  .demo{background:var(--ink);color:#e7f2ec;text-align:center;font-size:.82rem;padding:8px 14px}
+  .demo a{color:#ffd27a}
+  header{position:relative;padding:22px 18px 22px;background:linear-gradient(135deg,#123f31,#1f6f54 60%,#2f9a76);color:#fff;border-radius:0 0 28px 28px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .lg{width:46px;height:46px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+  .brand b{font-size:1.45rem;display:block;line-height:1.1} .brand small{opacity:.9;font-size:.82rem}
+  .lang{position:absolute;top:22px;inset-inline-end:16px;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;font-weight:700;border-radius:12px;padding:6px 12px;cursor:pointer}
+  .rest{margin-top:16px;background:rgba(255,255,255,.12);border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+  .rest .ic{font-size:1.8rem} .rest b{display:block;font-size:1.1rem} .rest small{opacity:.9}
+  main{max-width:900px;margin:0 auto;padding:14px 14px 120px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:14px}
+  h2{font-size:1.02rem;margin:0 0 10px}
+  .scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:8px 12px;cursor:pointer;font-size:.86rem;text-align:center}
+  .chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+  .chip small{display:block;font-size:.72rem;opacity:.8}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:1.2rem;cursor:pointer}
+  .stepper b{min-width:28px;text-align:center;font-size:1.15rem}
+  .areas{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media(min-width:640px){.areas{grid-template-columns:repeat(4,1fr)}}
+  .area{border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px;cursor:pointer;text-align:start;color:var(--ink)}
+  .area.on{border-color:var(--g);box-shadow:0 0 0 2px rgba(31,111,84,.18)}
+  .area b{display:block;font-size:.92rem} .area small{color:var(--muted);font-size:.76rem}
+  .badge{display:inline-block;font-size:.7rem;border-radius:99px;padding:2px 8px;margin-top:4px;background:var(--soft);color:var(--g)}
+  .scene{border-radius:18px;overflow:hidden;position:relative;margin-top:12px}
+  .scene svg{display:block;width:100%;height:auto}
+  .scene .cap{position:absolute;inset-inline-start:12px;bottom:10px;background:rgba(0,0,0,.45);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:10px}
+  .filters{margin-top:12px}
+  .plan{margin-top:12px;background:#fbfaf7;border:1px solid var(--line);border-radius:18px;padding:6px}
+  .plan svg{display:block;width:100%;height:auto}
+  .tbl{cursor:pointer}
+  .tbl .shape{transition:fill .15s}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+  .detail{display:none}
+  .detail.on{display:block}
+  .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .dhead h3{margin:0;font-size:1.2rem} .dhead p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+  .feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .feat span{background:var(--soft);color:var(--g);border-radius:99px;padding:4px 10px;font-size:.8rem}
+  .note{font-size:.82rem;color:var(--muted);margin-top:8px}
+  .btn{display:block;width:100%;border:none;border-radius:16px;padding:14px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font-weight:800;font-size:1rem;cursor:pointer;margin-top:12px}
+  .btn:disabled{background:#c9d0cc;cursor:default}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:10px 14px;box-shadow:0 -8px 24px rgba(0,0,0,.06)}
+  .bar .in{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .bar .sum{flex:1;font-size:.86rem;color:var(--muted)} .bar .sum b{color:var(--ink)}
+  .bar button{border:none;border-radius:14px;background:var(--g);color:#fff;font-weight:800;padding:12px 16px;cursor:pointer}
+  .bar button:disabled{background:#c9d0cc}
+  .modal{position:fixed;inset:0;z-index:9;background:rgba(15,25,20,.5);display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.on{display:flex}
+  .sheet{background:#fff;border-radius:24px;max-width:460px;width:100%;padding:18px;max-height:90vh;overflow:auto}
+  .sheet h3{margin:0 0 12px}
+  label{display:block;font-weight:700;font-size:.85rem;margin:10px 0 5px}
+  input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none}
+  input:focus,textarea:focus{border-color:var(--g)}
+  .sumbox{background:var(--soft);border-radius:16px;padding:12px;font-size:.9rem}
+  .sumbox div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .ok{text-align:center} .ok .big{font-size:3rem}
+  .code{font-weight:800;letter-spacing:2px;font-size:1.2rem;color:var(--g)}
+  .wa{background:#e7f8ee;border-radius:14px;padding:10px 12px;font-size:.85rem;white-space:pre-wrap;text-align:start;margin-top:10px}
+  .ghost{display:block;width:100%;border:2px solid var(--g);background:#fff;color:var(--g);font-weight:800;border-radius:14px;padding:11px;cursor:pointer;margin-top:10px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:10px 16px 0}
+  footer a{color:var(--pink);font-weight:700}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote"></div>
+<header>
+  <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+  <div class="brand"><div class="lg">🪑</div><div><b>Mez</b><small id="sub"></small></div></div>
+  <div class="rest"><div class="ic">🌿</div><div><b id="restName"></b><small id="restInfo"></small></div></div>
+</header>
+<main>
+  <section class="card">
+    <h2 id="tWhen"></h2>
+    <div class="scroll" id="dates"></div>
+    <div class="scroll" id="times" style="margin-top:8px"></div>
+    <div class="row"><b id="tGuests"></b><div class="stepper"><button onclick="setGuests(-1)" aria-label="-">−</button><b id="guests">4</b><button onclick="setGuests(1)" aria-label="+">+</button></div></div>
+  </section>
+  <section class="card">
+    <h2 id="tWhere"></h2>
+    <div class="areas" id="areas"></div>
+    <div class="scene" id="scene"></div>
+    <div class="scroll filters" id="types"></div>
+    <div class="plan" id="plan"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="card detail" id="detail"></section>
+  <footer id="foot"></footer>
+</main>
+<div class="bar"><div class="in"><div class="sum" id="sum"></div><button id="barBtn" onclick="openForm()" disabled></button></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const T={
+ en:{lang:"کوردی",demo:'✨ Demo by Naz Diyari. Sarw Lounge is a made-up restaurant. <a href="../../#hire">Want this for your restaurant?</a>',sub:"Pick your exact table",
+  restName:"Sarw Lounge",restInfo:"⭐ 4.8 · Fine dining · Sulaymaniyah",tWhen:"1. When are you coming?",tGuests:"👥 Guests",tWhere:"2. Where do you want to sit?",
+  today:"Today",tomorrow:"Tomorrow",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  inside:"Inside",outside:"Outside",free:"{n} free",all:"All",
+  lAvail:"Available",lTaken:"Taken",lSmall:"Too small",lSel:"Your pick",
+  table:"Table",seats:"Up to {n} guests",reserve:"Reserve this table",takenMsg:"This table is already booked at this time. Try another time or table 🙈",
+  smallMsg:"This table seats {n}. Pick a bigger one for your group 🙈",pick:"Tap a table on the plan to see its view ✨",photoNote:"📷 In the real app, the restaurant uploads a real photo of the view from each table.",
+  barNone:"Pick a table on the plan",barGo:"Reserve",
+  formT:"Almost done 🎉",name:"Your name",phone:"Phone number",occ:"Occasion",occs:["None","Birthday 🎂","Anniversary 💍","Business 💼"],notes:"Special requests",notesPh:"e.g. high chair for a baby, quiet corner",
+  confirm:"Confirm reservation",cancel:"Back",need:"Please write your name and phone 🙏",
+  okT:"Your table is reserved! 🎉",okP:"It will be set and waiting for you when you arrive ✨",code:"Booking code",waT:"Confirmation sent on WhatsApp:",
+  demoNote:"This is a demo, so nothing is actually sent.",done:"Done",
+  sDate:"Date",sTime:"Time",sGuests:"Guests",sArea:"Area",sTable:"Table",
+  waMsg:"Hi {name}! 🌿 Your table at Sarw Lounge is confirmed.\n📅 {date} at {time}\n👥 {g} guests\n🪑 {table}, {area}\nBooking code: {code}\nSee you soon! ✨",
+  foot:'Designed &amp; built by <a href="../../">Naz Diyari</a> 💖'},
+ ku:{lang:"English",demo:'✨ نموونەیەکە لەلایەن ناز دیاری. سەرو لاونج چێشتخانەیەکی خەیاڵییە. <a href="../../#hire">ئەمەت بۆ چێشتخانەکەت دەوێت؟</a>',sub:"مێزی دڵخوازت هەڵبژێرە",
+  restName:"سەرو لاونج",restInfo:"⭐ ٤.٨ · چێشتخانەی شیک · سلێمانی",tWhen:"١. کەی دێیت؟",tGuests:"👥 ژمارەی میوان",tWhere:"٢. حەز دەکەیت لە کوێ دابنیشیت؟",
+  today:"ئەمڕۆ",tomorrow:"سبەینێ",days:["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"],months:["کانوونی دووەم","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەممووز","ئاب","ئەیلوول","تشرینی یەکەم","تشرینی دووەم","کانوونی یەکەم"],
+  inside:"ناوەوە",outside:"دەرەوە",free:"{n} بەتاڵ",all:"هەموو",
+  lAvail:"بەردەستە",lTaken:"گیراوە",lSmall:"بچووکە",lSel:"هەڵبژاردنی تۆ",
+  table:"مێزی",seats:"تا {n} کەس",reserve:"ئەم مێزە حجز بکە",takenMsg:"ئەم مێزە لەم کاتەدا گیراوە. کاتێکی تر یان مێزێکی تر تاقی بکەرەوە 🙈",
+  smallMsg:"ئەم مێزە {n} کەس دەگرێت. مێزێکی گەورەتر بۆ گرووپەکەت هەڵبژێرە 🙈",pick:"مێزێک لەسەر نەخشەکە دابگرە بۆ بینینی دیمەنەکەی ✨",photoNote:"📷 لە ئەپە ڕاستەقینەکەدا، چێشتخانەکە وێنەیەکی ڕاستەقینەی دیمەنی هەر مێزێک دادەنێت.",
+  barNone:"مێزێک لەسەر نەخشەکە هەڵبژێرە",barGo:"حجزکردن",
+  formT:"خەریکە تەواو دەبێت 🎉",name:"ناوت",phone:"ژمارەی مۆبایل",occ:"بۆنە",occs:["هیچ","ڕۆژی لەدایکبوون 🎂","ساڵیاد 💍","کار 💼"],notes:"داواکاری تایبەت",notesPh:"بۆ نموونە: کورسی منداڵ، گۆشەیەکی هێمن",
+  confirm:"دڵنیاکردنەوەی حجز",cancel:"گەڕانەوە",need:"تکایە ناو و ژمارەی مۆبایلت بنووسە 🙏",
+  okT:"مێزەکەت حجز کرا! 🎉",okP:"کاتێک دەگەیت، ئامادە کراوە و چاوەڕێتە ✨",code:"کۆدی حجز",waT:"دڵنیاکردنەوە بە واتسئاپ نێردرا:",
+  demoNote:"ئەمە نموونەیە، بۆیە هیچ شتێک بە ڕاستی نانێردرێت.",done:"تەواو",
+  sDate:"ڕۆژ",sTime:"کات",sGuests:"میوان",sArea:"شوێن",sTable:"مێز",
+  waMsg:"سڵاو {name}! 🌿 مێزەکەت لە سەرو لاونج دڵنیا کرایەوە.\n📅 {date} کاتژمێر {time}\n👥 {g} کەس\n🪑 {table}، {area}\nکۆدی حجز: {code}\nبەم زووانە دەتبینین! ✨",
+  foot:'دیزاین و دروستکراوە لەلایەن <a href="../../">ناز دیاری</a> 💖'}
+};
+const TYPES={sofa:["🛋️","Sofa","قەنەفە"],chairs:["🪑","Chairs","کورسی"],booth:["🫶","Booth","گۆشەی تایبەت"],high:["🍸","High table","مێزی بەرز"],private:["🚪","Private room","ژووری تایبەت"],swing:["🌳","Swing sofa","قەنەفەی جووڵاو"]};
+const FEAT={mountain:["🏔️","Goizha mountain view","دیمەنی چیای گۆیژە"],city:["🌃","City lights","ڕووناکی شار"],window:["🪟","By the window","لای پەنجەرە"],fire:["🔥","Near the fireplace","نزیک ئاگردان"],
+  firepit:["🔥","Near the fire pit","نزیک ئاگردانی دەرەوە"],garden:["🌿","Garden view","دیمەنی باخچە"],fountain:["⛲","By the fountain","نزیک فوارە"],quiet:["🤫","Quiet corner","گۆشەی هێمن"],
+  center:["✨","Center of the room","ناوەڕاستی هۆڵ"],music:["🎻","Near the live music","نزیک مۆسیقای ڕاستەوخۆ"],family:["👨‍👩‍👧","Great for families","گونجاو بۆ خێزان"],edge:["🌅","Right on the edge","لە لێواری سەربان"]};
+// floors & tables (x,y,w,h in a 360x240 plan; shape r=round)
+const AREAS=[
+ {id:"ground",e:"🏛️",en:"Ground floor",ku:"نهۆمی زەوی",out:false,scene:"hall",capEn:"Main hall with a fireplace and street-side windows",capKu:"هۆڵی سەرەکی لەگەڵ ئاگردان و پەنجەرەی لای شەقام",
+  deco:[["rect",10,8,340,8,"#9ec5d6","windows"],["rect",290,190,60,40,"#d9c6a5","bar"],["rect",10,190,50,40,"#e8b27a","fire"]],
+  tables:[{id:"G1",x:30,y:30,w:44,h:30,s:2,t:"chairs",f:["window"],v:"street"},{id:"G2",x:95,y:30,w:44,h:30,s:2,t:"chairs",f:["window"],v:"street"},
+   {id:"G3",x:160,y:30,w:60,h:30,s:4,t:"booth",f:["window","quiet"],v:"street"},{id:"G4",x:240,y:30,w:60,h:30,s:4,t:"chairs",f:["window"],v:"street"},
+   {id:"G5",x:120,y:100,r:22,s:4,t:"chairs",f:["center","music"],v:"hall"},{id:"G6",x:200,y:100,r:22,s:4,t:"chairs",f:["center","music"],v:"hall"},
+   {id:"G7",x:75,y:170,w:70,h:40,s:4,t:"sofa",f:["fire","quiet"],v:"fire"},{id:"G8",x:160,y:160,w:110,h:34,s:8,t:"chairs",f:["family","center"],v:"hall"},
+   {id:"G9",x:300,y:110,w:36,h:36,s:2,t:"high",f:["music"],v:"hall"}]},
+ {id:"vip",e:"👑",en:"First floor VIP",ku:"نهۆمی یەکەم VIP",out:false,scene:"vip",capEn:"Velvet sofas and big windows facing the mountains",capKu:"قەنەفەی مەخمەڵ و پەنجەرەی گەورە بەرەو چیاکان",
+  deco:[["rect",10,8,340,8,"#9ec5d6","windows"],["rect",250,150,100,82,"#efe2f5","private"]],
+  tables:[{id:"V1",x:25,y:28,w:80,h:42,s:4,t:"sofa",f:["mountain","window"],v:"mountain"},{id:"V2",x:125,y:28,w:100,h:42,s:6,t:"sofa",f:["mountain","window"],v:"mountain"},
+   {id:"V3",x:245,y:28,w:80,h:42,s:4,t:"sofa",f:["mountain","window"],v:"mountain"},{id:"V4",x:30,y:110,w:70,h:40,s:4,t:"booth",f:["quiet"],v:"vip"},
+   {id:"V5",x:130,y:105,r:24,s:4,t:"chairs",f:["center"],v:"vip"},{id:"V6",x:40,y:180,w:44,h:34,s:2,t:"chairs",f:["quiet"],v:"vip"},
+   {id:"V7",x:110,y:175,w:110,h:40,s:6,t:"sofa",f:["center"],v:"vip"},{id:"V8",x:262,y:162,w:76,h:58,s:10,t:"private",f:["quiet","family"],v:"private"}]},
+ {id:"roof",e:"🌅",en:"Rooftop terrace",ku:"سەربان",out:true,scene:"roof",capEn:"Open-air terrace with city lights and Goizha mountain",capKu:"سەربانی کراوە لەگەڵ ڕووناکی شار و چیای گۆیژە",
+  deco:[["rect",10,8,340,6,"#c7b08a","railing"],["circle",180,150,20,"#f2a65a","firepit"]],
+  tables:[{id:"R1",x:25,y:26,w:44,h:30,s:2,t:"chairs",f:["edge","mountain"],v:"mountain"},{id:"R2",x:85,y:26,w:44,h:30,s:2,t:"chairs",f:["edge","mountain"],v:"mountain"},
+   {id:"R3",x:145,y:26,w:70,h:34,s:4,t:"sofa",f:["edge","city"],v:"city"},{id:"R4",x:230,y:26,w:44,h:30,s:2,t:"high",f:["edge","city"],v:"city"},
+   {id:"R5",x:290,y:26,w:50,h:34,s:4,t:"chairs",f:["edge","city"],v:"city"},{id:"R6",x:100,y:120,w:56,h:60,s:6,t:"sofa",f:["firepit"],v:"firepit"},
+   {id:"R7",x:205,y:120,w:56,h:60,s:6,t:"sofa",f:["firepit"],v:"firepit"},{id:"R8",x:40,y:195,r:20,s:4,t:"chairs",f:["city"],v:"city"},
+   {id:"R9",x:300,y:195,r:20,s:4,t:"chairs",f:["city"],v:"city"}]},
+ {id:"garden",e:"🌳",en:"Garden",ku:"باخچە",out:true,scene:"garden",capEn:"Green garden with a fountain and swing sofas",capKu:"باخچەیەکی سەوز لەگەڵ فوارە و قەنەفەی جووڵاو",
+  deco:[["circle",180,120,24,"#a9d6e8","fountain"]],
+  tables:[{id:"Y1",x:30,y:30,w:60,h:36,s:4,t:"swing",f:["garden","quiet"],v:"garden"},{id:"Y2",x:120,y:30,r:20,s:4,t:"chairs",f:["garden"],v:"garden"},
+   {id:"Y3",x:250,y:30,w:76,h:36,s:6,t:"chairs",f:["garden","family"],v:"garden"},{id:"Y4",x:80,y:120,r:22,s:4,t:"chairs",f:["fountain"],v:"fountain"},
+   {id:"Y5",x:280,y:120,r:22,s:4,t:"chairs",f:["fountain"],v:"fountain"},{id:"Y6",x:30,y:180,w:120,h:40,s:10,t:"chairs",f:["family","garden"],v:"garden"},
+   {id:"Y7",x:190,y:180,w:60,h:36,s:4,t:"swing",f:["garden","quiet"],v:"garden"},{id:"Y8",x:280,y:185,w:44,h:30,s:2,t:"chairs",f:["quiet"],v:"garden"}]}
+];
+// little illustrated "photos" of each view
+const SCENES={
+ mountain:`<svg viewBox="0 0 360 150"><defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset="1" stop-color="#ffe3c2"/></linearGradient></defs><rect width="360" height="150" fill="url(#s1)"/><circle cx="270" cy="55" r="22" fill="#fff3d6"/><path d="M0 120 L70 55 L120 95 L190 35 L260 100 L310 70 L360 105 V150 H0Z" fill="#7a8e9e"/><path d="M0 135 L90 85 L160 120 L230 80 L300 125 L360 110 V150 H0Z" fill="#55697a"/><rect x="0" y="0" width="360" height="150" fill="none" stroke="#3b2a22" stroke-width="10"/><line x1="180" y1="0" x2="180" y2="150" stroke="#3b2a22" stroke-width="5"/></svg>`,
+ city:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#1d2448"/><circle cx="60" cy="30" r="12" fill="#f8f1c9"/><path d="M0 110 L60 60 L120 95 L200 45 L280 90 L360 70 V150 H0Z" fill="#2b3566"/>${[...Array(40)].map((_,i)=>`<circle cx="${(i*37)%360}" cy="${115+(i*13)%30}" r="${1.5+(i%3)}" fill="${["#ffd27a","#ffb3d4","#fff"][i%3]}"/>`).join("")}<rect y="138" width="360" height="12" fill="#c7b08a"/>${[...Array(12)].map((_,i)=>`<rect x="${i*30+6}" y="124" width="4" height="16" fill="#c7b08a"/>`).join("")}</svg>`,
+ street:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#cfe6f2"/><rect y="95" width="360" height="55" fill="#8a8f93"/><rect x="20" y="40" width="60" height="55" fill="#e7d3b5"/><rect x="95" y="25" width="70" height="70" fill="#d7b98f"/><rect x="180" y="45" width="55" height="50" fill="#efe1c8"/><rect x="250" y="30" width="90" height="65" fill="#d9c3a3"/><g fill="#ffe9a8"><rect x="32" y="52" width="12" height="12"/><rect x="56" y="52" width="12" height="12"/><rect x="108" y="40" width="14" height="14"/><rect x="138" y="40" width="14" height="14"/><rect x="265" y="45" width="16" height="14"/><rect x="300" y="45" width="16" height="14"/></g><rect x="0" y="0" width="360" height="150" fill="none" stroke="#2d3a33" stroke-width="10"/><line x1="120" y1="0" x2="120" y2="150" stroke="#2d3a33" stroke-width="5"/><line x1="240" y1="0" x2="240" y2="150" stroke="#2d3a33" stroke-width="5"/></svg>`,
+ hall:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#f3e7d6"/><rect y="110" width="360" height="40" fill="#b9875a"/>${[60,180,300].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="30" stroke="#c79a3b" stroke-width="2"/><circle cx="${x}" cy="38" r="10" fill="#ffd98a"/><circle cx="${x}" cy="38" r="22" fill="#ffd98a" opacity=".25"/>`).join("")}<ellipse cx="110" cy="112" rx="40" ry="8" fill="#fff"/><ellipse cx="250" cy="112" rx="40" ry="8" fill="#fff"/><rect x="100" y="112" width="6" height="30" fill="#7a5233"/><rect x="240" y="112" width="6" height="30" fill="#7a5233"/><circle cx="110" cy="104" r="4" fill="#e0438c"/><circle cx="250" cy="104" r="4" fill="#e0438c"/></svg>`,
+ fire:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#3d2a22"/><rect x="110" y="30" width="140" height="110" fill="#6b4a3a"/><rect x="130" y="60" width="100" height="80" fill="#1d120d"/><path d="M150 140 Q160 95 175 120 Q182 80 195 118 Q205 98 212 140Z" fill="#ff9a3d"/><path d="M165 140 Q175 112 182 128 Q190 105 198 140Z" fill="#ffd27a"/><rect x="20" y="95" width="80" height="45" rx="12" fill="#8c5a8c"/><rect x="260" y="95" width="80" height="45" rx="12" fill="#8c5a8c"/></svg>`,
+ vip:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#2a1f3d"/><path d="M0 0 Q30 75 0 150Z M360 0 Q330 75 360 150Z" fill="#7b2f55"/><circle cx="180" cy="30" r="16" fill="#ffd98a"/><circle cx="180" cy="30" r="34" fill="#ffd98a" opacity=".2"/><rect x="70" y="90" width="220" height="50" rx="16" fill="#5b3a8c"/><rect x="80" y="80" width="200" height="22" rx="10" fill="#6e4aa8"/><circle cx="110" cy="92" r="9" fill="#c79a3b"/><circle cx="250" cy="92" r="9" fill="#c79a3b"/></svg>`,
+ private:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#f6efe6"/><rect x="0" y="0" width="60" height="150" fill="#b0476f"/><rect x="300" y="0" width="60" height="150" fill="#b0476f"/><rect x="90" y="85" width="180" height="22" rx="6" fill="#fff"/><rect x="95" y="107" width="8" height="35" fill="#7a5233"/><rect x="257" y="107" width="8" height="35" fill="#7a5233"/>${[110,140,170,200,230].map(x=>`<circle cx="${x+10}" cy="80" r="6" fill="#e0438c"/>`).join("")}<circle cx="180" cy="28" r="14" fill="#ffd98a"/><text x="180" y="62" text-anchor="middle" font-size="18">🎂</text></svg>`,
+ firepit:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#1d2448"/>${[...Array(30)].map((_,i)=>`<circle cx="${(i*53)%360}" cy="${(i*29)%70}" r="1.2" fill="#fff"/>`).join("")}<ellipse cx="180" cy="128" rx="60" ry="14" fill="#6b4a3a"/><path d="M150 125 Q165 70 180 105 Q190 60 205 125Z" fill="#ff9a3d"/><path d="M165 125 Q175 92 182 110 Q190 88 196 125Z" fill="#ffd27a"/><rect x="20" y="100" width="90" height="40" rx="14" fill="#c7b08a"/><rect x="250" y="100" width="90" height="40" rx="14" fill="#c7b08a"/></svg>`,
+ garden:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#d7f0f7"/><rect y="105" width="360" height="45" fill="#8cc97a"/>${[40,120,250,320].map((x,i)=>`<rect x="${x-4}" y="70" width="8" height="40" fill="#7a5233"/><circle cx="${x}" cy="${60+i%2*6}" r="${26-i%2*4}" fill="#3f9a5a"/>`).join("")}<g stroke="#7a5233" stroke-width="3"><line x1="170" y1="40" x2="170" y2="100"/><line x1="230" y1="40" x2="230" y2="100"/><line x1="165" y1="40" x2="235" y2="40"/></g><rect x="172" y="95" width="56" height="14" rx="6" fill="#e0438c"/>${[60,140,300].map(x=>`<circle cx="${x}" cy="125" r="4" fill="#ffd27a"/><circle cx="${x+10}" cy="130" r="4" fill="#ffb3d4"/>`).join("")}</svg>`,
+ fountain:`<svg viewBox="0 0 360 150"><rect width="360" height="150" fill="#d7f0f7"/><rect y="105" width="360" height="45" fill="#8cc97a"/><ellipse cx="180" cy="118" rx="70" ry="16" fill="#cfd8dc"/><ellipse cx="180" cy="114" rx="58" ry="11" fill="#7cc4e0"/><rect x="174" y="62" width="12" height="50" fill="#cfd8dc"/><path d="M180 60 Q150 70 140 100 M180 60 Q210 70 220 100 M180 55 Q180 40 180 30" stroke="#7cc4e0" stroke-width="4" fill="none"/><circle cx="40" cy="70" r="28" fill="#3f9a5a"/><circle cx="320" cy="70" r="28" fill="#3f9a5a"/></svg>`,
+ hallScene:null
+};
+SCENES.roof=SCENES.city; SCENES.vip2=SCENES.vip;
+const AREASCENE={hall:"hall",vip:"vip",roof:"city",garden:"garden"};
+let lang="en", dateIdx=0, time="20:30", guests=4, area="roof", type="all", sel=null, occ=0;
+const TIMES=["12:00","13:00","14:00","15:00","17:00","18:00","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30"];
+const L=()=>T[lang], $=id=>document.getElementById(id);
+const toKu=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const num=n=>lang==="ku"?toKu(n):String(n);
+const nm=o=>o[lang];
+function timesFor(i){ if(i!==0) return TIMES; const n=new Date(); const m=n.getHours()*60+n.getMinutes()+60;
+  const left=TIMES.filter(t=>+t.slice(0,2)*60+ +t.slice(3)>=m); return left.length?left:TIMES.slice(-1); }
+function dayInfo(i){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i); return d; }
+function dateLabel(i,long){ const c=L(), d=dayInfo(i); const top= i===0?c.today: i===1?c.tomorrow: c.days[d.getDay()];
+  const bottom=num(d.getDate())+" "+c.months[d.getMonth()]; return long?`${c.days[d.getDay()]}, ${bottom}`:{top,bottom}; }
+function hash(s){ let h=2166136261; for(const ch of s){ h^=ch.charCodeAt(0); h=Math.imul(h,16777619);} return (h>>>0)%100; }
+function isTaken(t){ const d=dayInfo(dateIdx); const k=`${d.toDateString()}|${time}|${t.id}`; const busy=+time.slice(0,2)>=19?34:18; return hash(k)<busy; }
+function status(t){ if(isTaken(t)) return "taken"; if(t.s<guests) return "small"; return "free"; }
+function fitsType(t){ return type==="all" || t.t===type; }
+function drawWhen(){ const c=L();
+  $("dates").innerHTML=[...Array(7)].map((_,i)=>{const x=dateLabel(i); return `<button class="chip${i===dateIdx?" on":""}" onclick="setDate(${i})">${x.top}<small>${x.bottom}</small></button>`;}).join("");
+  const ts=timesFor(dateIdx); if(!ts.includes(time)) time=ts[Math.min(ts.length-1, Math.max(0,ts.indexOf("20:30")))]||ts[0];
+  $("times").innerHTML=ts.map(t=>`<button class="chip${t===time?" on":""}" onclick="setTime('${t}')">${num(t)}</button>`).join("");
+  $("guests").textContent=num(guests); }
+function drawAreas(){ const c=L();
+  $("areas").innerHTML=AREAS.map(a=>{ const free=a.tables.filter(t=>status(t)==="free").length;
+    return `<button class="area${a.id===area?" on":""}" onclick="setArea('${a.id}')"><b>${a.e} ${nm(a)}</b><small>${a.out?"☀️ "+c.outside:"🏠 "+c.inside}</small><br><span class="badge">${c.free.replace("{n}",num(free))}</span></button>`; }).join("");
+  const a=AREAS.find(x=>x.id===area);
+  $("scene").innerHTML=SCENES[AREASCENE[a.id]]+`<div class="cap">📷 ${lang==="ku"?a.capKu:a.capEn}</div>`;
+  const used=[...new Set(a.tables.map(t=>t.t))];
+  $("types").innerHTML=[`<button class="chip${type==="all"?" on":""}" onclick="setType('all')">✨ ${c.all}</button>`].concat(used.map(k=>`<button class="chip${type===k?" on":""}" onclick="setType('${k}')">${TYPES[k][0]} ${lang==="ku"?TYPES[k][2]:TYPES[k][1]}</button>`)).join("");
+  drawPlan(a); }
+function drawPlan(a){ const c=L();
+  const colors={free:"#2f9a76",taken:"#cfd4d1",small:"#efe7da",sel:"#e0438c"};
+  const deco=a.deco.map(d=>{ const lab={windows:"🪟",bar:"🍸",fire:"🔥",private:"🚪",railing:"",firepit:"🔥",fountain:"⛲"}[d[6]]||"";
+    if(d[0]==="rect") return `<rect x="${d[1]}" y="${d[2]}" width="${d[3]}" height="${d[4]}" rx="6" fill="${d[5]}"/>`+(lab?`<text x="${d[1]+d[3]/2}" y="${d[2]+Math.min(d[4],30)/2+5}" text-anchor="middle" font-size="12">${lab}</text>`:"");
+    return `<circle cx="${d[1]}" cy="${d[2]}" r="${d[3]}" fill="${d[4]}"/><text x="${d[1]}" y="${d[2]+5}" text-anchor="middle" font-size="14">${lab}</text>`; }).join("");
+  const tables=a.tables.map(t=>{ const st= sel===t.id?"sel":status(t); const dim=!fitsType(t); const fill=colors[st];
+    const tx= st==="taken"||st==="small"?"#7b857f":"#fff";
+    const shape= t.r? `<circle class="shape" cx="${t.x}" cy="${t.y}" r="${t.r}" fill="${fill}"/>` : `<rect class="shape" x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="${t.t==="sofa"||t.t==="swing"?14:8}" fill="${fill}"/>`;
+    const cx= t.r? t.x : t.x+t.w/2, cy= t.r? t.y : t.y+t.h/2;
+    return `<g class="tbl" opacity="${dim?.25:1}" onclick="pickTable('${t.id}')" role="button" aria-label="${c.table} ${t.id}">${shape}
+      <text x="${cx}" y="${cy-1}" text-anchor="middle" font-size="13" font-weight="800" fill="${tx}">${t.id}</text>
+      <text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10" fill="${tx}">${TYPES[t.t][0]}${num(t.s)}</text></g>`; }).join("");
+  $("plan").innerHTML=`<svg viewBox="0 0 360 240"><rect x="2" y="2" width="356" height="236" rx="14" fill="${a.out?"#eef7ea":"#faf6ef"}" stroke="#d9d2c4"/>${deco}${tables}</svg>`;
+  $("legend").innerHTML=`<span><i style="background:#2f9a76"></i>${c.lAvail}</span><span><i style="background:#cfd4d1"></i>${c.lTaken}</span><span><i style="background:#efe7da"></i>${c.lSmall}</span><span><i style="background:#e0438c"></i>${c.lSel}</span>`; }
+function findTable(id){ for(const a of AREAS){ const t=a.tables.find(x=>x.id===id); if(t) return {a,t}; } }
+function drawDetail(){ const c=L(), box=$("detail");
+  if(!sel){ box.classList.add("on"); box.innerHTML=`<div class="note" style="text-align:center;margin:0">${c.pick}</div>`; updateBar(); return; }
+  const {a,t}=findTable(sel), st=status(t);
+  box.classList.add("on");
+  box.innerHTML=`<div class="dhead"><div><h3>${TYPES[t.t][0]} ${c.table} ${t.id}</h3><p>${a.e} ${nm(a)} · ${a.out?c.outside:c.inside} · ${c.seats.replace("{n}",num(t.s))}</p></div></div>
+    <div class="scene">${SCENES[t.v]}<div class="cap">📷 ${t.f.map(k=>lang==="ku"?FEAT[k][2]:FEAT[k][1]).join(" · ")}</div></div>
+    <div class="note">${c.photoNote}</div>
+    <div class="feat">${[`${TYPES[t.t][0]} ${lang==="ku"?TYPES[t.t][2]:TYPES[t.t][1]}`].concat(t.f.map(k=>`${FEAT[k][0]} ${lang==="ku"?FEAT[k][2]:FEAT[k][1]}`)).map(x=>`<span>${x}</span>`).join("")}</div>
+    ${st==="taken"?`<div class="note">⛔ ${c.takenMsg}</div>`:st==="small"?`<div class="note">⚠️ ${c.smallMsg.replace("{n}",num(t.s))}</div>`:""}
+    <button class="btn" ${st!=="free"?"disabled":""} onclick="openForm()">${c.reserve}</button>`;
+  updateBar(); }
+function updateBar(){ const c=L(); const ok= sel && status(findTable(sel).t)==="free";
+  $("sum").innerHTML= ok ? `<b>${c.table} ${sel}</b> · ${dateLabel(dateIdx).top} ${num(time)} · 👥 ${num(guests)}` : c.barNone;
+  $("barBtn").textContent=c.barGo; $("barBtn").disabled=!ok; }
+function refresh(){ drawWhen(); drawAreas(); drawDetail(); }
+function setDate(i){ dateIdx=i; refresh(); } function setTime(t){ time=t; refresh(); }
+function setGuests(d){ guests=Math.max(1,Math.min(12,guests+d)); refresh(); }
+function setArea(id){ area=id; type="all"; refresh(); } function setType(k){ type=k; drawAreas(); }
+function pickTable(id){ sel=id; drawPlan(AREAS.find(x=>x.id===area)); drawDetail(); setTimeout(()=>{ try{ $("detail").scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){} },60); }
+function summary(){ const c=L(), {a,t}=findTable(sel); return [[c.sDate,dateLabel(dateIdx,true)],[c.sTime,num(time)],[c.sGuests,num(guests)],[c.sArea,`${a.e} ${nm(a)}`],[c.sTable,`${TYPES[t.t][0]} ${t.id}`]]; }
+function openForm(){ if(!sel || status(findTable(sel).t)!=="free") return; const c=L();
+  $("sheet").innerHTML=`<h3>${c.formT}</h3><div class="sumbox">${summary().map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+    <label for="fName">${c.name}</label><input type="text" id="fName" dir="auto" autocomplete="off">
+    <label for="fPhone">${c.phone}</label><input type="tel" id="fPhone" dir="ltr" placeholder="07xx xxx xxxx" autocomplete="off">
+    <label>${c.occ}</label><div class="scroll" id="occs">${c.occs.map((o,i)=>`<button class="chip${i===occ?" on":""}" onclick="setOcc(${i})">${o}</button>`).join("")}</div>
+    <label for="fNotes">${c.notes}</label><textarea id="fNotes" dir="auto" rows="2" placeholder="${c.notesPh}"></textarea>
+    <div class="note" id="fErr"></div>
+    <button class="btn" onclick="confirmIt()">${c.confirm}</button><button class="ghost" onclick="closeModal()">${c.cancel}</button>`;
+  $("modal").classList.add("on"); }
+function setOcc(i){ occ=i; document.querySelectorAll("#occs .chip").forEach((b,j)=>b.classList.toggle("on",j===i)); }
+function confirmIt(){ const c=L(), name=$("fName").value.trim(), phone=$("fPhone").value.trim();
+  if(!name||!phone){ $("fErr").textContent=c.need; return; }
+  const {a,t}=findTable(sel); const code="MEZ-"+(hash(name+phone+sel+time)*97+1000).toString(36).toUpperCase().slice(-4);
+  const wa=c.waMsg.replace("{name}",name).replace("{date}",dateLabel(dateIdx,true)).replace("{time}",num(time)).replace("{g}",num(guests)).replace("{table}",`${c.table} ${t.id}`).replace("{area}",nm(a)).replace("{code}",code)
+    +(occ?`\n${c.occs[occ]}`:"");
+  $("sheet").innerHTML=`<div class="ok"><div class="big">🎉</div><h3>${c.okT}</h3><p>${c.okP}</p><div class="note">${c.code}</div><div class="code">${code}</div></div>
+    <div class="sumbox" style="margin-top:12px">${summary().map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+    <div class="note">💬 ${c.waT}</div><div class="wa" dir="auto">${wa.replace(/[&<>]/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[s]))}</div>
+    <div class="note">🔒 ${c.demoNote}</div><button class="btn" onclick="closeModal(true)">${c.done}</button>`; }
+function closeModal(reset){ $("modal").classList.remove("on"); if(reset){ sel=null; refresh(); } }
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoNote").innerHTML=c.demo; $("langBtn").textContent=c.lang; $("sub").textContent=c.sub; $("restName").textContent=c.restName; $("restInfo").textContent=c.restInfo;
+  $("tWhen").textContent=c.tWhen; $("tGuests").textContent=c.tGuests; $("tWhere").textContent=c.tWhere; $("foot").innerHTML=c.foot; refresh(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); if($("modal").classList.contains("on")) closeModal(); }
+if(timesFor(0).length===1 && new Date().getHours()>=22) dateIdx=1;
+render();
+</script>
+</body>
+</html>
