@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishe — Kurdish &amp; English caption maker | Demo by Naz Diyari</title>
+<meta name="description" content="Wishe writes Instagram captions and hashtags in Kurdish (Sorani) and English for local shops in seconds. Demo by Naz Diyari.">
+<style>
+  :root{--bg:#faf5ff;--card:#fff;--ink:#251b33;--muted:#7d7090;--a:#8b3dff;--b:#e0438c;--soft:#f3eaff;--line:#e9def7;--ok:#22a05a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  button,input,select,textarea{font:inherit}
+  .demo{background:var(--ink);color:#efe4ff;text-align:center;font-size:.82rem;padding:8px 14px}
+  .demo a{color:#ffb3d4}
+  header{position:relative;padding:22px 18px 20px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:0 0 28px 28px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .lg{width:46px;height:46px;border-radius:15px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+  .brand b{font-size:1.5rem;display:block;line-height:1.1} .brand small{opacity:.9;font-size:.82rem}
+  .lang{position:absolute;top:22px;inset-inline-end:16px;border:2px solid #fff;background:rgba(255,255,255,.15);color:#fff;font-weight:700;border-radius:12px;padding:6px 12px;cursor:pointer}
+  header h1{font-size:1.3rem;margin:16px 0 0}
+  main{max-width:980px;margin:0 auto;padding:16px 16px 60px;display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){main{grid-template-columns:1fr 400px;align-items:start}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+  label{display:block;font-weight:700;font-size:.88rem;margin:12px 0 6px}
+  label:first-child{margin-top:0}
+  input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}
+  input:focus,textarea:focus,select:focus{border-color:var(--a)}
+  textarea{resize:vertical;min-height:54px}
+  .pills{display:flex;flex-wrap:wrap;gap:7px}
+  .pills button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-size:.84rem;cursor:pointer;color:var(--ink)}
+  .pills button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .up{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--muted);font-size:.88rem}
+  .up input{display:none}
+  .go{margin-top:16px;width:100%;border:none;border-radius:16px;padding:14px;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 24px rgba(139,61,255,.3)}
+  .phone{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:16px}
+  .ig-top{display:flex;align-items:center;gap:9px;padding:10px 12px}
+  .ig-top .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5);padding:2px}
+  .ig-top .av span{display:flex;width:100%;height:100%;border-radius:50%;background:#fff;align-items:center;justify-content:center;font-size:.9rem}
+  .ig-top b{font-size:.88rem}
+  .ig-img{aspect-ratio:1/1;background:linear-gradient(135deg,#f6e9ff,#ffe3f0);display:flex;align-items:center;justify-content:center;font-size:5rem;overflow:hidden}
+  .ig-img img{width:100%;height:100%;object-fit:cover}
+  .ig-acts{padding:8px 12px 0;font-size:1.25rem;letter-spacing:6px}
+  .ig-cap{padding:6px 12px 14px;font-size:.86rem;max-height:260px;overflow:auto}
+  .ig-cap .tags{color:#3b5bdb}
+  .vars h2{font-size:1.05rem;margin:6px 2px 10px}
+  .var{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin-bottom:10px}
+  .var.sel{border-color:var(--a);box-shadow:0 0 0 2px rgba(139,61,255,.15)}
+  .var .tx{font-size:.88rem} .sp{height:.6em}
+  .var .tags{color:#3b5bdb;font-size:.82rem;margin-top:6px;white-space:normal}
+  .var .bt{display:flex;gap:8px;margin-top:10px}
+  .var .bt button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer}
+  .var .bt button.p{background:var(--a);color:#fff;border-color:var(--a)}
+  .var .bt button.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .empty{color:var(--muted);text-align:center;padding:26px 10px}
+  .again{border:2px solid var(--a);background:#fff;color:var(--a);font-weight:800;border-radius:14px;padding:10px;width:100%;cursor:pointer;margin-top:4px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 30px}
+  footer a{color:var(--b);font-weight:700}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote"></div>
+<header>
+  <button class="lang" id="langBtn" onclick="toggleLang()"></button>
+  <div class="brand"><div class="lg">✍️</div><div><b>Wishe</b><small id="sub"></small></div></div>
+  <h1 id="h1"></h1>
+</header>
+<main>
+  <div>
+    <div class="card">
+      <label id="lBiz"></label><div class="pills" id="biz"></div>
+      <label id="lProd" for="prod"></label><input type="text" id="prod" dir="auto">
+      <div class="row2">
+        <div><label id="lPrice" for="price"></label><input type="text" id="price" inputmode="numeric"></div>
+        <div><label id="lShop" for="shop"></label><input type="text" id="shop" dir="auto"></div>
+      </div>
+      <label id="lDet" for="det"></label><textarea id="det" dir="auto"></textarea>
+      <label id="lTone"></label><div class="pills" id="tone"></div>
+      <label id="lOcc"></label><div class="pills" id="occ"></div>
+      <label id="lCta"></label><div class="pills" id="cta"></div>
+      <label id="lOut"></label><div class="pills" id="out"></div>
+      <label id="lPhoto"></label>
+      <label class="up" style="font-weight:400;margin:0"><input type="file" id="photo" accept="image/*"><span>📷</span><span id="upTxt"></span></label>
+      <button class="go" id="goBtn" onclick="generate()"></button>
+    </div>
+  </div>
+  <aside>
+    <div class="phone">
+      <div class="ig-top"><div class="av"><span id="avE">☕</span></div><b id="igName">your.shop</b></div>
+      <div class="ig-img" id="igImg">☕</div>
+      <div class="ig-acts">♡ 💬 ➤</div>
+      <div class="ig-cap" id="igCap"></div>
+    </div>
+    <section class="vars" id="vars"></section>
+  </aside>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const T={
+ en:{lang:"کوردی",demo:'✨ Demo by Naz Diyari. <a href="../../#hire">Want tools like this for your business?</a>',sub:"Captions in Kurdish & English",
+  h1:"Write your Instagram caption in seconds ✨",lBiz:"1. What kind of business?",lProd:"2. Product or offer",prodPh:"e.g. Iced Spanish Latte",
+  lPrice:"Price (optional)",pricePh:"e.g. 5000",lShop:"Shop name (optional)",shopPh:"e.g. Gul & Bean",lDet:"Anything special? (optional)",detPh:"e.g. 20% off until Friday, free delivery",
+  lTone:"3. Tone",lOcc:"4. Occasion",lCta:"5. What should people do?",lOut:"6. Caption language",lPhoto:"Photo for the preview (optional)",upTxt:"Choose a photo",
+  go:"✨ Write my captions",vars:"Pick your favorite 👇",use:"Use in preview",copy:"Copy",copied:"Copied ✓",again:"🔄 Write new ones",
+  empty:"Fill in the product and tap “Write my captions”.",needProd:"Type a product or offer first 🙈",foot:'Designed &amp; built by <a href="../../">Naz Diyari</a> 💖',
+  price:"Price: {p} IQD",capFor:"Caption"},
+ ku:{lang:"English",demo:'✨ نموونەیەکە لەلایەن ناز دیاری. <a href="../../#hire">ئامرازی وات بۆ کارەکەت دەوێت؟</a>',sub:"کەپشن بە کوردی و ئینگلیزی",
+  h1:"کەپشنی ئینستاگرامەکەت لە چەند چرکەیەکدا بنووسە ✨",lBiz:"١. جۆری کارەکەت چییە؟",lProd:"٢. بەرهەم یان ئۆفەر",prodPh:"بۆ نموونە: ئایس سپانیش لاتێ",
+  lPrice:"نرخ (ئارەزوومەندانە)",pricePh:"بۆ نموونە: ٥٠٠٠",lShop:"ناوی دوکان (ئارەزوومەندانە)",shopPh:"بۆ نموونە: گوڵ و بین",lDet:"شتێکی تایبەت؟ (ئارەزوومەندانە)",detPh:"بۆ نموونە: ٢٠٪ داشکاندن تا هەینی، گەیاندنی بێبەرامبەر",
+  lTone:"٣. شێواز",lOcc:"٤. بۆنە",lCta:"٥. خەڵک چی بکەن؟",lOut:"٦. زمانی کەپشن",lPhoto:"وێنە بۆ پێشبینین (ئارەزوومەندانە)",upTxt:"وێنەیەک هەڵبژێرە",
+  go:"✨ کەپشنەکانم بنووسە",vars:"دڵخوازەکەت هەڵبژێرە 👇",use:"بەکارهێنان لە پێشبینین",copy:"کۆپی",copied:"کۆپی کرا ✓",again:"🔄 نوێیان بنووسە",
+  empty:"ناوی بەرهەمەکە بنووسە و «کەپشنەکانم بنووسە» دابگرە.",needProd:"سەرەتا ناوی بەرهەمێک یان ئۆفەرێک بنووسە 🙈",foot:'دیزاین و دروستکراوە لەلایەن <a href="../../">ناز دیاری</a> 💖',
+  price:"نرخ: {p} دینار",capFor:"کەپشن"}
+};
+const BIZ={
+ cafe:{e:"☕",en:"Café",ku:"کافێ",tags:["#coffee","#cafe","#coffeelover","#قاوە","#کافێ"],why:{en:["Your new favorite cup is waiting.","Made fresh, served with love."],ku:["کوپی دڵخوازی نوێت چاوەڕێتە.","تازە دروستکراوە و بە خۆشەویستییەوە پێشکەش دەکرێت."]}},
+ restaurant:{e:"🍽️",en:"Restaurant",ku:"چێشتخانە",tags:["#food","#foodie","#instafood","#خواردن","#چێشتخانە"],why:{en:["Flavors you'll keep coming back for.","Fresh, hot and full of flavor."],ku:["تامێک کە هەمیشە دەتهێنێتەوە.","تازە، گەرم و پڕ لە تام."]}},
+ bakery:{e:"🥐",en:"Bakery",ku:"نانەواخانە",tags:["#bakery","#freshbread","#pastry","#نان","#شیرینی"],why:{en:["Fresh out of the oven, every morning.","The smell alone will bring you in."],ku:["هەموو بەیانییەک تازە لە فڕن دەردەچێت.","تەنها بۆنەکەی بەسە بۆ ئەوەی بێیت."]}},
+ clothing:{e:"👗",en:"Clothing",ku:"جلوبەرگ",tags:["#fashion","#style","#ootd","#جلوبەرگ","#مۆدە"],why:{en:["Made to make you feel confident.","Your new favorite look is here."],ku:["دروستکراوە بۆ ئەوەی هەست بە متمانە بکەیت.","ستایلی دڵخوازی نوێت گەیشت."]}},
+ beauty:{e:"💄",en:"Beauty & perfume",ku:"جوانکاری و بۆن",tags:["#beauty","#perfume","#skincare","#جوانکاری","#بۆن"],why:{en:["Glow like you mean it.","A little luxury for every day."],ku:["بدرەوشێوە، هەروەک خۆت.","کەمێک شکۆمەندی بۆ هەموو ڕۆژێک."]}},
+ salon:{e:"💇‍♀️",en:"Salon",ku:"ساڵۆن",tags:["#salon","#hair","#hairstyle","#ساڵۆن","#قژ"],why:{en:["Walk in, glow out.","Your hair deserves the best."],ku:["وەرە ژوورەوە و بە درەوشاوەیی بڕۆ دەرەوە.","قژەکەت شایەنی باشترینە."]}},
+ jewelry:{e:"💍",en:"Jewelry",ku:"زێڕ و خشڵ",tags:["#jewelry","#gold","#jewellery","#زێڕ","#خشڵ"],why:{en:["Shine that lasts forever.","Made for your special moments."],ku:["درەوشانەوەیەک کە بۆ هەمیشە دەمێنێتەوە.","بۆ ساتە تایبەتەکانت دروستکراوە."]}},
+ tech:{e:"📱",en:"Phones & tech",ku:"مۆبایل و تەکنەلۆژیا",tags:["#tech","#smartphone","#gadgets","#مۆبایل","#تەکنەلۆژیا"],why:{en:["Upgrade your everyday.","The latest tech at the best price."],ku:["ژیانی ڕۆژانەت نوێ بکەرەوە.","نوێترین تەکنەلۆژیا بە باشترین نرخ."]}},
+ gym:{e:"🏋️",en:"Gym & sports",ku:"وەرزش",tags:["#fitness","#gym","#workout","#وەرزش","#جیم"],why:{en:["Stronger every single day.","Your goals start here."],ku:["ڕۆژ بە ڕۆژ بەهێزتر.","ئامانجەکانت لێرەوە دەست پێدەکەن."]}},
+ flowers:{e:"💐",en:"Flowers & gifts",ku:"گوڵ و دیاری",tags:["#flowers","#gifts","#bouquet","#گوڵ","#دیاری"],why:{en:["Say it with flowers.","The sweetest gift for the people you love."],ku:["بە گوڵ بیڵێ.","شیرینترین دیاری بۆ ئەوانەی خۆشت دەوێن."]}}
+};
+const TONE={
+ fun:{e:"🎉",en:"Fun",ku:"خۆش",op:{en:["Guess what just landed? 👀 {p}!","Okay but have you tried this yet? 😍 {p}","POV: you just found {p} 🤩"],ku:["مەزەندە بکە چی گەیشت؟ 👀 {p}!","باشە، تاقیت کردووەتەوە؟ 😍 {p}","ئەو ساتەی {p} دەدۆزیتەوە 🤩"]}},
+ elegant:{e:"✨",en:"Elegant",ku:"شیک",op:{en:["Introducing {p} ✨","Simply beautiful: {p}.","For those who love the finer things: {p}."],ku:["پێشکەشکردنی {p} ✨","بە سادەیی جوان: {p}.","بۆ ئەوانەی حەزیان لە شتە ناوازەکانە: {p}."]}},
+ friendly:{e:"💖",en:"Friendly",ku:"دۆستانە",op:{en:["Hey friends! 💖 Meet {p}.","We made something we think you'll love: {p} 🥰","Your day just got better with {p} 🌸"],ku:["سڵاو هاوڕێیان! 💖 ناساندنی {p}.","شتێکمان ئامادە کردووە کە دڵنیاین حەزت لێی دەبێت: {p} 🥰","ڕۆژەکەت جوانتر دەبێت لەگەڵ {p} 🌸"]}},
+ bold:{e:"🔥",en:"Bold",ku:"بەهێز",op:{en:["{p} is HERE. 🔥","Don't miss this: {p}! 🔥","The one everyone's talking about: {p} 💥"],ku:["{p} گەیشت! 🔥","لەدەستی مەدە: {p}! 🔥","ئەوەی هەمووان باسی دەکەن: {p} 💥"]}}
+};
+const OCC={
+ none:{e:"📅",en:"Everyday",ku:"ئاسایی",line:{en:"",ku:""},tags:[]},
+ new:{e:"🆕",en:"New arrival",ku:"تازە گەیشتوو",line:{en:"Just arrived, be the first to try it!",ku:"تازە گەیشتووە، یەکەم کەس بە کە تاقی دەکاتەوە!"},tags:["#NewArrival","#تازە"]},
+ sale:{e:"🏷️",en:"Sale",ku:"داشکاندن",line:{en:"Special offer for a limited time only! 🏷️",ku:"ئۆفەری تایبەت تەنها بۆ ماوەیەکی سنووردار! 🏷️"},tags:["#Sale","#Offer","#داشکاندن"]},
+ weekend:{e:"🌤️",en:"Weekend",ku:"کۆتایی هەفتە",line:{en:"The perfect plan for your weekend 🌤️",ku:"باشترین پلان بۆ کۆتایی هەفتەکەت 🌤️"},tags:["#Weekend","#کۆتاییهەفتە"]},
+ opening:{e:"🎊",en:"Grand opening",ku:"کردنەوە",line:{en:"We're officially open! Come celebrate with us 🎉",ku:"بە فەرمی کرامانەوە! وەرە لەگەڵمان ئاهەنگ بگێڕە 🎉"},tags:["#GrandOpening","#کردنەوە"]},
+ ramadan:{e:"🌙",en:"Ramadan",ku:"ڕەمەزان",line:{en:"Ramadan Kareem 🌙 Wishing you and your family a blessed month.",ku:"ڕەمەزانتان پیرۆز بێت 🌙 مانگێکی پڕ بەرەکەت بۆ تۆ و خێزانەکەت."},tags:["#Ramadan","#RamadanKareem","#ڕەمەزان"]},
+ eid:{e:"🕌",en:"Eid",ku:"جەژن",line:{en:"Eid Mubarak! 🌙✨ Celebrate with something special.",ku:"جەژنتان پیرۆز بێت! 🌙✨ بە شتێکی تایبەت ئاهەنگ بگێڕن."},tags:["#EidMubarak","#جەژن"]},
+ newroz:{e:"🔥",en:"Newroz",ku:"نەورۆز",line:{en:"Happy Newroz! 🔥🌸 A new day, a new spring.",ku:"نەورۆزتان پیرۆز بێت! 🔥🌸 ڕۆژێکی نوێ، بەهارێکی نوێ."},tags:["#Newroz","#نەورۆز"]},
+ newyear:{e:"🎆",en:"New Year",ku:"سەری ساڵ",line:{en:"Happy New Year! 🎆 Start the year with something you love.",ku:"سەری ساڵتان پیرۆز بێت! 🎆 ساڵەکە بە شتێک دەست پێبکە کە خۆشت دەوێت."},tags:["#HappyNewYear","#سەریساڵ"]}
+};
+const CTA={
+ dm:{e:"📩",en:"DM to order",ku:"نامە بنێرە",line:{en:"DM us to order 📩",ku:"بۆ داواکردن نامەمان بۆ بنێرە 📩"}},
+ visit:{e:"📍",en:"Visit us",ku:"سەردانمان بکە",line:{en:"Visit us today 📍 Sulaymaniyah",ku:"ئەمڕۆ سەردانمان بکە 📍 سلێمانی"}},
+ whatsapp:{e:"💬",en:"WhatsApp",ku:"واتسئاپ",line:{en:"Order on WhatsApp 💬",ku:"بە واتسئاپ داوا بکە 💬"}},
+ link:{e:"🔗",en:"Link in bio",ku:"لینکی بایۆ",line:{en:"Tap the link in our bio 🔗",ku:"کلیک لە لینکی بایۆکەمان بکە 🔗"}},
+ call:{e:"📞",en:"Call to book",ku:"پەیوەندی بکە",line:{en:"Call us to book your spot 📞",ku:"بۆ دیاریکردنی کات پەیوەندیمان پێوە بکە 📞"}}
+};
+const OUT={both:{e:"🔀",en:"Both",ku:"هەردووکیان"},ku:{e:"🟢",en:"Kurdish",ku:"کوردی"},en:{e:"🔵",en:"English",ku:"ئینگلیزی"}};
+const CITY=["#Sulaymaniyah","#Slemani","#سلێمانی","#Kurdistan","#کوردستان"];
+let lang="en", st={biz:"cafe",tone:"fun",occ:"none",cta:"dm",out:"both"}, results=[], sel=0, photo=null;
+const L=()=>T[lang], $=id=>document.getElementById(id);
+const toKu=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const toEnDigits=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const shuffle=a=>{a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
+function pills(id,obj,key){ $(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button type="button" class="${st[key]===k?"on":""}" data-k="${k}">${v.e} ${v[lang]}</button>`).join("");
+  $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{ st[key]=b.dataset.k; pills(id,obj,key); if(key==="biz") preview(); }); }
+function priceText(l){ const p=toEnDigits($("price").value).replace(/[^\d]/g,""); if(!p) return ""; const f=(+p).toLocaleString("en-US"); return T[l].price.replace("{p}", l==="ku"?toKu(f):f); }
+function one(l,i){ const p=$("prod").value.trim(), b=BIZ[st.biz], t=TONE[st.tone], o=OCC[st.occ], c=CTA[st.cta];
+  const op=t.op[l][i%3].replace("{p}",p), why=b.why[l][(i+(Math.random()<.5?0:1))%2];
+  const lines=[op, why]; const extra=[o.line[l], $("det").value.trim()?("💬 "+$("det").value.trim()):"", priceText(l), c.line[l]].filter(Boolean);
+  const shop=$("shop").value.trim(); if(shop) extra.push(l==="ku"?`📌 ${shop}`:`📌 ${shop}`);
+  return lines.join("\n")+"\n\n"+extra.join("\n"); }
+function tagsFor(){ const p=$("prod").value.trim(); const ascii=p.replace(/[^A-Za-z0-9 ]/g,"").trim();
+  const prodTag = ascii ? "#"+ascii.split(/\s+/).map(w=>w[0].toUpperCase()+w.slice(1)).join("") : "#"+p.replace(/\s+/g,"");
+  const shop=$("shop").value.trim(); const shopTag=shop?("#"+shop.replace(/[^A-Za-z0-9\u0600-\u06FF]/g,"")):null;
+  return [prodTag].concat(shopTag&&shopTag.length>1?[shopTag]:[], BIZ[st.biz].tags, OCC[st.occ].tags, shuffle(CITY).slice(0,3)).join(" "); }
+function generate(){ if(!$("prod").value.trim()){ $("vars").innerHTML=`<div class="empty">${L().needProd}</div>`; $("prod").focus(); return; }
+  const order=shuffle([0,1,2]); results=order.map(i=>{ let text;
+    if(st.out==="both") text=one("ku",i)+"\n\n— — —\n\n"+one("en",i); else text=one(st.out,i);
+    return {text, tags:tagsFor()}; }); sel=0; drawVars(); preview(); try{ document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+function drawVars(){ const c=L(); if(!results.length){ $("vars").innerHTML=`<div class="empty">${c.empty}</div>`; return; }
+  $("vars").innerHTML=`<h2>${c.vars}</h2>`+results.map((r,i)=>`<div class="var${i===sel?" sel":""}"><div class="tx">${lines(r.text)}</div><div class="tags" dir="auto">${esc(r.tags)}</div>
+    <div class="bt"><button class="p" onclick="pick(${i})">${c.use}</button><button onclick="copyIt(${i},this)">${c.copy}</button></div></div>`).join("")+
+    `<button class="again" onclick="generate()">${c.again}</button>`; }
+const lines=t=>t.split("\n").map(l=>l.trim()?`<div dir="auto">${esc(l)}</div>`:`<div class="sp"></div>`).join("");
+const esc=s=>s.replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
+function pick(i){ sel=i; drawVars(); preview(); $("igCap").scrollTop=0; }
+function copyIt(i,btn){ const r=results[i], txt=r.text+"\n\n"+r.tags;
+  const done=()=>{ btn.textContent=L().copied; btn.classList.add("done"); setTimeout(()=>{btn.textContent=L().copy; btn.classList.remove("done");},1500); };
+  try{ navigator.clipboard.writeText(txt).then(done,()=>{fallbackCopy(txt);done();}); }catch(e){ fallbackCopy(txt); done(); } }
+function fallbackCopy(t){ const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");}catch(e){} a.remove(); }
+function preview(){ const b=BIZ[st.biz]; $("avE").textContent=b.e;
+  const shop=$("shop").value.trim(); $("igName").textContent = shop ? shop.toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,".").replace(/^\.|\.$/g,"") || "your.shop" : "your.shop";
+  $("igImg").innerHTML = photo ? `<img src="${photo}" alt="">` : b.e;
+  const r=results[sel]; $("igCap").innerHTML = r ? `<b>${esc($("igName").textContent)}</b>${lines(r.text)}<div class="sp"></div><div class="tags" dir="auto">${esc(r.tags)}</div>` : `<span style="color:var(--muted)">${L().empty}</span>`; }
+$("photo").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ photo=rd.result; preview(); }; rd.readAsDataURL(f); };
+["prod","shop","price","det"].forEach(id=>$(id).addEventListener("input",()=>{ if(id==="shop") preview(); }));
+$("prod").addEventListener("keydown",e=>{ if(e.key==="Enter") generate(); });
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoNote").innerHTML=c.demo; $("langBtn").textContent=c.lang; $("sub").textContent=c.sub; $("h1").textContent=c.h1;
+  ["lBiz","lProd","lPrice","lShop","lDet","lTone","lOcc","lCta","lOut","lPhoto","upTxt"].forEach(k=>$(k).textContent=c[k]);
+  $("prod").placeholder=c.prodPh; $("price").placeholder=c.pricePh; $("shop").placeholder=c.shopPh; $("det").placeholder=c.detPh; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot;
+  pills("biz",BIZ,"biz"); pills("tone",TONE,"tone"); pills("occ",OCC,"occ"); pills("cta",CTA,"cta"); pills("out",OUT,"out"); drawVars(); preview(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+</script>
+</body>
+</html>
