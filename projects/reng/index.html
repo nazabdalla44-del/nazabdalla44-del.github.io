@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reng — AI color mirror | Demo by Naz Diyari</title>
+<meta name="description" content="Reng is an AI color mirror: on-device deep learning recolors your clothes live, reads your skin, hair and eye color, and finds your color season and palette. Kurdish and English. By Naz Diyari.">
+<style>
+  :root{--bg:#0d0b14;--panel:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#f5f1ff;--muted:#a79fbd;--a:#ff5fa2;--b:#8b5cff;--c:#2de2e6;--ok:#3ddc97;--bad:#ff6b6b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;line-height:1.45}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 35% at 15% 10%,rgba(255,95,162,.22),transparent 70%),radial-gradient(35% 30% at 90% 20%,rgba(139,92,255,.25),transparent 70%),radial-gradient(40% 35% at 50% 100%,rgba(45,226,230,.14),transparent 70%);z-index:-1;pointer-events:none}
+  button,input{font:inherit;color:inherit}
+  .demo{text-align:center;font-size:.8rem;padding:8px 14px;color:var(--muted);border-bottom:1px solid var(--line)}
+  .demo a{color:var(--a)}
+  header{max-width:1100px;margin:0 auto;padding:16px 16px 6px;display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:14px;background:conic-gradient(from 200deg,#ff5fa2,#ffb86b,#ffe66d,#3ddc97,#2de2e6,#8b5cff,#ff5fa2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(255,95,162,.4)}
+  .logo span{width:30px;height:30px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  header b{font-size:1.35rem;letter-spacing:.5px;display:block;line-height:1.1} header small{color:var(--muted);font-size:.8rem}
+  .lang{margin-inline-start:auto;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:7px 12px;font-weight:700;cursor:pointer}
+  main{max-width:1100px;margin:0 auto;padding:8px 16px 60px}
+  .hero{padding:26px 4px 10px}
+  .hero h1{font-size:clamp(1.6rem,5vw,2.6rem);line-height:1.12;margin:0 0 10px;background:linear-gradient(90deg,#fff,#ffc2dc 40%,#c9b6ff 70%,#9ff5f6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:640px;margin:0 0 18px}
+  .tech{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .tech span{font-size:.76rem;border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:5px 10px;color:#d9d1ef}
+  .starts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .start{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:16px;cursor:pointer;text-align:start;backdrop-filter:blur(10px);transition:transform .15s,border-color .15s}
+  .start:hover{transform:translateY(-2px);border-color:rgba(255,95,162,.6)}
+  .start b{display:block;font-size:1.02rem;margin-top:6px} .start small{color:var(--muted)}
+  .start .ic{font-size:1.6rem}
+  .start.main{background:linear-gradient(135deg,rgba(255,95,162,.35),rgba(139,92,255,.35));border-color:rgba(255,255,255,.25)}
+  .privacy{margin-top:14px;font-size:.8rem;color:var(--muted)}
+  #app{display:none}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+  @media(min-width:900px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+  .stage{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .stage canvas{display:block;width:100%;height:auto}
+  .hud{position:absolute;inset-inline:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+  .hud span{font-size:.72rem;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:4px 9px;backdrop-filter:blur(6px)}
+  .hud .live{color:#ff8fbf} .hud .live::before{content:"●";margin-inline-end:4px;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .match{position:absolute;inset-inline-end:10px;bottom:10px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:8px 12px;font-size:.8rem;backdrop-filter:blur(8px);display:none}
+  .match b{font-size:1.15rem;display:block}
+  .loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(13,11,20,.82);text-align:center;padding:20px}
+  .ring{width:54px;height:54px;border-radius:50%;border:4px solid rgba(255,255,255,.12);border-top-color:var(--a);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{width:200px;height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b));transition:width .3s}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tbtn{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 12px;font-size:.85rem;cursor:pointer;font-weight:600}
+  .tbtn.on{background:rgba(255,95,162,.25);border-color:rgba(255,95,162,.7)}
+  .tbtn.primary{background:linear-gradient(135deg,var(--a),var(--b));border:none;color:#fff;box-shadow:0 8px 24px rgba(255,95,162,.35)}
+  .tbtn:disabled{opacity:.45;cursor:default}
+  .panel{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:16px;backdrop-filter:blur(10px);margin-bottom:14px}
+  .panel h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .panel h2 small{margin-inline-start:auto;color:var(--muted);font-weight:400;font-size:.78rem}
+  .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+  .sw button{aspect-ratio:1/1;border-radius:14px;border:2px solid rgba(255,255,255,.15);cursor:pointer;position:relative;padding:0}
+  .sw button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,95,162,.6)}
+  .custom{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.85rem;color:var(--muted)}
+  .custom input{width:44px;height:34px;border:none;background:none;padding:0;cursor:pointer}
+  .season{border-radius:22px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+  .season .fam{font-size:.78rem;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .season h3{font-size:1.7rem;margin:2px 0 6px}
+  .season p{margin:0;opacity:.92;font-size:.92rem}
+  .season .conf{position:absolute;inset-inline-end:14px;top:14px;font-size:.75rem;background:rgba(0,0,0,.3);border-radius:99px;padding:4px 10px}
+  .meas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .m{border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center;background:rgba(0,0,0,.2)}
+  .m i{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 6px;border:2px solid rgba(255,255,255,.3)}
+  .m b{display:block;font-size:.85rem} .m small{color:var(--muted);font-size:.72rem}
+  .traits{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+  .tr{border:1px solid var(--line);border-radius:14px;padding:9px 11px;background:rgba(0,0,0,.2)}
+  .tr small{color:var(--muted);font-size:.72rem;display:block} .tr b{font-size:.9rem}
+  .meter{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:6px;position:relative}
+  .meter i{position:absolute;top:-3px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,95,162,.6);transform:translateX(-50%)}
+  [dir=rtl] .meter i{transform:translateX(50%)}
+  .pal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .pal button{aspect-ratio:1/1;border-radius:12px;border:2px solid rgba(255,255,255,.15);cursor:pointer;padding:0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .mini{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .mini i{width:24px;height:24px;border-radius:8px;border:1px solid rgba(255,255,255,.25);display:inline-block;position:relative}
+  .mini.avoid i::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#ff6b6b;transform:rotate(45deg)}
+  .note{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .how{display:grid;gap:8px}
+  .how div{display:flex;gap:10px;font-size:.86rem;color:#d9d1ef}
+  .how b{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(255,95,162,.25);display:flex;align-items:center;justify-content:center;font-size:.8rem}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .modal.on{display:flex}
+  .sheet{background:#17131f;border:1px solid var(--line);border-radius:24px;padding:16px;max-width:620px;width:100%;max-height:92vh;overflow:auto}
+  .sheet h3{margin:0 0 10px}
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cmp figure{margin:0;position:relative;border-radius:16px;overflow:hidden;border:2px solid transparent}
+  .cmp figure.good{border-color:var(--ok)} .cmp figure.bad{border-color:var(--bad)}
+  .cmp canvas{width:100%;display:block}
+  .cmp figcaption{position:absolute;inset-inline:6px;bottom:6px;background:rgba(0,0,0,.6);border-radius:10px;padding:4px 8px;font-size:.75rem}
+  .err{color:#ffb3b3;font-size:.85rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 16px}
+  footer a{color:var(--a);font-weight:700}
+  video{display:none}
+</style>
+</head>
+<body>
+<div class="demo" id="demoNote"></div>
+<header>
+  <div class="logo"><span>🪞</span></div>
+  <div><b>Reng</b><small id="sub"></small></div>
+  <button class="lang" id="langBtn"></button>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <h1 id="h1"></h1>
+    <p id="lead"></p>
+    <div class="tech" id="tech"></div>
+    <div class="starts">
+      <button class="start main" id="startCam"><div class="ic">📷</div><b id="sCam"></b><small id="sCamS"></small></button>
+      <button class="start" id="startPhoto"><div class="ic">🖼️</div><b id="sPhoto"></b><small id="sPhotoS"></small></button>
+      <button class="start" id="startSample"><div class="ic">✨</div><b id="sSample"></b><small id="sSampleS"></small></button>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+    <div class="privacy" id="privacy"></div>
+    <div class="err" id="heroErr"></div>
+  </section>
+
+  <section id="app">
+    <div class="grid">
+      <div>
+        <div class="stage" id="stage">
+          <canvas id="view" width="540" height="700"></canvas>
+          <div class="hud" id="hud"></div>
+          <div class="match" id="match"></div>
+          <div class="loading" id="loading"><div class="ring"></div><b id="loadTxt"></b><div class="bar"><i id="loadBar"></i></div><small id="loadSub" style="color:var(--muted)"></small></div>
+        </div>
+        <div class="tools">
+          <button class="tbtn primary" id="bAnalyze"></button>
+          <button class="tbtn" id="bVision"></button>
+          <button class="tbtn on" id="bTop"></button>
+          <button class="tbtn" id="bCompare"></button>
+          <button class="tbtn" id="bBefore"></button>
+          <button class="tbtn" id="bSave"></button>
+          <button class="tbtn" id="bBack"></button>
+        </div>
+        <div class="err" id="appErr"></div>
+      </div>
+      <div>
+        <div id="result"></div>
+        <div class="panel">
+          <h2><span>🎨</span><span id="tColors"></span><small id="tColorsS"></small></h2>
+          <div class="sw" id="swatches"></div>
+          <label class="custom"><input type="color" id="picker" value="#2de2e6"><span id="tCustom"></span></label>
+        </div>
+        <div class="panel" id="howPanel">
+          <h2><span>🧠</span><span id="tHow"></span></h2>
+          <div class="how" id="how"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<video id="video" playsinline muted></video>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script type="module">
+import { FilesetResolver, ImageSegmenter, FaceLandmarker } from "./lib/vision_bundle.mjs";
+
+const SEG_URL = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite";
+const FACE_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+
+// ---------------------------------------------------------------- text
+const T = {
+ en:{lang:"کوردی",demo:'✨ Demo by Naz Diyari. <a href="../../#hire">Want an AI mirror for your store?</a>',sub:"AI color mirror",
+  h1:"Find the colors that were made for you.",lead:"Reng uses two deep-learning models, running right on your device, to recolor your clothes live like a magic mirror, read your skin, hair and eye color, and find your personal color season.",
+  tech:["🧠 Multiclass segmentation · 6 classes","👁️ 478-point face mesh + iris tracking","🎯 Lab color science & ΔE matching","⚖️ Auto white balance from the whites of your eyes","🔒 100% on-device"],
+  sCam:"Open the mirror",sCamS:"Live camera, recolor your outfit in real time",sPhoto:"Upload a photo",sPhotoS:"A clear photo of you, face and top visible",sSample:"Try the sample",sSampleS:"Meet Naz Gull and see how it works",
+  privacy:"🔒 Your camera and photos never leave your device. The AI runs inside your browser.",
+  load1:"Starting the AI engine…",load2:"Loading the body-parsing model…",load3:"Loading the face-mesh model…",loadSub:"First time only · about 20 MB",
+  analyze:"✨ Analyze my colors",analyzing:"Analyzing…",vision:"🧠 AI vision",top:"👕 Top only",compare:"🔀 Compare",before:"👁️ Hold for original",save:"⬇️ Save look",back:"← Start over",
+  hudLive:"LIVE",hudPhoto:"PHOTO",hudFace:"Face found",hudNoFace:"No face",hudFps:"{n} fps",
+  tColors:"Try a color",tColorsS:"tap to recolor your top",tColorsSeason:"Your palette",tCustom:"Or pick any color",
+  match:"Match",tHow:"How Reng sees you",
+  how:["Segments every pixel into hair, face skin, body skin, clothes and background","Finds 478 points on your face, including both irises","Balances the lighting using the whites of your eyes","Measures your skin, hair and eyes in Lab color space","Scores undertone, depth, contrast and clarity, then picks 1 of 12 seasons"],
+  noFace:"I couldn't find a face. Try facing the camera in good light 🙈",noClothes:"I can't see clothes yet. Step back a little so your top is visible 👕",
+  camErr:"Camera access was blocked. You can upload a photo instead 📷",loadErr:"The AI models couldn't load. Check your internet and try again 🔄",
+  skin:"Skin",hair:"Hair",eyes:"Eyes",hidden:"covered",undertone:"Undertone",depth:"Depth",contrast:"Contrast",clarity:"Clarity",
+  warm:"Warm",cool:"Cool",neutral:"Neutral",light:"Light",medium:"Medium",deep:"Deep",low:"Low",high:"High",soft:"Soft",clear:"Clear",
+  family:{Spring:"Spring",Summer:"Summer",Autumn:"Autumn",Winter:"Winter"},confidence:"{n}% confident",
+  best:"Your best colors",neutrals:"Best neutrals",avoid:"Colors to avoid",metal:"Jewelry",
+  wbNote:"⚖️ Lighting corrected using the whites of your eyes.",wbNo:"⚖️ For the most accurate result, use soft daylight with no filters.",
+  hairNote:"🧕 Hair is covered, so I used your skin and eyes only.",
+  cmpT:"Best vs. avoid 🔀",cmpGood:"✓ Best",cmpBad:"✗ Avoid",close:"Close",cmpNeed:"Analyze first so I know your best colors ✨",
+  foot:'Designed &amp; built by <a href="../../">Naz Diyari</a> 💖 · AI models: Google MediaPipe'},
+ ku:{lang:"English",demo:'✨ نموونەیەکە لەلایەن ناز دیاری. <a href="../../#hire">ئاوێنەیەکی AIـت بۆ دوکانەکەت دەوێت؟</a>',sub:"ئاوێنەی ڕەنگی AI",
+  h1:"ئەو ڕەنگانە بدۆزەرەوە کە بۆ تۆ دروستکراون.",lead:"ڕەنگ دوو مۆدێلی فێربوونی قووڵ بەکاردەهێنێت کە لەسەر ئامێرەکەت کار دەکەن، بۆ ئەوەی وەک ئاوێنەیەکی سیحراوی ڕەنگی جلەکانت ڕاستەوخۆ بگۆڕێت، ڕەنگی پێست و قژ و چاوت بخوێنێتەوە، و وەرزی ڕەنگی تایبەتی خۆت بدۆزێتەوە.",
+  tech:["🧠 جیاکردنەوەی وێنە بۆ ٦ بەش","👁️ ٤٧٨ خاڵی ڕووخسار + بینینی گلێنە","🎯 زانستی ڕەنگی Lab و بەراوردی ΔE","⚖️ ڕێکخستنی ڕووناکی بە سپێتی چاو","🔒 ١٠٠٪ لەسەر ئامێرەکەت"],
+  sCam:"ئاوێنەکە بکەرەوە",sCamS:"کامێرای ڕاستەوخۆ، ڕەنگی جلەکانت لە کاتی خۆیدا دەگۆڕێت",sPhoto:"وێنەیەک دابنێ",sPhotoS:"وێنەیەکی ڕوونی خۆت، ڕووخسار و جلەکەت دیار بێت",sSample:"نموونەکە تاقی بکەرەوە",sSampleS:"ناز گوڵ ببینە و بزانە چۆن کار دەکات",
+  privacy:"🔒 کامێرا و وێنەکانت هەرگیز لە ئامێرەکەت دەرناچن. AIـیەکە لەناو وێبگەڕەکەتدا کار دەکات.",
+  load1:"دەستپێکردنی بزوێنەری AI…",load2:"بارکردنی مۆدێلی شیکردنەوەی جەستە…",load3:"بارکردنی مۆدێلی ڕووخسار…",loadSub:"تەنها یەکەم جار · نزیکەی ٢٠ MB",
+  analyze:"✨ ڕەنگەکانم شی بکەرەوە",analyzing:"شیکردنەوە…",vision:"🧠 بینینی AI",top:"👕 تەنها سەرەوە",compare:"🔀 بەراورد",before:"👁️ دابگرە بۆ ڕەسەن",save:"⬇️ پاشەکەوت",back:"→ لە سەرەتاوە",
+  hudLive:"ڕاستەوخۆ",hudPhoto:"وێنە",hudFace:"ڕووخسار دۆزرایەوە",hudNoFace:"ڕووخسار نییە",hudFps:"{n} fps",
+  tColors:"ڕەنگێک تاقی بکەرەوە",tColorsS:"دابگرە بۆ گۆڕینی ڕەنگی جلەکەت",tColorsSeason:"ڕەنگەکانی تۆ",tCustom:"یان هەر ڕەنگێک هەڵبژێرە",
+  match:"گونجان",tHow:"ڕەنگ چۆن تۆ دەبینێت",
+  how:["هەموو پیکسڵێک جیا دەکاتەوە بۆ قژ، پێستی ڕووخسار، پێستی جەستە، جل و پاشبنەما","٤٧٨ خاڵ لەسەر ڕووخسارت دەدۆزێتەوە، لەگەڵ هەردوو گلێنە","ڕووناکی بە سپێتی چاوەکانت ڕێک دەخات","پێست و قژ و چاوت لە بۆشایی ڕەنگی Lab دەپێوێت","ژێرڕەنگ، قووڵی، جیاوازی و ڕوونی هەڵدەسەنگێنێت، پاشان یەکێک لە ١٢ وەرز هەڵدەبژێرێت"],
+  noFace:"ڕووخسارێکم نەدۆزییەوە. لە ڕووناکییەکی باشدا ڕوو لە کامێرا بکە 🙈",noClothes:"هێشتا جل نابینم. کەمێک بڕۆ دواوە با جلەکەت دیار بێت 👕",
+  camErr:"ڕێگە بە کامێرا نەدرا. دەتوانیت وێنەیەک دابنێیت 📷",loadErr:"مۆدێلەکانی AI بار نەبوون. ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵ بدەرەوە 🔄",
+  skin:"پێست",hair:"قژ",eyes:"چاو",hidden:"داپۆشراو",undertone:"ژێرڕەنگ",depth:"قووڵی",contrast:"جیاوازی",clarity:"ڕوونی",
+  warm:"گەرم",cool:"سارد",neutral:"مامناوەند",light:"کاڵ",medium:"مامناوەند",deep:"تۆخ",low:"کەم",high:"زۆر",soft:"نەرم",clear:"ڕوون",
+  family:{Spring:"بەهار",Summer:"هاوین",Autumn:"پاییز",Winter:"زستان"},confidence:"{n}٪ دڵنیا",
+  best:"باشترین ڕەنگەکانت",neutrals:"باشترین ڕەنگە بێلایەنەکان",avoid:"ڕەنگی دوورکەوتنەوە",metal:"خشڵ",
+  wbNote:"⚖️ ڕووناکی بە سپێتی چاوەکانت ڕێک خرا.",wbNo:"⚖️ بۆ وردترین ئەنجام، ڕووناکی نەرمی ڕۆژ بەکاربهێنە بێ فلتەر.",
+  hairNote:"🧕 قژ داپۆشراوە، بۆیە تەنها پێست و چاوم بەکارهێنا.",
+  cmpT:"باشترین بەرامبەر دوورکەوتنەوە 🔀",cmpGood:"✓ باشترین",cmpBad:"✗ دوورکەوە",close:"داخستن",cmpNeed:"سەرەتا شی بکەرەوە بۆ ئەوەی باشترین ڕەنگەکانت بزانم ✨",
+  foot:'دیزاین و دروستکراوە لەلایەن <a href="../../">ناز دیاری</a> 💖 · مۆدێلەکانی AI: Google MediaPipe'}
+};
+const SEASONS = {
+ "Light Spring":{fam:"Spring",ku:"بەهاری کاڵ",grad:["#ffd1b3","#b5e3d8"],en_d:"Light, warm and delicate. Fresh pastels with a golden glow light you up.",ku_d:"کاڵ، گەرم و ناسک. ڕەنگە کاڵەکان لەگەڵ درەوشانەوەی زێڕین جوانت دەکەن.",
+  p:["#FFD1B3","#F9A98B","#F7CAC9","#FFE5A0","#C9E4A5","#9FD8CB","#A7D8F0","#F4B6C2","#FFB085","#E8D3A9","#B5E3D8","#FDE2E4"],n:["#F5E6D3","#D9C2A7","#B8A48C","#8FA5B5"],x:["#000000","#4B0082","#5C4033","#2F4F4F"],metal:["Light gold","زێڕی کاڵ"]},
+ "True Spring":{fam:"Spring",ku:"بەهاری گەرم",grad:["#ff7f50","#ffd700"],en_d:"Warm, bright and sunny. Clear golden colors make you glow.",ku_d:"گەرم، ڕوون و خۆرئاسا. ڕەنگە زێڕینە ڕوونەکان دەتدرەوشێننەوە.",
+  p:["#FF7F50","#FFB347","#FFD700","#9ACD32","#40E0D0","#FF6F61","#F4A460","#00A86B","#FFA07A","#E9967A","#1E90FF","#FF8C69"],n:["#F3E5AB","#C19A6B","#8B6B4A","#5D7B93"],x:["#000000","#8E7F8E","#4B0082","#C0C0C0"],metal:["Gold","زێڕ"]},
+ "Bright Spring":{fam:"Spring",ku:"بەهاری درەوشاوە",grad:["#ff4f79","#00c2c7"],en_d:"Clear, vivid and warm-leaning. Bold, saturated colors are your superpower.",ku_d:"ڕوون، زیندوو و بەرەو گەرم. ڕەنگە بەهێز و تێرەکان هێزی تایبەتی تۆن.",
+  p:["#FF4F79","#FF6F3C","#FFD300","#32CD32","#00C2C7","#1F75FE","#FF1493","#FF8C00","#00A86B","#7B68EE","#F08080","#40E0D0"],n:["#FFFFF0","#36454F","#C3B091","#000080"],x:["#BC9F8F","#8B8378","#9E9478","#7D7461"],metal:["Bright gold","زێڕی درەوشاوە"]},
+ "Light Summer":{fam:"Summer",ku:"هاوینی کاڵ",grad:["#b0c4de","#e6b8c8"],en_d:"Light, cool and airy. Soft powdery pastels flatter you most.",ku_d:"کاڵ، سارد و سووک. ڕەنگە کاڵە نەرمەکان زۆرترین جوانیت پێدەبەخشن.",
+  p:["#B0C4DE","#E6B8C8","#C8A2C8","#AEC6CF","#98D7C2","#F4C2C2","#A3C1AD","#D8BFD8","#87CEEB","#E3A9BE","#B9D9EB","#CDB4DB"],n:["#E8E4E1","#B9B7BD","#8A9BA8","#6E7F80"],x:["#000000","#FF4500","#8B4513","#FFD700"],metal:["Silver","زیو"]},
+ "True Summer":{fam:"Summer",ku:"هاوینی فێنک",grad:["#5d8aa8","#c08497"],en_d:"Cool, gentle and elegant. Blue-based roses, berries and ocean blues suit you.",ku_d:"سارد، نەرم و شیک. پەمەیی و شینە ساردەکان لێت دێن.",
+  p:["#5D8AA8","#7FB3D5","#C08497","#9B5DE5","#6CA0DC","#D87093","#4682B4","#8E7CC3","#5F9EA0","#C71585","#2E8B57","#B784A7"],n:["#F5F5F5","#A9A9B3","#5B6770","#2F4F6F"],x:["#FF8C00","#DAA520","#8B4513","#FF4500"],metal:["Silver","زیو"]},
+ "Soft Summer":{fam:"Summer",ku:"هاوینی نەرم",grad:["#8e9aaf","#b4a7b8"],en_d:"Muted, cool and calm. Smoky, dusty shades look effortless on you.",ku_d:"نەرم، سارد و هێمن. ڕەنگە دووکەڵاوی و خۆڵاوییەکان بە ئاسانی لێت دێن.",
+  p:["#8E9AAF","#B4A7B8","#A3B5A8","#7A8B99","#C4A4A4","#9DA9A0","#6B7FA3","#B39EB5","#8FA9A0","#A88F9B","#7E9C9F","#C0A9B0"],n:["#E5DED8","#A49E97","#6F6A6E","#4A5560"],x:["#FF0000","#FF8C00","#FFFF00","#000000"],metal:["Pewter & silver","زیوی کاڵ"]},
+ "Soft Autumn":{fam:"Autumn",ku:"پاییزی نەرم",grad:["#c9a27e","#8da399"],en_d:"Muted, warm and earthy. Soft olives, camels and dusty roses are made for you.",ku_d:"نەرم، گەرم و خاکی. زەیتوونی و قاوەیی کاڵ و پەمەیی خۆڵاوی بۆ تۆ دروستکراون.",
+  p:["#C9A27E","#A9B18F","#8F9779","#D2A679","#B5838D","#9C8A6A","#7D9D9C","#C08A6B","#A3906F","#B9A281","#8DA399","#D4A59A"],n:["#EFE6DA","#BFAE98","#8B7D6B","#5B544A"],x:["#FF1493","#00BFFF","#000000","#FFFFFF"],metal:["Soft gold & bronze","زێڕی نەرم"]},
+ "True Autumn":{fam:"Autumn",ku:"پاییزی گەرم",grad:["#c04000","#808000"],en_d:"Warm, rich and golden. Spice tones, olive and teal bring out your warmth.",ku_d:"گەرم، دەوڵەمەند و زێڕین. ڕەنگی بەهارات و زەیتوونی و فیرۆزەیی گەرمیت دەردەخەن.",
+  p:["#C04000","#CC7722","#DAA520","#808000","#556B2F","#8B4513","#B7410E","#E2725B","#008080","#CD853F","#6B8E23","#A0522D"],n:["#F0DCB4","#C3A57A","#6F4E37","#3E3B2E"],x:["#FF69B4","#E6E6FA","#C0C0C0","#000080"],metal:["Gold & copper","زێڕ و مس"]},
+ "Deep Autumn":{fam:"Autumn",ku:"پاییزی تۆخ",grad:["#800020","#556b2f"],en_d:"Deep, warm and intense. Burgundy, forest green and chocolate look luxurious on you.",ku_d:"تۆخ، گەرم و بەهێز. سووری شەرابی و سەوزی دارستان و قاوەیی چۆکلێتی شکۆمەندت دەکەن.",
+  p:["#800020","#8B4513","#B8860B","#556B2F","#006D5B","#7B3F00","#A0522D","#9B111E","#2F4F4F","#C46210","#4B5320","#6F2DA8"],n:["#F3E5C8","#7B6A58","#3B2F2F","#1C1C1C"],x:["#FFB6C1","#E0FFFF","#D8BFD8","#F0E68C"],metal:["Antique gold","زێڕی کۆن"]},
+ "Deep Winter":{fam:"Winter",ku:"زستانی تۆخ",grad:["#000080","#8b0000"],en_d:"Deep, cool and dramatic. Jewel tones and true black make you striking.",ku_d:"تۆخ، سارد و بەهێز. ڕەنگی گەوهەر و ڕەشی ڕاستەقینە سەرنجڕاکێشت دەکەن.",
+  p:["#000080","#8B0000","#006400","#4B0082","#C71585","#008B8B","#800080","#DC143C","#191970","#2F4F4F","#B22222","#0F52BA"],n:["#FFFFFF","#808080","#36454F","#000000"],x:["#F5DEB3","#FFDAB9","#DAA520","#BDB76B"],metal:["Silver & platinum","زیو و پلاتین"]},
+ "True Winter":{fam:"Winter",ku:"زستانی سارد",grad:["#0047ab","#e0115f"],en_d:"Cool, crisp and high-contrast. Icy brights, cobalt and fuchsia are your power colors.",ku_d:"سارد، ڕوون و جیاوازیی زۆر. شینی کۆبالت و ئەرخەوانی ڕەنگە بەهێزەکانی تۆن.",
+  p:["#0047AB","#DC143C","#008080","#FF00FF","#4169E1","#50C878","#E0115F","#6A0DAD","#00CED1","#C71585","#1E90FF","#2E8B57"],n:["#FFFFFF","#C0C0C0","#36454F","#000000"],x:["#FF8C00","#DAA520","#D2B48C","#808000"],metal:["Silver","زیو"]},
+ "Bright Winter":{fam:"Winter",ku:"زستانی درەوشاوە",grad:["#ff0080","#0000ff"],en_d:"Clear, vivid and cool-leaning. Electric colors and sharp contrast look amazing on you.",ku_d:"ڕوون، زیندوو و بەرەو سارد. ڕەنگە کارەباییەکان و جیاوازیی تیژ زۆر جوانت دەکەن.",
+  p:["#FF0080","#0000FF","#00FF7F","#FF1493","#8A2BE2","#00BFFF","#FF0000","#7FFF00","#9400D3","#00CED1","#FF00FF","#1E90FF"],n:["#FFFFFF","#000000","#2C3E50","#BEBEBE"],x:["#C3B091","#8B7D6B","#BC8F8F","#A9A9A9"],metal:["Silver & platinum","زیو و پلاتین"]}
+};
+const DEFAULT_COLORS=["#FF5FA2","#E0115F","#FF6F3C","#FFD300","#C9E4A5","#3DDC97","#008080","#2DE2E6","#1F75FE","#000080","#8B5CFF","#C8A2C8","#800020","#8B4513","#F5E6D3","#FFFFFF","#808080","#000000"];
+
+// ---------------------------------------------------------------- state
+let lang="en", vision=null, seg=null, face=null, labels=null;
+let mode=null, running=false, raf=0, lastTs=0, fpsT=0, fpsN=0, fps=0;
+let target="#FF5FA2", showVision=false, topOnly=true, before=false, result=null;
+let lastLm=null, still=null, clothesMean=0.6;
+const $=id=>document.getElementById(id), L=()=>T[lang];
+const view=$("view"), vctx=view.getContext("2d",{willReadFrequently:true});
+const work=document.createElement("canvas"), wctx=work.getContext("2d",{willReadFrequently:true});
+const video=$("video"), img=new Image();
+const toKu=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const num=n=>lang==="ku"?toKu(n):String(n);
+
+// ---------------------------------------------------------------- color science
+const hex2rgb=h=>{h=h.replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];};
+const rgb2hex=([r,g,b])=>"#"+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+const lin=c=>{c/=255;return c<=0.04045?c/12.92:Math.pow((c+0.055)/1.055,2.4);};
+function rgb2lab(r,g,b){ const R=lin(r),G=lin(g),B=lin(b);
+  let x=(R*0.4124+G*0.3576+B*0.1805)/0.95047, y=(R*0.2126+G*0.7152+B*0.0722), z=(R*0.0193+G*0.1192+B*0.9505)/1.08883;
+  const f=t=>t>0.008856?Math.cbrt(t):7.787*t+16/116; x=f(x);y=f(y);z=f(z); return [116*y-16,500*(x-y),200*(y-z)]; }
+const dE=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function rgb2hsl(r,g,b){ r/=255;g/=255;b/=255; const mx=Math.max(r,g,b),mn=Math.min(r,g,b); let h=0,s=0; const l=(mx+mn)/2;
+  if(mx!==mn){ const d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); h= mx===r?(g-b)/d+(g<b?6:0): mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; } return [h,s,l]; }
+function colorName(hex){ const [r,g,b]=hex2rgb(hex), [h,s,l]=rgb2hsl(r,g,b); let en,ku,mod=true;
+  if(s<0.12||l>0.96||l<0.06){ mod=false; if(l>0.92){en="White";ku="سپی";} else if(l>0.7){en="Light grey";ku="خۆڵەمێشی کاڵ";} else if(l>0.35){en="Grey";ku="خۆڵەمێشی";} else if(l>0.12){en="Charcoal";ku="خۆڵەمێشی تۆخ";} else {en="Black";ku="ڕەش";} }
+  else if(h>=15&&h<50&&l<0.42&&s<0.85){en="Brown";ku="قاوەیی";mod=false;}
+  else if(h>=22&&h<55&&l>0.7&&s<0.6){en="Beige";ku="بێژ";mod=false;}
+  else if(h<12||h>=345){ if(l<0.32){en="Burgundy";ku="سووری شەرابی";mod=false;} else {en="Red";ku="سوور";} }
+  else if(h<25){en="Coral";ku="مەرجانی";} else if(h<42){en="Orange";ku="پرتەقاڵی";} else if(h<55){en="Gold";ku="زێڕین";}
+  else if(h<68){en="Yellow";ku="زەرد";} else if(h<95){ if(l<0.42){en="Olive";ku="زەیتوونی";mod=false;} else {en="Lime";ku="سەوزی لیمۆیی";} }
+  else if(h<150){en="Green";ku="سەوز";} else if(h<175){en="Emerald";ku="زمرودی";} else if(h<195){en="Teal";ku="فیرۆزەیی";}
+  else if(h<215){en="Sky blue";ku="شینی ئاسمانی";} else if(h<245){ if(l<0.3){en="Navy";ku="شینی تۆخ";mod=false;} else {en="Blue";ku="شین";} }
+  else if(h<265){en="Indigo";ku="نیلی";} else if(h<290){en="Purple";ku="مۆر";} else if(h<320){en="Magenta";ku="ئەرخەوانی";} else {en="Pink";ku="پەمەیی";}
+  if(mod){ if(l>0.78){en="Light "+en.toLowerCase();ku=ku+(ku.endsWith("ی")?" ":"ی ")+"کاڵ";} else if(l<0.3){en="Deep "+en.toLowerCase();ku=ku+(ku.endsWith("ی")?" ":"ی ")+"تۆخ";} }
+  return lang==="ku"?ku:en.charAt(0).toUpperCase()+en.slice(1); }
+function matchScore(hex){ if(!result) return null; const S=SEASONS[result.season], lab=rgb2lab(...hex2rgb(hex));
+  const dBest=Math.min(...S.p.concat(S.n).map(c=>dE(lab,rgb2lab(...hex2rgb(c))))), dBad=Math.min(...S.x.map(c=>dE(lab,rgb2lab(...hex2rgb(c)))));
+  let sc=100-dBest*1.25; if(dBad<dBest) sc-= (dBest-dBad)*0.8; return Math.max(12,Math.min(99,Math.round(sc))); }
+
+// ---------------------------------------------------------------- models
+async function makeTask(Cls,opts){ try{ return await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"GPU"}}); }
+  catch(e){ return await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"CPU"}}); } }
+async function loadModels(){ if(seg&&face) return; const c=L(); showLoading(c.load1,8);
+  vision = vision || await FilesetResolver.forVisionTasks(new URL("./lib/wasm",location.href).href);
+  showLoading(c.load2,35);
+  seg = seg || await makeTask(ImageSegmenter,{baseOptions:{modelAssetPath:SEG_URL},runningMode:"VIDEO",outputCategoryMask:false,outputConfidenceMasks:true});
+  labels=(seg.getLabels&&seg.getLabels())||[];
+  showLoading(c.load3,75);
+  face = face || await makeTask(FaceLandmarker,{baseOptions:{modelAssetPath:FACE_URL},runningMode:"VIDEO",numFaces:1,outputFaceBlendshapes:false});
+  showLoading("",100); }
+function idx(name,fallback){ const i=labels.findIndex(l=>l&&l.toLowerCase().includes(name)); return i>=0?i:fallback; }
+function showLoading(t,p){ const box=$("loading"); if(p>=100){ box.style.display="none"; return; } box.style.display="flex"; $("loadTxt").textContent=t; $("loadBar").style.width=p+"%"; $("loadSub").textContent=L().loadSub; }
+
+// ---------------------------------------------------------------- inference
+function nextTs(){ const t=performance.now(); lastTs = t<=lastTs? lastTs+1 : t; return lastTs; }
+function infer(){ // runs both models on the work canvas, returns float masks + landmarks
+  const ts=nextTs(); const r=seg.segmentForVideo(work,ts); const ms=r.confidenceMasks||[];
+  const get=i=>ms[i]?ms[i].getAsFloat32Array().slice():null;
+  const out={w:work.width,h:work.height,hair:get(idx("hair",1)),faceSkin:get(idx("face",3)),bodySkin:get(idx("body",2)),clothes:get(idx("cloth",4)),
+    mw:ms[0]?ms[0].width:work.width,mh:ms[0]?ms[0].height:work.height};
+  if(r.close) r.close();
+  const fr=face.detectForVideo(work,nextTs()); out.lm=(fr.faceLandmarks&&fr.faceLandmarks[0])||null; return out; }
+
+// ---------------------------------------------------------------- rendering
+function sizeWork(srcW,srcH,maxW){ const s=Math.min(1,maxW/srcW); work.width=Math.round(srcW*s); work.height=Math.round(srcH*s); view.width=work.width; view.height=work.height; }
+function topLimitY(lm,h){ if(!lm||!topOnly) return h; const chin=lm[152].y*h, brow=lm[10].y*h; return Math.min(h, chin+(chin-brow)*3.1); }
+function compose(m, color, ctx, opts={}){ // recolor clothes, optional AI-vision overlay
+  const W=work.width,H=work.height; const src=wctx.getImageData(0,0,W,H); const d=src.data;
+  if(!m.clothes || before){ ctx.putImageData(src,0,0); if(showVision&&!before) overlay(ctx,m); return; }
+  const [tr,tg,tb]=hex2rgb(color); const tY=(0.299*tr+0.587*tg+0.114*tb)/255; const lim=topLimitY(m.lm,H);
+  const sx=m.mw/W, sy=m.mh/H; let sum=0,cnt=0;
+  for(let y=0;y<H;y+=3){ if(y>lim) break; const my=Math.min(m.mh-1,(y*sy)|0); for(let x=0;x<W;x+=3){ const c=m.clothes[my*m.mw+Math.min(m.mw-1,(x*sx)|0)]; if(c>0.6){ const i=(y*W+x)*4; sum+=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255; cnt++; } } }
+  const mean=cnt?sum/cnt:clothesMean; clothesMean=mean;
+  for(let y=0;y<H;y++){ const fade=y>lim?0:Math.min(1,(lim-y)/14); if(!fade) continue; const my=Math.min(m.mh-1,(y*sy)|0);
+    for(let x=0;x<W;x++){ const c=m.clothes[my*m.mw+Math.min(m.mw-1,(x*sx)|0)]; if(c<0.08) continue; const a=Math.min(1,(c-0.08)/0.6)*fade; const i=(y*W+x)*4;
+      const Y=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255; let sh=Y/Math.max(0.05,mean); sh=Math.max(0.35,Math.min(1.7,sh));
+      let r=tr*Math.pow(sh,0.9), g=tg*Math.pow(sh,0.9), b=tb*Math.pow(sh,0.9);
+      if(sh>1){ const k=(sh-1)*0.45; r+=(255-r)*k; g+=(255-g)*k; b+=(255-b)*k; }
+      if(tY<0.12){ r+=Y*26; g+=Y*26; b+=Y*26; }
+      d[i]=d[i]+(r-d[i])*a; d[i+1]=d[i+1]+(g-d[i+1])*a; d[i+2]=d[i+2]+(b-d[i+2])*a; } }
+  ctx.putImageData(src,0,0); if(showVision && !opts.clean) overlay(ctx,m); }
+function overlay(ctx,m){ const W=work.width,H=work.height; const o=ctx.getImageData(0,0,W,H), d=o.data; const sx=m.mw/W, sy=m.mh/H;
+  const cls=[[m.hair,[139,92,255]],[m.faceSkin,[255,95,162]],[m.bodySkin,[255,184,107]],[m.clothes,[45,226,230]]];
+  for(let y=0;y<H;y+=1){ const my=Math.min(m.mh-1,(y*sy)|0); for(let x=0;x<W;x++){ const mi=my*m.mw+Math.min(m.mw-1,(x*sx)|0); let best=0.5,col=null;
+    for(const [mk,c] of cls){ if(mk&&mk[mi]>best){best=mk[mi];col=c;} } if(col){ const i=(y*W+x)*4; d[i]=d[i]*0.55+col[0]*0.45; d[i+1]=d[i+1]*0.55+col[1]*0.45; d[i+2]=d[i+2]*0.55+col[2]*0.45; } } }
+  ctx.putImageData(o,0,0);
+  if(m.lm){ ctx.fillStyle="rgba(255,255,255,.85)"; for(let k=0;k<468;k+=2){ const p=m.lm[k]; ctx.fillRect(p.x*W-0.8,p.y*H-0.8,1.6,1.6); }
+    ctx.strokeStyle="#2de2e6"; ctx.lineWidth=1.5; for(const c of [468,473]){ if(!m.lm[c+1]) continue; const p=m.lm[c], q=m.lm[c+1]; const r=Math.hypot((p.x-q.x)*W,(p.y-q.y)*H); ctx.beginPath(); ctx.arc(p.x*W,p.y*H,Math.max(2,r),0,7); ctx.stroke(); } } }
+function hud(m){ const c=L(); const parts=[mode==="camera"?`<span class="live">${c.hudLive}</span>`:`<span>📷 ${c.hudPhoto}</span>`];
+  parts.push(`<span>${m&&m.lm?"🟢 "+c.hudFace:"⚪ "+c.hudNoFace}</span>`); if(mode==="camera") parts.push(`<span>${c.hudFps.replace("{n}",num(fps))}</span>`);
+  parts.push(`<span>🎨 ${colorName(target)}</span>`); $("hud").innerHTML=parts.join("");
+  const sc=matchScore(target); const box=$("match"); if(sc==null){ box.style.display="none"; } else { box.style.display="block"; box.innerHTML=`<small>${c.match}</small><b style="color:${sc>=75?"#3ddc97":sc>=50?"#ffd36b":"#ff8f8f"}">${num(sc)}%</b>`; } }
+
+// ---------------------------------------------------------------- loops
+let lastM=null;
+function camLoop(){ if(!running) return; if(video.readyState>=2){ const W=work.width,H=work.height;
+    wctx.save(); wctx.translate(W,0); wctx.scale(-1,1); wctx.drawImage(video,0,0,W,H); wctx.restore();
+    try{ lastM=infer(); compose(lastM,target,vctx); }catch(e){ console.error(e); }
+    fpsN++; const t=performance.now(); if(t-fpsT>1000){ fps=fpsN; fpsN=0; fpsT=t; hud(lastM); } }
+  raf=requestAnimationFrame(camLoop); }
+function redrawStill(){ if(mode!=="photo"||!still) return; wctx.drawImage(img,0,0,work.width,work.height); compose(still,target,vctx); hud(still); }
+function redraw(){ if(mode==="photo") redrawStill(); else if(lastM) hud(lastM); }
+
+// ---------------------------------------------------------------- start modes
+async function enterApp(){ $("hero").style.display="none"; $("app").style.display="block"; window.scrollTo(0,0); drawSwatches(); drawHow(); $("result").innerHTML=""; result=null; }
+async function startCamera(){ const c=L(); $("heroErr").textContent="";
+  let stream; try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:720},height:{ideal:960}},audio:false}); }
+  catch(e){ $("heroErr").textContent=c.camErr; return; }
+  await enterApp(); mode="camera"; video.srcObject=stream; await video.play();
+  const vw=video.videoWidth||640, vh=video.videoHeight||480; sizeWork(vw,vh,480);
+  try{ await loadModels(); }catch(e){ console.error(e); showLoading("",100); $("appErr").textContent=c.loadErr; return; }
+  running=true; fpsT=performance.now(); camLoop(); }
+async function startImage(src){ const c=L(); await enterApp(); mode="photo";
+  await new Promise((ok,bad)=>{ img.onload=ok; img.onerror=bad; img.src=src; });
+  sizeWork(img.naturalWidth,img.naturalHeight,560); wctx.drawImage(img,0,0,work.width,work.height); vctx.drawImage(work,0,0);
+  try{ await loadModels(); }catch(e){ console.error(e); showLoading("",100); $("appErr").textContent=c.loadErr; return; }
+  wctx.drawImage(img,0,0,work.width,work.height); still=infer(); if(!still.lm) $("appErr").textContent=c.noFace; redrawStill(); }
+function stopAll(){ running=false; cancelAnimationFrame(raf); if(video.srcObject){ video.srcObject.getTracks().forEach(t=>t.stop()); video.srcObject=null; }
+  mode=null; still=null; lastM=null; result=null; $("app").style.display="none"; $("hero").style.display="block"; $("appErr").textContent=""; }
+
+// ---------------------------------------------------------------- analysis
+function median(a){ if(!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[(s.length/2)|0]; }
+function sampleMask(mask,m,d,thr,yMax,filter){ const W=work.width,H=work.height, sx=m.mw/W, sy=m.mh/H, out=[];
+  for(let y=0;y<Math.min(H,yMax);y+=2){ const my=Math.min(m.mh-1,(y*sy)|0); for(let x=0;x<W;x+=2){ if(mask[my*m.mw+Math.min(m.mw-1,(x*sx)|0)]<thr) continue; if(filter&&!filter(x,y)) continue; const i=(y*W+x)*4; out.push([d[i],d[i+1],d[i+2]]); } } return out; }
+function robustLab(px,lo=0.2,hi=0.85,gain=[1,1,1]){ if(px.length<30) return null; const labs=px.map(([r,g,b])=>rgb2lab(Math.min(255,r*gain[0]),Math.min(255,g*gain[1]),Math.min(255,b*gain[2])));
+  labs.sort((a,b)=>a[0]-b[0]); const s=labs.slice((labs.length*lo)|0,Math.max(((labs.length*hi)|0),((labs.length*lo)|0)+1));
+  return [median(s.map(v=>v[0])),median(s.map(v=>v[1])),median(s.map(v=>v[2]))]; }
+function patch(d,W,H,x,y,r){ const out=[]; for(let j=-r;j<=r;j++) for(let i=-r;i<=r;i++){ const X=Math.round(x+i),Y=Math.round(y+j); if(X<0||Y<0||X>=W||Y>=H) continue; const k=(Y*W+X)*4; out.push([d[k],d[k+1],d[k+2]]); } return out; }
+function analyzeFrame(m){ const W=work.width,H=work.height, d=wctx.getImageData(0,0,W,H).data, lm=m.lm; if(!lm) return {err:"noFace"};
+  const P=k=>({x:lm[k].x*W,y:lm[k].y*H});
+  // white balance from sclera (whites of the eyes)
+  let scl=[]; const eyes=[[468,33,133],[473,263,362]];
+  for(const [ic,c1,c2] of eyes){ const I=P(ic); const ir=lm[ic+1]?Math.hypot((lm[ic].x-lm[ic+1].x)*W,(lm[ic].y-lm[ic+1].y)*H):2;
+    for(const cc of [c1,c2]){ const C=P(cc); const t=Math.min(0.8,(ir*1.35)/Math.max(1,Math.hypot(C.x-I.x,C.y-I.y))); const t2=(t+1)/2; const x=I.x+(C.x-I.x)*t2, y=I.y+(C.y-I.y)*t2;
+      for(const p of patch(d,W,H,x,y,1)){ const [r,g,b]=p; const mx=Math.max(r,g,b), mn=Math.min(r,g,b); if(mx>110 && (mx-mn)<70) scl.push(p); } } }
+  let gain=[1,1,1], wb=false; if(scl.length>=6){ const avg=[0,1,2].map(k=>scl.reduce((s,p)=>s+p[k],0)/scl.length); const g=(avg[0]+avg[1]+avg[2])/3;
+    gain=avg.map(v=>Math.max(0.86,Math.min(1.16,g/v))); wb=true; }
+  // regions to skip on the face (eyes, brows, lips)
+  const boxes=[[33,133,159,145],[263,362,386,374],[61,291,0,17],[70,107,105,66],[300,336,334,296]].map(ks=>{ const xs=ks.map(k=>P(k).x), ys=ks.map(k=>P(k).y); const pad=W*0.012; return [Math.min(...xs)-pad,Math.min(...ys)-pad*1.6,Math.max(...xs)+pad,Math.max(...ys)+pad*1.6]; });
+  const inBox=(x,y)=>boxes.some(b=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]);
+  const fx=[234,454].map(k=>P(k).x), fy=[10,152].map(k=>P(k).y);
+  const skinPx=sampleMask(m.faceSkin,m,d,0.8,H,(x,y)=>x>fx[0]&&x<fx[1]&&y>fy[0]&&y<fy[1]&&!inBox(x,y));
+  const skin=robustLab(skinPx,0.25,0.85,gain); if(!skin) return {err:"noFace"};
+  const hairPx=m.hair?sampleMask(m.hair,m,d,0.85,H):[]; const hairArea=hairPx.length*4; const faceArea=(fx[1]-fx[0])*(fy[1]-fy[0]);
+  const hair= hairArea>faceArea*0.18 ? robustLab(hairPx,0.1,0.9,gain) : null;
+  // iris color: ring between pupil and limbus
+  let eyePx=[]; for(const ic of [468,473]){ if(!lm[ic+1]) continue; const I=P(ic); const r=Math.hypot((lm[ic].x-lm[ic+1].x)*W,(lm[ic].y-lm[ic+1].y)*H);
+    for(let a=0;a<16;a++){ for(const f of [0.5,0.7]){ const x=I.x+Math.cos(a/16*6.283)*r*f, y=I.y+Math.sin(a/16*6.283)*r*f; const k=(Math.round(y)*W+Math.round(x))*4; if(k<0||k>=d.length) continue; eyePx.push([d[k],d[k+1],d[k+2]]); } } }
+  eyePx=eyePx.filter(([r,g,b])=>{ const l=(r+g+b)/3; return l>22&&l<215; }); const eye=robustLab(eyePx,0.15,0.85,gain);
+  // traits
+  const C=v=>Math.hypot(v[1],v[2]), Hd=v=>Math.atan2(v[2],v[1])*180/Math.PI;
+  const under=Math.max(-1,Math.min(1,(Hd(skin)-55)/9));
+  const depthVal= hair? 0.45*skin[0]+0.55*hair[0] : skin[0]-12;
+  const featL=[hair?hair[0]:null, eye?eye[0]:null].filter(v=>v!=null);
+  const contrast=Math.min(1,Math.max(...featL.map(v=>Math.abs(skin[0]-v)),0)/55);
+  const chroma=Math.min(1,((eye?C(eye):12)+(hair?C(hair):12)+C(skin))/3/30);
+  const clear=0.6*contrast+0.4*chroma;
+  const sc={light:Math.max(0,Math.min(1,(depthVal-52)/18))*(1-contrast*0.7), deep:Math.max(0,Math.min(1,(44-depthVal)/18)),
+    warm:Math.max(0,under), cool:Math.max(0,-under), bright:Math.max(0,Math.min(1,(clear-0.5)/0.3)), soft:Math.max(0,Math.min(1,(0.42-clear)/0.3))};
+  const order=Object.entries(sc).sort((a,b)=>b[1]-a[1]); const dom=order[0][0]; const w=under>=0;
+  const season= dom==="light"?(w?"Light Spring":"Light Summer"): dom==="deep"?(w?"Deep Autumn":"Deep Winter"): dom==="bright"?(w?"Bright Spring":"Bright Winter"):
+    dom==="soft"?(w?"Soft Autumn":"Soft Summer"): dom==="warm"?(clear>0.5?"True Spring":"True Autumn"):(clear>0.5?"True Winter":"True Summer");
+  const confidence=Math.round(Math.max(55,Math.min(96,62+(order[0][1]-order[1][1])*60+(wb?6:0))));
+  const toHex=lab=>{ if(!lab) return null; // Lab -> sRGB for display
+    const fy=(lab[0]+16)/116, fx=fy+lab[1]/500, fz=fy-lab[2]/200; const fi=t=>t**3>0.008856?t**3:(t-16/116)/7.787;
+    const X=fi(fx)*0.95047,Y=fi(fy),Z=fi(fz)*1.08883; let r=X*3.2406-Y*1.5372-Z*0.4986, g=-X*0.9689+Y*1.8758+Z*0.0415, b=X*0.0557-Y*0.2040+Z*1.0570;
+    const gm=c=>255*(c<=0.0031308?12.92*c:1.055*Math.pow(Math.max(0,c),1/2.4)-0.055); return rgb2hex([gm(r),gm(g),gm(b)]); };
+  return {season,confidence,wb,skin,hair,eye,skinHex:toHex(skin),hairHex:toHex(hair),eyeHex:toHex(eye),under,depthVal,contrast,clear}; }
+async function analyze(){ const c=L(); const btn=$("bAnalyze"); $("appErr").textContent="";
+  let m = mode==="photo"? still : lastM; if(!m) return;
+  if(mode==="photo"){ wctx.drawImage(img,0,0,work.width,work.height); }
+  btn.disabled=true; btn.textContent=c.analyzing; await scan(); const r=analyzeFrame(m); btn.disabled=false; btn.textContent=c.analyze;
+  if(r.err){ $("appErr").textContent=c[r.err]; return; } result=r; target=SEASONS[r.season].p[0]; drawResult(); drawSwatches(); redraw();
+  if(window.innerWidth<900) $("result").scrollIntoView({behavior:"smooth",block:"start"}); }
+function scan(){ return new Promise(res=>{ const H=view.height,W=view.width; let y=0; const base=vctx.getImageData(0,0,W,H);
+  const step=()=>{ vctx.putImageData(base,0,0); const g=vctx.createLinearGradient(0,y-40,0,y); g.addColorStop(0,"rgba(45,226,230,0)"); g.addColorStop(1,"rgba(45,226,230,.55)");
+    vctx.fillStyle=g; vctx.fillRect(0,y-40,W,40); vctx.fillStyle="#2de2e6"; vctx.fillRect(0,y,W,2); y+=H/28; if(y<H+10) requestAnimationFrame(step); else { vctx.putImageData(base,0,0); res(); } }; step(); }); }
+
+// ---------------------------------------------------------------- UI
+function level(v,a,b,labels){ return v<a?labels[0]:v>b?labels[2]:labels[1]; }
+function meter(p){ return `<div class="meter"><i style="inset-inline-start:${Math.max(4,Math.min(96,p*100))}%"></i></div>`; }
+function drawResult(){ const c=L(), r=result, S=SEASONS[r.season];
+  const und= r.under>0.25?c.warm: r.under<-0.25?c.cool:c.neutral;
+  const dep=level(r.depthVal,44,60,[c.deep,c.medium,c.light]); const con=level(r.contrast,0.35,0.6,[c.low,c.medium,c.high]); const cla=level(r.clear,0.42,0.6,[c.soft,c.medium,c.clear]);
+  const sw=(hex,label,sub)=>`<div class="m"><i style="background:${hex||"transparent"}${hex?"":";border-style:dashed"}"></i><b>${label}</b><small>${sub}</small></div>`;
+  $("result").innerHTML=`
+   <div class="season" style="background:linear-gradient(135deg,${S.grad[0]},${S.grad[1]});color:${rgb2lab(...hex2rgb(S.grad[0]))[0]>62?"#1b1525":"#fff"}">
+     <div class="conf">${c.confidence.replace("{n}",num(r.confidence))}</div>
+     <div class="fam">${c.family[S.fam]}</div><h3>${lang==="ku"?S.ku:r.season}</h3><p>${lang==="ku"?S.ku_d:S.en_d}</p></div>
+   <div class="panel"><div class="meas">${sw(r.skinHex,c.skin,colorName(r.skinHex))}${sw(r.hairHex,c.hair,r.hairHex?colorName(r.hairHex):c.hidden)}${sw(r.eyeHex,c.eyes,r.eyeHex?colorName(r.eyeHex):"—")}</div>
+     <div class="traits">
+       <div class="tr"><small>${c.undertone}</small><b>${und}</b>${meter((r.under+1)/2)}</div>
+       <div class="tr"><small>${c.depth}</small><b>${dep}</b>${meter(1-Math.max(0,Math.min(1,(r.depthVal-30)/45)))}</div>
+       <div class="tr"><small>${c.contrast}</small><b>${con}</b>${meter(r.contrast)}</div>
+       <div class="tr"><small>${c.clarity}</small><b>${cla}</b>${meter(Math.min(1,r.clear/0.9))}</div></div>
+     <div class="note">${r.wb?c.wbNote:c.wbNo}${r.hair?"":"<br>"+c.hairNote}</div></div>
+   <div class="panel"><h2><span>💖</span><span>${c.best}</span></h2><div class="pal">${S.p.map(h=>`<button style="background:${h}" title="${colorName(h)}" aria-label="${colorName(h)}" data-c="${h}"></button>`).join("")}</div>
+     <div class="row2"><div><small style="color:var(--muted)">${c.neutrals}</small><div class="mini">${S.n.map(h=>`<i style="background:${h}" title="${colorName(h)}"></i>`).join("")}</div></div>
+       <div><small style="color:var(--muted)">${c.avoid}</small><div class="mini avoid">${S.x.map(h=>`<i style="background:${h}" title="${colorName(h)}"></i>`).join("")}</div></div></div>
+     <div class="note">💍 ${c.metal}: <b style="color:var(--ink)">${lang==="ku"?S.metal[1]:S.metal[0]}</b></div></div>`;
+  $("result").querySelectorAll(".pal button").forEach(b=>b.onclick=()=>setColor(b.dataset.c)); }
+function drawSwatches(){ const c=L(); const list=result?SEASONS[result.season].p.concat(SEASONS[result.season].n):DEFAULT_COLORS;
+  $("tColors").textContent=result?c.tColorsSeason:c.tColors; $("tColorsS").textContent=c.tColorsS;
+  $("swatches").innerHTML=list.map(h=>`<button class="${h.toLowerCase()===target.toLowerCase()?"on":""}" style="background:${h}" title="${colorName(h)}" aria-label="${colorName(h)}" data-c="${h}"></button>`).join("");
+  $("swatches").querySelectorAll("button").forEach(b=>b.onclick=()=>setColor(b.dataset.c)); }
+function drawHow(){ $("tHow").textContent=L().tHow; $("how").innerHTML=L().how.map((t,i)=>`<div><b>${num(i+1)}</b><span>${t}</span></div>`).join(""); }
+function setColor(h){ target=h; $("picker").value=h.length===7?h:"#ffffff"; drawSwatches(); redraw(); }
+function compare(){ const c=L(); if(!result){ $("appErr").textContent=c.cmpNeed; return; } const m= mode==="photo"?still:lastM; if(!m) return;
+  if(mode==="photo") wctx.drawImage(img,0,0,work.width,work.height);
+  const S=SEASONS[result.season]; const picks=[[S.p[0],true],[S.p[3],true],[S.x[0],false],[S.x[1],false]];
+  $("sheet").innerHTML=`<h3>${c.cmpT}</h3><div class="cmp" id="cmp"></div><button class="tbtn" style="margin-top:12px;width:100%" id="cmpClose">${c.close}</button>`;
+  const box=$("cmp"); const sv=showVision; showVision=false;
+  for(const [h,good] of picks){ const cv=document.createElement("canvas"); cv.width=work.width; cv.height=work.height; compose(m,h,cv.getContext("2d"),{clean:true});
+    const f=document.createElement("figure"); f.className=good?"good":"bad"; f.appendChild(cv); const cap=document.createElement("figcaption"); cap.textContent=`${good?c.cmpGood:c.cmpBad} · ${colorName(h)}`; f.appendChild(cap); box.appendChild(f); }
+  showVision=sv; $("modal").classList.add("on"); $("cmpClose").onclick=()=>$("modal").classList.remove("on"); }
+function save(){ const a=document.createElement("a"); a.download="reng-look.png"; a.href=view.toDataURL("image/png"); a.click(); }
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoNote").innerHTML=c.demo; $("langBtn").textContent=c.lang; $("sub").textContent=c.sub; $("h1").textContent=c.h1; $("lead").textContent=c.lead;
+  $("tech").innerHTML=c.tech.map(t=>`<span>${t}</span>`).join(""); ["sCam","sCamS","sPhoto","sPhotoS","sSample","sSampleS","privacy","tCustom"].forEach(k=>$(k).textContent=c[k]);
+  $("bAnalyze").textContent=c.analyze; $("bVision").textContent=c.vision; $("bTop").textContent=c.top; $("bCompare").textContent=c.compare; $("bBefore").textContent=c.before; $("bSave").textContent=c.save; $("bBack").textContent=c.back;
+  $("foot").innerHTML=c.foot; drawHow(); if($("app").style.display==="block"){ drawSwatches(); if(result) drawResult(); redraw(); } }
+// events
+$("langBtn").onclick=()=>{ lang=lang==="en"?"ku":"en"; render(); };
+$("startCam").onclick=startCamera;
+$("startPhoto").onclick=()=>$("file").click();
+$("file").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>startImage(rd.result); rd.readAsDataURL(f); e.target.value=""; };
+$("startSample").onclick=()=>startImage("sample.jpg");
+$("bAnalyze").onclick=analyze; $("bCompare").onclick=compare; $("bSave").onclick=save; $("bBack").onclick=stopAll;
+$("bVision").onclick=()=>{ showVision=!showVision; $("bVision").classList.toggle("on",showVision); redraw(); if(mode==="photo") redrawStill(); };
+$("bTop").onclick=()=>{ topOnly=!topOnly; $("bTop").classList.toggle("on",topOnly); redrawStill(); };
+const hold=v=>{ before=v; redrawStill(); };
+$("bBefore").addEventListener("pointerdown",()=>hold(true)); ["pointerup","pointerleave"].forEach(ev=>$("bBefore").addEventListener(ev,()=>hold(false)));
+$("picker").oninput=e=>setColor(e.target.value);
+$("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); };
+render();
+window.__reng={get result(){return result;},analyze,setColor,get still(){return still;}};
+</script>
+</body>
+</html>
