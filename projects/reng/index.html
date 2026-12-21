@@ -275,6 +275,8 @@ function colorName(hex){ const [r,g,b]=hex2rgb(hex), [h,s,l]=rgb2hsl(r,g,b); let
   else if(h<265){en="Indigo";ku="نیلی";} else if(h<290){en="Purple";ku="مۆر";} else if(h<320){en="Magenta";ku="ئەرخەوانی";} else {en="Pink";ku="پەمەیی";}
   if(mod){ if(l>0.78){en="Light "+en.toLowerCase();ku=ku+(ku.endsWith("ی")?" ":"ی ")+"کاڵ";} else if(l<0.3){en="Deep "+en.toLowerCase();ku=ku+(ku.endsWith("ی")?" ":"ی ")+"تۆخ";} }
   return lang==="ku"?ku:en.charAt(0).toUpperCase()+en.slice(1); }
+function skinName(lab,under){ const L0=lab[0]; const d= L0>76?["Fair","ڕووناک"]: L0>66?["Light","کاڵ"]: L0>55?["Medium","گەنمڕەنگ"]: L0>44?["Tan","ئەسمەر"]:["Deep","تۆخ"];
+  const u= under>0.25?["warm","گەرم"]: under<-0.25?["cool","سارد"]:["neutral","مامناوەند"]; return lang==="ku"?`${d[1]}، ${u[1]}`:`${d[0]}, ${u[0]}`; }
 function matchScore(hex){ if(!result) return null; const S=SEASONS[result.season], lab=rgb2lab(...hex2rgb(hex));
   const dBest=Math.min(...S.p.concat(S.n).map(c=>dE(lab,rgb2lab(...hex2rgb(c))))), dBad=Math.min(...S.x.map(c=>dE(lab,rgb2lab(...hex2rgb(c)))));
   let sc=100-dBest*1.25; if(dBad<dBest) sc-= (dBest-dBad)*0.8; return Math.max(12,Math.min(99,Math.round(sc))); }
@@ -429,7 +431,7 @@ function drawResult(){ const c=L(), r=result, S=SEASONS[r.season];
    <div class="season" style="background:linear-gradient(135deg,${S.grad[0]},${S.grad[1]});color:${rgb2lab(...hex2rgb(S.grad[0]))[0]>62?"#1b1525":"#fff"}">
      <div class="conf">${c.confidence.replace("{n}",num(r.confidence))}</div>
      <div class="fam">${c.family[S.fam]}</div><h3>${lang==="ku"?S.ku:r.season}</h3><p>${lang==="ku"?S.ku_d:S.en_d}</p></div>
-   <div class="panel"><div class="meas">${sw(r.skinHex,c.skin,colorName(r.skinHex))}${sw(r.hairHex,c.hair,r.hairHex?colorName(r.hairHex):c.hidden)}${sw(r.eyeHex,c.eyes,r.eyeHex?colorName(r.eyeHex):"—")}</div>
+   <div class="panel"><div class="meas">${sw(r.skinHex,c.skin,skinName(r.skin,r.under))}${sw(r.hairHex,c.hair,r.hairHex?colorName(r.hairHex):c.hidden)}${sw(r.eyeHex,c.eyes,r.eyeHex?colorName(r.eyeHex):"—")}</div>
      <div class="traits">
        <div class="tr"><small>${c.undertone}</small><b>${und}</b>${meter((r.under+1)/2)}</div>
        <div class="tr"><small>${c.depth}</small><b>${dep}</b>${meter(1-Math.max(0,Math.min(1,(r.depthVal-30)/45)))}</div>
