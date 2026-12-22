@@ -1,0 +1,37 @@
+[
+ {
+  "f": "samples/Te-me_189.jpg",
+  "truth": "meningioma",
+  "ref": 0.0
+ },
+ {
+  "f": "samples/Te-me_41.jpg",
+  "truth": "meningioma",
+  "ref": 0.0009
+ },
+ {
+  "f": "samples/Te-me_82.jpg",
+  "truth": "meningioma",
+  "ref": 0.0559
+ },
+ {
+  "f": "samples/Te-aug-me_41.jpg",
+  "truth": "meningioma",
+  "ref": 0.5474
+ },
+ {
+  "f": "samples/Te-no_115.jpg",
+  "truth": "no tumor",
+  "ref": 0.9995
+ },
+ {
+  "f": "samples/Te-no_135.jpg",
+  "truth": "no tumor",
+  "ref": 0.9999
+ },
+ {
+  "f": "samples/Te-no_287.jpg",
+  "truth": "no tumor",
+  "ref": 1.0
+ }
+]

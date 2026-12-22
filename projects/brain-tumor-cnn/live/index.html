@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain MRI CNN · live demo | Naz Diyari</title>
+<style>
+  :root{--bg:#0d1220;--card:#151c30;--line:#263154;--ink:#eef2ff;--muted:#97a3c7;--a:#ff5fa2;--b:#7c6cff;--ok:#33c48d;--bad:#ff7a59}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(1100px 600px at 80% -10%,#2b1f58,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{margin:0;font-size:1.45rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .warn{margin-top:12px;background:rgba(255,122,89,.1);border:1px solid rgba(255,122,89,.35);color:#ffc7b8;border-radius:14px;padding:10px 12px;font-size:.86rem}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px} .stat b{display:block;font-size:1.15rem} .stat small{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted)}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .thumbs button{border:2px solid transparent;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;background:#000;aspect-ratio:1}
+  .thumbs button.on{border-color:var(--a)} .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  .up{display:block;margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:var(--muted);font-weight:700}
+  .stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  #heat{opacity:.55;mix-blend-mode:screen;transition:opacity .3s}
+  .verdict{margin-top:12px;font-size:1.2rem;font-weight:800}
+  .meter{height:12px;border-radius:99px;background:#222a47;overflow:hidden;margin-top:8px} .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
+  .truth{margin-top:8px;font-size:.9rem;color:var(--muted)} .truth b.ok{color:var(--ok)} .truth b.bad{color:var(--bad)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+  .tg{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700} .tg.on{background:var(--b);border-color:var(--b)}
+  .note{color:var(--muted);font-size:.84rem}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  .load{color:var(--muted);font-size:.9rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="warn" id="warn"></div>
+  <div class="stats" id="stats"></div>
+  <div class="grid">
+    <div class="card">
+      <h2 id="pickT"></h2>
+      <div class="thumbs" id="thumbs"></div>
+      <label class="up"><span id="upT"></span><input type="file" accept="image/*" hidden onchange="upload(this)"></label>
+      <div class="note" id="upNote" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="stage"><canvas id="img" width="300" height="300"></canvas><canvas id="heat" width="300" height="300"></canvas></div>
+      <div class="row"><button class="tg on" id="camBtn" onclick="toggleCam()"></button><span class="note" id="camNote"></span></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="meter"><i id="meter" style="width:0"></i></div>
+      <div class="truth" id="truth"></div>
+      <div class="load" id="load"></div>
+    </div>
+  </div>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script>
+const T={
+ en:{lang:"کوردی",h1:"🧠 Brain MRI classifier, running live",sub:"My CNN (5 conv blocks, 2 million weights) looks at a brain MRI and says meningioma or no tumor. It runs in your browser with TensorFlow.js.",
+  warn:"⚠️ A school deep-learning project, not a medical tool. It must never be used to diagnose anyone. Uploaded images stay on your device.",
+  stats:[["94.75%","test accuracy"],["100%","of no-tumor scans found"],["90%","of meningioma scans found"],["800","test scans"]],
+  pickT:"Pick a test scan (the model never saw these while training)",up:"📤 Or upload a brain MRI image",upNote:"It only knows these two classes, so other images give meaningless answers.",
+  cam:"🔥 Where it looked",camNote:"Grad-CAM heatmap: the brighter, the more that area pushed the decision.",
+  loading:"Loading the CNN (4 MB)…",thinking:"Thinking…",men:"Meningioma",none:"No tumor",conf:"{p}% confident",truth:"Real label: {t}",right:"✅ correct",wrong:"❌ wrong, a real mistake my model makes on this scan",yours:"Your image",
+  howT:"How it works",how:["The scan is resized to 150×150 pixels and scaled to 0–1, exactly like in training.","5 blocks of Conv 3×3 → ReLU → BatchNorm → MaxPool turn it from 150×150×3 into 4×4×256 features (32, 64, 128, 256, 256 filters).","Dense layers (256 → 64) with dropout during training, then one sigmoid neuron: above 0.5 means no tumor, below means meningioma.","Grad-CAM takes the gradient of that decision with respect to the last conv features and shows which places mattered most.","I trained it in Keras on 3,400 scans and exported the weights (half precision) to run here."],
+  foot:'Built and trained by <a href="../../../">Naz Diyari</a> · Keras → TensorFlow.js'},
+ ku:{lang:"English",h1:"🧠 پۆلێنکەری MRIی مێشک، ڕاستەوخۆ",sub:"CNNەکەم (٥ بلۆکی conv، ٢ ملیۆن کێش) سەیری وێنەی MRIی مێشک دەکات و دەڵێت مێنینجیۆما یان بێ تومۆر. بە TensorFlow.js لە وێبگەڕەکەتدا کار دەکات.",
+  warn:"⚠️ پڕۆژەیەکی خوێندنی فێربوونی قووڵە، ئامرازێکی پزیشکی نییە. هەرگیز نابێت بۆ دەستنیشانکردنی نەخۆشی کەس بەکاربێت. وێنە بارکراوەکان لەسەر ئامێرەکەت دەمێننەوە.",
+  stats:[["٩٤٫٧٥%","وردی تاقیکردنەوە"],["١٠٠%","ی وێنە بێ تومۆرەکان دۆزرانەوە"],["٩٠%","ی وێنە مێنینجیۆماکان دۆزرانەوە"],["٨٠٠","وێنەی تاقیکردنەوە"]],
+  pickT:"وێنەیەکی تاقیکردنەوە هەڵبژێرە (مۆدێلەکە لە کاتی ڕاهێناندا ئەمانەی نەبینیوە)",up:"📤 یان وێنەیەکی MRIی مێشک باربکە",upNote:"تەنها ئەم دوو پۆلە دەناسێت، بۆیە وێنەی تر وەڵامی بێمانا دەدەن.",
+  cam:"🔥 سەیری کوێی کرد",camNote:"نەخشەی گەرمی Grad-CAM: ڕووناکتر واتە ئەو شوێنە زیاتر کاری کردە سەر بڕیارەکە.",
+  loading:"بارکردنی CNN (٤ MB)…",thinking:"بیردەکاتەوە…",men:"مێنینجیۆما",none:"بێ تومۆر",conf:"{p}% دڵنیا",truth:"ناونیشانی ڕاستەقینە: {t}",right:"✅ ڕاستە",wrong:"❌ هەڵەیە، هەڵەیەکی ڕاستەقینەی مۆدێلەکەمە لەسەر ئەم وێنەیە",yours:"وێنەکەی تۆ",
+  howT:"چۆن کار دەکات",how:["وێنەکە دەکرێتە ١٥٠×١٥٠ پیکسڵ و بۆ ٠–١ دەگۆڕدرێت، ڕێک وەک ڕاهێنان.","٥ بلۆکی Conv 3×3 ← ReLU ← BatchNorm ← MaxPool لە ١٥٠×١٥٠×٣ەوە دەیکەنە ٤×٤×٢٥٦ تایبەتمەندی (٣٢، ٦٤، ١٢٨، ٢٥٦، ٢٥٦ فلتەر).","چینە Denseەکان (٢٥٦ ← ٦٤) لەگەڵ dropout لە کاتی ڕاهێناندا، پاشان یەک دەماری sigmoid: سەرووی ٠٫٥ واتە بێ تومۆر، خوارووی واتە مێنینجیۆما.","Grad-CAM گرادیێنتی ئەو بڕیارە بەرامبەر دوایین تایبەتمەندییەکانی conv وەردەگرێت و نیشان دەدات کام شوێن گرنگتر بوو.","بە Keras لەسەر ٣٬٤٠٠ وێنە ڕاهێنام و کێشەکانم (نیو-وردی) گواستەوە بۆ ئێرە."],
+  foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · Keras ← TensorFlow.js'}
+};
+let lang="en", samples=[], cur=null, showCam=true, last=null;
+const $=id=>document.getElementById(id), L=()=>T[lang]; const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"):String(s);
+
+// ------------------------------------------------ the CNN, rebuilt layer by layer with my trained weights
+let feat=null, head=null;
+async function loadModel(){
+  const [man,buf]=await Promise.all([fetch("weights.json").then(r=>r.json()),fetch("weights.f16.bin").then(r=>r.arrayBuffer())]);
+  const h=new Uint16Array(buf), f=new Float32Array(h.length);
+  for(let i=0;i<h.length;i++){ const x=h[i], s=x>>15?-1:1, e=(x>>10)&31, m=x&1023; f[i]= e===0? s*m*5.960464477539063e-8 : e===31? (m?NaN:s*Infinity) : s*Math.pow(2,e-15)*(1+m/1024); }
+  let o=0; const W=man.map(w=>{ const n=w.shape.reduce((a,b)=>a*b,1); const t=tf.tensor(f.subarray(o,o+n),w.shape); o+=n; return t; });
+  // features: 4 full conv blocks + the 5th conv block up to BatchNorm (the layer Grad-CAM looks at)
+  feat=tf.sequential(); const filters=[32,64,128,256,256];
+  filters.forEach((n,i)=>{ feat.add(tf.layers.conv2d(i===0?{inputShape:[150,150,3],filters:n,kernelSize:3,padding:"same",activation:"relu"}:{filters:n,kernelSize:3,padding:"same",activation:"relu"}));
+    feat.add(tf.layers.batchNormalization({epsilon:1e-3})); if(i<4) feat.add(tf.layers.maxPooling2d({poolSize:2})); });
+  head=tf.sequential(); head.add(tf.layers.maxPooling2d({inputShape:[9,9,256],poolSize:2})); head.add(tf.layers.flatten());
+  head.add(tf.layers.dense({units:256,activation:"relu"})); head.add(tf.layers.dense({units:64,activation:"relu"})); head.add(tf.layers.dense({units:1}));
+  feat.setWeights(W.slice(0,30)); head.setWeights(W.slice(30)); }
+
+function analyze(imgEl){ return tf.tidy(()=>{
+  const x=tf.browser.fromPixels(imgEl).resizeBilinear([150,150]).toFloat().div(255).expandDims(0);
+  const A=feat.predict(x); const logit=head.predict(A).dataSync()[0]; const p=1/(1+Math.exp(-logit));
+  // Grad-CAM for the class it chose
+  const sign= p>0.5? 1 : -1; const g=tf.grad(a=>head.apply(a).mul(sign).sum())(A);
+  const w=g.mean([1,2]); let cam=A.mul(w.reshape([1,1,1,256])).sum(-1).relu().squeeze(); const mx=cam.max(); cam=cam.div(mx.add(1e-8));
+  return {p, cam:cam.arraySync()}; }); }
+
+function drawImg(imgEl){ const c=$("img").getContext("2d"); c.fillStyle="#000"; c.fillRect(0,0,300,300); const s=Math.min(300/imgEl.naturalWidth,300/imgEl.naturalHeight)*1; const w=imgEl.naturalWidth*s,h=imgEl.naturalHeight*s; c.drawImage(imgEl,0,0,300,300); }
+function drawCam(cam){ const c=$("heat").getContext("2d"); c.clearRect(0,0,300,300); if(!cam||!showCam) return;
+  const n=cam.length, s=document.createElement("canvas"); s.width=s.height=n; const sc=s.getContext("2d"), im=sc.createImageData(n,n);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=cam[y][x], i=(y*n+x)*4; im.data[i]=255; im.data[i+1]=Math.round(60+180*v*v); im.data[i+2]=Math.round(40*(1-v)); im.data[i+3]=Math.round(255*Math.min(1,v*1.2)); }
+  sc.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.filter="blur(6px)"; c.drawImage(s,0,0,300,300); c.filter="none"; }
+
+async function run(src, truth, idx){ const c=L(); cur=idx; drawThumbs(); $("verdict").textContent=c.thinking; $("truth").textContent="";
+  const img=new Image(); img.src=src; await img.decode(); drawImg(img); if(!feat) await ready;
+  const r=analyze(img); last={...r,truth}; show(); }
+function show(){ const c=L(); if(!last) return; const p=last.p, pred=p>0.5?"none":"men", conf=Math.round((p>0.5?p:1-p)*100);
+  $("verdict").textContent=`${pred==="men"?"🔴":"🟢"} ${c[pred]} · ${c.conf.replace("{p}",num(conf))}`; $("meter").style.width=conf+"%";
+  if(last.truth){ const t=last.truth==="meningioma"?"men":"none"; $("truth").innerHTML=`${c.truth.replace("{t}",c[t])} · <b class="${t===pred?"ok":"bad"}">${t===pred?c.right:c.wrong}</b>`; }
+  else $("truth").textContent=c.yours; drawCam(last.cam); }
+function upload(inp){ const f=inp.files&&inp.files[0]; if(!f) return; run(URL.createObjectURL(f),null,-1); }
+function toggleCam(){ showCam=!showCam; $("camBtn").classList.toggle("on",showCam); if(last) drawCam(last.cam); }
+function drawThumbs(){ $("thumbs").innerHTML=samples.map((s,i)=>`<button class="${i===cur?"on":""}" onclick="run('${s.f}','${s.truth}',${i})"><img src="${s.f}" alt=""></button>`).join(""); }
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","warn","pickT","upNote","camNote","howT"]) $(k).textContent=c[k]; $("langBtn").textContent=c.lang; $("upT").textContent=c.up; $("camBtn").textContent=c.cam;
+  $("stats").innerHTML=c.stats.map(([v,k])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join(""); $("howL").innerHTML=c.how.map(x=>`<li>${x}</li>`).join(""); $("foot").innerHTML=c.foot;
+  $("load").textContent=feat?"":c.loading; show(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+const ready=loadModel().then(()=>{ $("load").textContent=""; });
+fetch("samples/samples.json").then(r=>r.json()).then(s=>{ samples=s; drawThumbs(); run(s[0].f,s[0].truth,0); });
+window.__bt={get last(){return last;}, run, get samples(){return samples;}};
+</script>
+</body>
+</html>

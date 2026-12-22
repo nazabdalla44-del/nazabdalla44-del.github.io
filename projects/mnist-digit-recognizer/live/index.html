@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw a digit · Neural network live | Naz Diyari</title>
+<style>
+  :root{--bg:#0f1020;--card:#181a33;--line:#2a2d52;--ink:#eef0ff;--muted:#9aa0d0;--a:#ff5fa2;--b:#7c6cff;--c:#3ad1c2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(1200px 600px at 20% -10%,#2a1f55,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{margin:0;font-size:1.5rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted);font-weight:700}
+  #pad{width:100%;aspect-ratio:1;border-radius:16px;background:#000;touch-action:none;cursor:crosshair;display:block;border:2px solid var(--line)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  button.b{border:none;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+  button.g{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:700}
+  .big{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+  .big .d{font-size:4.2rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--a),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:1.2em;text-align:center}
+  .big .t{color:var(--muted);font-size:.92rem} .big .t b{color:var(--ink);font-size:1.1rem}
+  #net{width:100%;height:auto;display:block;background:#11122a;border-radius:16px}
+  .bars{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px;align-items:end;height:110px}
+  .bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.78rem;color:var(--muted)}
+  .bar i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:#2b2f5e;transition:height .15s}
+  .bar.top i{background:linear-gradient(180deg,var(--a),var(--b))} .bar.top{color:var(--ink);font-weight:800}
+  .see{display:flex;gap:12px;align-items:center;margin-top:12px}
+  #small{width:84px;height:84px;image-rendering:pixelated;border-radius:10px;border:1px solid var(--line);background:#000}
+  .note{color:var(--muted);font-size:.84rem}
+  .how{margin-top:16px} .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="grid">
+    <div class="card">
+      <h2 id="drawT"></h2>
+      <canvas id="pad" width="280" height="280"></canvas>
+      <div class="row"><button class="b" id="clearBtn" onclick="clearPad()"></button><button class="g" id="demoBtn" onclick="demoDraw()"></button></div>
+      <div class="see"><canvas id="small" width="28" height="28"></canvas><div class="note" id="seeT"></div></div>
+    </div>
+    <div class="card">
+      <div class="big"><div class="d" id="guess">?</div><div class="t" id="guessT"></div></div>
+      <canvas id="net" width="900" height="420"></canvas>
+      <div class="bars" id="bars"></div>
+    </div>
+  </div>
+  <div class="card how"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const T={
+ en:{lang:"کوردی",h1:"✍️ Draw a digit, watch the neural network think",sub:"My MNIST model running live in your browser: 784 inputs → 128 hidden neurons → 10 outputs. No server.",
+  drawT:"Draw one digit (0–9) here",clear:"🧽 Clear",demo:"✨ Draw one for me",see:"This is what the network sees: your drawing cropped, shrunk to 28×28 pixels and centered, the same way the training images were.",
+  waiting:"Draw something…",sure:"I'm <b>{p}%</b> sure it's a <b>{d}</b>",unsure:"Hmm, maybe a <b>{d}</b>? Only {p}% sure. Try drawing it bigger and clearer.",loading:"Loading the network…",
+  howT:"How it works",how:["Your drawing is cropped to the ink, scaled so its longest side is 20 px, placed in a 28×28 square and centered by its center of mass (same steps as my Python preprocessing).","The 784 pixels go into a dense layer of 128 neurons with ReLU. The glowing dots are the neurons that fire for your drawing.","The output layer gives 10 scores, and softmax turns them into the probabilities in the bars.","The lines show which hidden neurons pushed the winning digit up the most."],
+  foot:'Trained by <a href="../../../">Naz Diyari</a> in Keras on MNIST (60,000 handwritten digits) · weights exported to run in plain JavaScript'},
+ ku:{lang:"English",h1:"✍️ ژمارەیەک بکێشە، سەیری بیرکردنەوەی تۆڕی دەماری بکە",sub:"مۆدێلی MNISTی من ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکات: ٧٨٤ تێچوو ← ١٢٨ دەماری شاراوە ← ١٠ دەرچوو. بێ سێرڤەر.",
+  drawT:"یەک ژمارە (٠–٩) لێرە بکێشە",clear:"🧽 پاککردنەوە",demo:"✨ یەکێکم بۆ بکێشە",see:"ئەمە ئەوەیە کە تۆڕەکە دەیبینێت: وێنەکەت بڕاوە، بچووک کراوەتەوە بۆ ٢٨×٢٨ پیکسڵ و خراوەتە ناوەڕاست، هەروەک وێنەکانی ڕاهێنان.",
+  waiting:"شتێک بکێشە…",sure:"<b>{p}%</b> دڵنیام کە <b>{d}</b>ە",unsure:"همم، لەوانەیە <b>{d}</b> بێت؟ تەنها {p}% دڵنیام. گەورەتر و ڕوونتر بیکێشە.",loading:"بارکردنی تۆڕەکە…",
+  howT:"چۆن کار دەکات",how:["وێنەکەت بە دەوری مەرەکەبەکە دەبڕدرێت، گەورەترین لای دەکرێتە ٢٠ پیکسڵ، دەخرێتە چوارگۆشەیەکی ٢٨×٢٨ و بە ناوەندی بارستاییەکەی دەخرێتە ناوەڕاست (هەمان هەنگاوەکانی کۆدی پایثۆنەکەم).","٧٨٤ پیکسڵەکە دەچنە ناو چینێکی ١٢٨ دەماری بە ReLU. خاڵە درەوشاوەکان ئەو دەمارانەن کە بۆ وێنەکەت چالاک دەبن.","چینی دەرچوو ١٠ نمرە دەدات و softmax دەیانکاتە ئەو ئەگەرانەی لە ستوونەکاندان.","هێڵەکان نیشان دەدەن کام دەمارە شاراوانە زیاتر ژمارە براوەکەیان بەرز کردەوە."],
+  foot:'ڕاهێنراوە لەلایەن <a href="../../../">ناز دیاری</a> بە Keras لەسەر MNIST (٦٠٬٠٠٠ ژمارەی دەستنووس) · کێشەکان گوازراونەتەوە بۆ JavaScript'}
+};
+let lang="en"; const $=id=>document.getElementById(id), L=()=>T[lang];
+const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>lang==="ku"?ku(s):String(s);
+
+// ---------------- the network: weights exported from my Keras model (float32)
+let W1,b1,W2,b2;
+fetch("weights.bin").then(r=>r.arrayBuffer()).then(buf=>{ const f=new Float32Array(buf); let o=0;
+  W1=f.subarray(o,o+=784*128); b1=f.subarray(o,o+=128); W2=f.subarray(o,o+=128*10); b2=f.subarray(o,o+=10); predict(); });
+function forward(x){ const h=new Float32Array(128);
+  for(let j=0;j<128;j++){ let s=b1[j]; for(let i=0;i<784;i++){ const v=x[i]; if(v) s+=v*W1[i*128+j]; } h[j]=s>0?s:0; }
+  const z=new Float32Array(10); for(let k=0;k<10;k++){ let s=b2[k]; for(let j=0;j<128;j++) s+=h[j]*W2[j*10+k]; z[k]=s; }
+  const m=Math.max(...z); let sum=0; const p=z.map(v=>{ const e=Math.exp(v-m); sum+=e; return e; }).map(v=>v/sum); return {h,p}; }
+
+// ---------------- drawing pad
+const pad=$("pad"), pc=pad.getContext("2d"); let drawing=false, last=null, dirty=false;
+function clearPad(){ pc.fillStyle="#000"; pc.fillRect(0,0,280,280); dirty=true; }
+function pos(e){ const r=pad.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*280/r.width,(t.clientY-r.top)*280/r.height]; }
+function stroke(a,b){ pc.strokeStyle="#fff"; pc.lineWidth=20; pc.lineCap="round"; pc.lineJoin="round"; pc.beginPath(); pc.moveTo(a[0],a[1]); pc.lineTo(b[0],b[1]); pc.stroke(); dirty=true; }
+pad.addEventListener("pointerdown",e=>{ drawing=true; last=pos(e); stroke(last,[last[0]+.1,last[1]]); pad.setPointerCapture(e.pointerId); });
+pad.addEventListener("pointermove",e=>{ if(!drawing) return; const p=pos(e); stroke(last,p); last=p; });
+addEventListener("pointerup",()=>{ drawing=false; });
+setInterval(()=>{ if(dirty){ dirty=false; predict(); } },90);
+
+// ---------------- preprocessing: same steps as preprocessing.py
+const small=$("small"), sc=small.getContext("2d"), tmp=document.createElement("canvas"); tmp.width=tmp.height=28; const tc=tmp.getContext("2d");
+function prepare(){ const d=pc.getImageData(0,0,280,280).data; let x0=280,y0=280,x1=-1,y1=-1;
+  for(let y=0;y<280;y++) for(let x=0;x<280;x++) if(d[(y*280+x)*4]>30){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return null; const w=x1-x0+1, h=y1-y0+1, s=20/Math.max(w,h), nw=Math.max(1,Math.round(w*s)), nh=Math.max(1,Math.round(h*s));
+  tc.fillStyle="#000"; tc.fillRect(0,0,28,28); tc.imageSmoothingEnabled=true; tc.imageSmoothingQuality="high"; tc.drawImage(pad,x0,y0,w,h,(28-nw)>>1,(28-nh)>>1,nw,nh);
+  let g=tc.getImageData(0,0,28,28).data, m=0, cx=0, cy=0; for(let i=0;i<784;i++){ const v=g[i*4]; m+=v; cx+=v*(i%28); cy+=v*((i/28)|0); }
+  cx/=m; cy/=m; sc.fillStyle="#000"; sc.fillRect(0,0,28,28); sc.imageSmoothingEnabled=true; sc.drawImage(tmp,14-cx,14-cy);  // center of mass to the middle
+  g=sc.getImageData(0,0,28,28).data; const x=new Float32Array(784); for(let i=0;i<784;i++) x[i]=g[i*4]/255; return x; }
+
+// ---------------- visualization
+const net=$("net"), nc=net.getContext("2d"); let state=null;
+function predict(){ if(!W1) return; const x=prepare(); if(!x){ state=null; sc.fillStyle="#000"; sc.fillRect(0,0,28,28); show(); return; } state={x,...forward(x)}; show(); }
+function show(){ const c=L();
+  $("bars").innerHTML=[...Array(10).keys()].map(k=>{ const p=state?state.p[k]:0, top=state&&state.p[k]===Math.max(...state.p); return `<div class="bar${top?" top":""}"><span>${num(Math.round(p*100))}%</span><i style="height:${Math.max(3,p*80)}px"></i><span>${num(k)}</span></div>`; }).join("");
+  if(!state){ $("guess").textContent="?"; $("guessT").innerHTML=W1?c.waiting:c.loading; drawNet(); return; }
+  const best=state.p.indexOf(Math.max(...state.p)), pr=Math.round(state.p[best]*100);
+  $("guess").textContent=lang==="ku"?`${ku(best)}`:`${best}`; $("guessT").innerHTML=(pr>=70?c.sure:c.unsure).replace("{p}",num(pr)).replace("{d}",num(best)); drawNet(best); }
+function drawNet(best){ const Wc=net.width,Hc=net.height; nc.clearRect(0,0,Wc,Hc);
+  // input image (28x28) on the left
+  const s=9, ox=24, oy=(Hc-28*s)/2; for(let i=0;i<784;i++){ const v=state?state.x[i]:0; nc.fillStyle=`rgba(${120+135*v|0},${120+80*v|0},255,${0.08+v*0.92})`; nc.fillRect(ox+(i%28)*s,oy+((i/28)|0)*s,s-1,s-1); }
+  // hidden layer: 128 neurons in 4 columns
+  const hx=[420,450,480,510], hy=j=>22+((j>>2)*12); const hmax=state?Math.max(1e-6,...state.h):1;
+  // output layer
+  const oxo=800, oyo=k=>30+k*38;
+  if(state&&best!==undefined){ const contrib=[...Array(128).keys()].map(j=>[j,state.h[j]*W2[j*10+best]]).sort((a,b)=>b[1]-a[1]).slice(0,14);
+    const cmax=contrib[0][1]||1; for(const [j,v] of contrib){ if(v<=0) continue; nc.strokeStyle=`rgba(255,95,162,${0.15+0.7*v/cmax})`; nc.lineWidth=1+3*v/cmax; nc.beginPath(); nc.moveTo(hx[j&3]+5,hy(j)); nc.lineTo(oxo-14,oyo(best)); nc.stroke(); } }
+  for(let j=0;j<128;j++){ const a=state?state.h[j]/hmax:0; nc.beginPath(); nc.arc(hx[j&3],hy(j),4.2,0,7); nc.fillStyle=a>0.02?`rgba(58,209,194,${0.25+0.75*a})`:"#262a52"; nc.fill(); }
+  nc.font="bold 18px Segoe UI, sans-serif"; nc.textAlign="center"; nc.textBaseline="middle";
+  for(let k=0;k<10;k++){ const p=state?state.p[k]:0; nc.beginPath(); nc.arc(oxo,oyo(k),13,0,7); nc.fillStyle=k===best?"#ff5fa2":`rgba(124,108,255,${0.18+0.82*p})`; nc.fill(); nc.fillStyle="#fff"; nc.fillText(num(k),oxo+34,oyo(k)); }
+  nc.fillStyle="#9aa0d0"; nc.font="13px Segoe UI, sans-serif"; nc.fillText("784",ox+126,oy-12); nc.fillText("128",465,10); nc.fillText("10",oxo,10); }
+
+// ---------------- demo: draw a digit stroke by stroke
+const DEMOS={2:[[[70,90],[110,55],[170,55],[200,95],[185,140],[90,220],[210,222]]],3:[[[80,70],[140,50],[195,80],[170,130],[120,140],[180,150],[200,195],[140,230],[80,210]]],7:[[[70,60],[210,60],[150,150],[120,230]]],0:[[[140,45],[85,90],[75,160],[110,225],[170,225],[205,160],[195,90],[140,45]]],4:[[[150,50],[70,170],[215,170]],[[175,90],[175,235]]]};
+async function demoDraw(){ clearPad(); const keys=Object.keys(DEMOS), d=DEMOS[keys[Math.floor(Math.random()*keys.length)]];
+  for(const line of d){ for(let i=1;i<line.length;i++){ const a=line[i-1], b=line[i]; for(let t=0;t<1;t+=0.12){ stroke([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],[a[0]+(b[0]-a[0])*(t+0.12),a[1]+(b[1]-a[1])*(t+0.12)]); await new Promise(r=>setTimeout(r,16)); } } } }
+
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","drawT","howT"]) $(k).textContent=c[k]; $("langBtn").textContent=c.lang; $("clearBtn").textContent=c.clear; $("demoBtn").textContent=c.demo; $("seeT").textContent=c.see;
+  $("howL").innerHTML=c.how.map(x=>`<li>${x}</li>`).join(""); $("foot").innerHTML=c.foot; show(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+clearPad(); render();
+window.__mnist={forward,prepare,get state(){return state;}};
+</script>
+</body>
+</html>
