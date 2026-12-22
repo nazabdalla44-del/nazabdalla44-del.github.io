@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mez · Restaurant dashboard</title>
+<style>
+  :root{--bg:#f7f4ef;--card:#fff;--ink:#1f2a24;--muted:#7b857f;--g:#1f6f54;--g2:#2f9a76;--gold:#c79a3b;--pink:#e0438c;--red:#c8463d;--soft:#eef5f1;--line:#e3e7e2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  .demo{background:var(--ink);color:#e7f2ec;text-align:center;font-size:.82rem;padding:8px 14px}
+  header{background:linear-gradient(135deg,#173f31,var(--g));color:#fff;padding:18px 16px 22px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header h1{margin:0;font-size:1.35rem} header p{margin:2px 0 0;opacity:.85;font-size:.88rem}
+  .lang{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  .stat{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px} .stat b{display:block;font-size:1.5rem} .stat small{opacity:.85;font-size:.76rem}
+  .tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto}
+  .tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:1.05rem}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:7px 11px;cursor:pointer;font-size:.84rem}
+  .chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+  .scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+  .bk{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+  .bk:first-of-type{border-top:none}
+  .bk .t{font-weight:800;font-size:1.05rem;color:var(--g)}
+  .bk .who b{display:block} .bk .who small{color:var(--muted);font-size:.8rem}
+  .bk.arrived{opacity:.6} .bk.cancelled{opacity:.4;text-decoration:line-through}
+  .pill{display:inline-block;font-size:.7rem;border-radius:99px;padding:2px 8px;margin-inline-start:6px;background:var(--soft);color:var(--g);text-decoration:none}
+  .pill.c{background:#fbe9e7;color:var(--red)} .pill.a{background:#fff4dc;color:#9a6c10}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;cursor:pointer;font-size:.8rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+  .mini.wa{background:#25a35a;color:#fff;border-color:#25a35a}
+  .mini.danger{color:var(--red)}
+  .empty{color:var(--muted);text-align:center;padding:18px 6px}
+  .plan{background:#fbfaf7;border:1px solid var(--line);border-radius:18px;padding:6px;margin-top:10px}
+  .plan svg{width:100%;height:auto;display:block}
+  .tbl{cursor:pointer}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+  .note{font-size:.82rem;color:var(--muted);margin-top:8px}
+  label{display:block;font-size:.85rem;font-weight:700;margin:10px 0 4px}
+  input[type=text],input[type=tel]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:1rem;font-family:inherit}
+  .btn{border:none;border-radius:14px;padding:12px 16px;background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;font-weight:800;cursor:pointer;font-size:.95rem}
+  .ghost{border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 14px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .ph{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fbfaf7}
+  .ph .img{aspect-ratio:12/5;background:#e9ece8 center/cover;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.6rem}
+  .ph .b{padding:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.84rem}
+  .switch{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.9rem}
+  .switch input{width:20px;height:20px}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;font-size:.9rem;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+  .toast.on{opacity:1}
+  .modal{position:fixed;inset:0;background:rgba(20,30,25,.45);display:none;align-items:flex-end;justify-content:center;z-index:8}
+  .modal.on{display:flex}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:18px}
+  @media(min-width:600px){.modal{align-items:center}.sheet{border-radius:22px}}
+  @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}.bk{grid-template-columns:54px 1fr}.acts{grid-column:1/-1;justify-content:flex-start}}
+  a.back{color:var(--g);font-weight:700}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"></div>
+<header><div class="wrap">
+  <div class="top"><div><h1 id="hTitle"></h1><p id="hSub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+  <p style="text-align:center;margin:18px 0 30px"><a class="back" href="./" id="backLink"></a></p>
+</main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<script src="shared.js"></script>
+<script>
+const T={
+ en:{lang:"کوردی",demo:"Demo dashboard · bookings are saved in this browser only. A real version would sync online between the restaurant and customers.",
+  title:"Restaurant dashboard",sub:"Bookings, tables, photos and settings",tabs:["📋 Bookings","🗺️ Tables","📷 Photos","⚙️ Settings"],
+  sBook:"bookings",sGuests:"guests",sFree:"tables free now",sNext:"next arrival",none:"—",
+  today:"Today",tomorrow:"Tomorrow",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  bTitle:"Bookings",noBk:"No bookings for this day yet. When a customer books in the app, it appears here.",
+  guests:"{n} guests",table:"Table",arrived:"✅ Arrived",cancel:"✖ Cancel",undo:"↩ Undo",msg:"💬 WhatsApp",
+  stArrived:"arrived",stCancelled:"cancelled",confirmMsg:"Hi {name}! 🌿 Your table at {rest} is confirmed: {date} at {time}, table {table}, {g} guests. Code {code}. See you soon!",
+  tTitle:"Tables at",tHelp:"Tap a table to block it for walk-ins or phone bookings (2 hours). Tap again to free it.",
+  lFree:"Free",lBooked:"Booked online",lBlocked:"Blocked by you",lSample:"Sample busy",
+  blockT:"Block table {t}?",blockP:"This marks the table as taken for 2 hours from {time}, so customers can't book it.",blockNote:"Note (optional, e.g. walk-in, phone call)",blockBtn:"Block table",freeT:"Free table {t}?",freeBtn:"Free it",bookedT:"Table {t} is booked",close:"Close",
+  pTitle:"Real photos of each table's view",pHelp:"Take a photo from each seat, so customers see exactly what they'll get. Photos are shrunk automatically.",upload:"Upload",change:"Change",remove:"Remove",noPh:"No photo",phFull:"Not enough space for more photos in this browser demo.",
+  setT:"Settings",nameL:"Restaurant name",nameP:"Sarw Lounge",waL:"WhatsApp number for bookings",waP:"e.g. 0770 123 4567",waHelp:"Customers get a button to send their booking straight to this number.",
+  demoL:"Show sample busy tables (for demos)",save:"Save settings",saved:"Saved ✅",
+  dataT:"Your data",exportB:"⬇️ Download bookings (CSV)",clearB:"🗑️ Delete all bookings",clearQ:"Delete all bookings, blocks and photos in this browser? This can't be undone.",cleared:"All cleared",
+  back:"← Back to the customer booking page",occs:["","🎂 Birthday","💍 Anniversary","💼 Business"]},
+ ku:{lang:"English",demo:"داشبۆردی نموونە · حجزەکان تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێن. وەشانی ڕاستەقینە بە ئینتەرنێت لە نێوان چێشتخانە و کڕیاران هاوکات دەبێت.",
+  title:"داشبۆردی چێشتخانە",sub:"حجز، مێز، وێنە و ڕێکخستن",tabs:["📋 حجزەکان","🗺️ مێزەکان","📷 وێنەکان","⚙️ ڕێکخستن"],
+  sBook:"حجز",sGuests:"میوان",sFree:"مێزی بەتاڵ ئێستا",sNext:"گەیشتنی داهاتوو",none:"—",
+  today:"ئەمڕۆ",tomorrow:"بەیانی",days:["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"],months:["کانوونی دووەم","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەمموز","ئاب","ئەیلوول","تشرینی یەکەم","تشرینی دووەم","کانوونی یەکەم"],
+  bTitle:"حجزەکان",noBk:"هێشتا هیچ حجزێک بۆ ئەم ڕۆژە نییە. کاتێک کڕیارێک لە ئەپەکەدا حجز دەکات، لێرە دەردەکەوێت.",
+  guests:"{n} میوان",table:"مێز",arrived:"✅ گەیشت",cancel:"✖ هەڵوەشاندنەوە",undo:"↩ گەڕاندنەوە",msg:"💬 واتسئاپ",
+  stArrived:"گەیشت",stCancelled:"هەڵوەشێنرایەوە",confirmMsg:"سڵاو {name}! 🌿 مێزەکەت لە {rest} جێگیر کرا: {date} کاتژمێر {time}، مێزی {table}، {g} میوان. کۆد {code}. بەخێربێیت!",
+  tTitle:"مێزەکان لە کاتژمێر",tHelp:"دەست لە مێزێک بدە بۆ داخستنی بۆ کەسێک کە بەبێ حجز هات یان بە تەلەفۆن حجزی کرد (٢ کاتژمێر). دووبارە دەستی لێ بدەوە بۆ کردنەوەی.",
+  lFree:"بەتاڵ",lBooked:"حجزی ئۆنلاین",lBlocked:"داخراو لەلایەن تۆوە",lSample:"قەرەباڵغی نموونە",
+  blockT:"مێزی {t} دابخرێت؟",blockP:"ئەمە مێزەکە بۆ ٢ کاتژمێر لە {time}ەوە بە گیراو نیشان دەدات، بۆیە کڕیاران ناتوانن حجزی بکەن.",blockNote:"تێبینی (ئارەزوومەندانە، بۆ نموونە بەبێ حجز، تەلەفۆن)",blockBtn:"داخستنی مێز",freeT:"مێزی {t} بکرێتەوە؟",freeBtn:"بیکەرەوە",bookedT:"مێزی {t} حجز کراوە",close:"داخستن",
+  pTitle:"وێنەی ڕاستەقینەی دیمەنی هەر مێزێک",pHelp:"لە هەر شوێنێکەوە وێنەیەک بگرە، بۆ ئەوەی کڕیار ڕێک ئەوە ببینێت کە بەدەستی دەهێنێت. وێنەکان خۆکارانە بچووک دەکرێنەوە.",upload:"دانان",change:"گۆڕین",remove:"لابردن",noPh:"وێنە نییە",phFull:"لەم نموونەیەدا شوێنی وێنەی زیاتر نەماوە.",
+  setT:"ڕێکخستنەکان",nameL:"ناوی چێشتخانە",nameP:"سەرو لاونج",waL:"ژمارەی واتسئاپ بۆ حجز",waP:"بۆ نموونە ٠٧٧٠ ١٢٣ ٤٥٦٧",waHelp:"کڕیاران دوگمەیەکیان بۆ دێت بۆ ناردنی حجزەکەیان ڕاستەوخۆ بۆ ئەم ژمارەیە.",
+  demoL:"پیشاندانی مێزی قەرەباڵغی نموونە (بۆ پیشاندان)",save:"پاشەکەوتکردن",saved:"پاشەکەوت کرا ✅",
+  dataT:"زانیارییەکانت",exportB:"⬇️ داگرتنی حجزەکان (CSV)",clearB:"🗑️ سڕینەوەی هەموو حجزەکان",clearQ:"هەموو حجز و مێزی داخراو و وێنەکان لەم وێبگەڕەدا بسڕدرێنەوە؟ ناگەڕێتەوە.",cleared:"هەمووی سڕایەوە",
+  back:"→ گەڕانەوە بۆ پەڕەی حجزی کڕیار",occs:["","🎂 ڕۆژی لەدایکبوون","💍 یادی هاوسەرگیری","💼 کار"]}
+};
+let lang="en", tab=0, dayIdx=0, area=AREAS[0].id, time=nowSlot();
+const $=id=>document.getElementById(id), L=()=>T[lang];
+const toKu=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=n=>lang==="ku"?toKu(n):String(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function dayDate(i){ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i); return d; }
+function dayLabel(i){ const c=L(), d=dayDate(i); const top=i===0?c.today:i===1?c.tomorrow:c.days[d.getDay()]; return `${top} · ${num(d.getDate())} ${c.months[d.getMonth()]}`; }
+function nowSlot(){ const n=new Date(), m=n.getHours()*60+n.getMinutes(); let best=TIMES[TIMES.length-1]; for(const t of TIMES){ if(tmin(t)+60>m){ best=t; break; } } return best; }
+function toast(s){ const t=$("toast"); t.textContent=s; t.classList.add("on"); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove("on"),1800); }
+function restName(db){ return db.settings.name||L().nameP; }
+
+function drawStats(){ const c=L(), db=mezDB(), today=ymd(dayDate(0));
+  const bk=db.bookings.filter(b=>b.date===today&&b.status!=="cancelled");
+  const g=bk.reduce((s,b)=>s+(+b.guests||0),0);
+  const slot=nowSlot(); let free=0, all=0; AREAS.forEach(a=>a.tables.forEach(t=>{ all++; if(!slotBusy(db,today,slot,t.id)) free++; }));
+  const n=new Date(), m=n.getHours()*60+n.getMinutes();
+  const next=bk.filter(b=>b.status==="booked"&&tmin(b.time)>=m-15).sort((a,b)=>tmin(a.time)-tmin(b.time))[0];
+  $("stats").innerHTML=[[num(bk.length),c.sBook],[num(g),c.sGuests],[`${num(free)}/${num(all)}`,c.sFree],[next?num(next.time):c.none,c.sNext]]
+    .map(([v,k])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join(""); }
+
+function dayChips(){ return `<div class="scroll">${[0,1,2,3,4,5,6].map(i=>`<button class="chip ${i===dayIdx?"on":""}" onclick="dayIdx=${i};draw()">${dayLabel(i)}</button>`).join("")}</div>`; }
+
+function viewBookings(){ const c=L(), db=mezDB(), date=ymd(dayDate(dayIdx));
+  const list=db.bookings.filter(b=>b.date===date).sort((a,b)=>tmin(a.time)-tmin(b.time));
+  const rows=list.map(b=>{ const ft=findTableIn(b.tableId), an=ft?ft.a[lang]:"";
+    const st=b.status==="arrived"?`<span class="pill a">${c.stArrived}</span>`:b.status==="cancelled"?`<span class="pill c">${c.stCancelled}</span>`:"";
+    const cw=waNumber(b.phone);
+    const msg=c.confirmMsg.replace("{name}",b.name).replace("{rest}",restName(db)).replace("{date}",dayLabel(dayIdx)).replace("{time}",num(b.time)).replace("{table}",b.tableId).replace("{g}",num(b.guests)).replace("{code}",b.code);
+    const acts=b.status==="booked"
+      ? `${cw?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${cw}?text=${encodeURIComponent(msg)}">${c.msg}</a>`:""}<button class="mini" onclick="setStatus('${b.code}','arrived')">${c.arrived}</button><button class="mini danger" onclick="setStatus('${b.code}','cancelled')">${c.cancel}</button>`
+      : `<button class="mini" onclick="setStatus('${b.code}','booked')">${c.undo}</button>`;
+    return `<div class="bk ${b.status}"><div class="t">${num(b.time)}</div>
+      <div class="who"><b dir="auto">${esc(b.name)} ${st}</b><small>👥 ${c.guests.replace("{n}",num(b.guests))} · 🪑 ${c.table} ${b.tableId}, ${esc(an)} · 📞 <span dir="ltr">${esc(b.phone)}</span>${b.occ?` · ${c.occs[b.occ]}`:""}${b.notes?`<br>📝 <span dir="auto">${esc(b.notes)}</span>`:""} · <span dir="ltr">${b.code}</span></small></div>
+      <div class="acts">${acts}</div></div>`; }).join("");
+  return `<div class="card"><h2>${c.bTitle}</h2>${dayChips()}<div style="margin-top:8px">${rows||`<div class="empty">${c.noBk}</div>`}</div></div>`; }
+
+function setStatus(code,s){ const db=mezDB(); const b=db.bookings.find(x=>x.code===code); if(b){ b.status=s; mezSave(db); } draw(); }
+
+function viewTables(){ const c=L(), db=mezDB(), date=ymd(dayDate(dayIdx)), a=AREAS.find(x=>x.id===area);
+  const colors={free:"#2f9a76",booked:"#e0438c",blocked:"#c79a3b",sample:"#cfd4d1"};
+  const deco=a.deco.map(d=>d[0]==="rect"?`<rect x="${d[1]}" y="${d[2]}" width="${d[3]}" height="${d[4]}" rx="6" fill="${d[5]}"/>`:`<circle cx="${d[1]}" cy="${d[2]}" r="${d[3]}" fill="${d[4]}"/>`).join("");
+  const tables=a.tables.map(t=>{ const b=slotBusy(db,date,time,t.id); const st=b?b.kind:(db.settings.demoBusy!==false&&demoBusy(date,time,t.id)?"sample":"free");
+    const fill=colors[st], tx=st==="sample"?"#7b857f":"#fff";
+    const shape=t.r?`<circle cx="${t.x}" cy="${t.y}" r="${t.r}" fill="${fill}"/>`:`<rect x="${t.x}" y="${t.y}" width="${t.w}" height="${t.h}" rx="${t.t==="sofa"||t.t==="swing"?14:8}" fill="${fill}"/>`;
+    const cx=t.r?t.x:t.x+t.w/2, cy=t.r?t.y:t.y+t.h/2;
+    return `<g class="tbl" onclick="tableTap('${t.id}')">${shape}<text x="${cx}" y="${cy-1}" text-anchor="middle" font-size="13" font-weight="800" fill="${tx}">${t.id}</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10" fill="${tx}">${TYPES[t.t][0]}${num(t.s)}</text></g>`; }).join("");
+  return `<div class="card"><h2>${c.tTitle} ${num(time)}</h2>${dayChips()}
+    <div class="scroll" style="margin-top:8px">${TIMES.map(x=>`<button class="chip ${x===time?"on":""}" onclick="time='${x}';draw()">${num(x)}</button>`).join("")}</div>
+    <div class="scroll" style="margin-top:8px">${AREAS.map(x=>`<button class="chip ${x.id===area?"on":""}" onclick="area='${x.id}';draw()">${x.e} ${x[lang]}</button>`).join("")}</div>
+    <div class="plan"><svg viewBox="0 0 360 240"><rect x="2" y="2" width="356" height="236" rx="14" fill="${a.out?"#eef7ea":"#faf6ef"}" stroke="#d9d2c4"/>${deco}${tables}</svg></div>
+    <div class="legend"><span><i style="background:#2f9a76"></i>${c.lFree}</span><span><i style="background:#e0438c"></i>${c.lBooked}</span><span><i style="background:#c79a3b"></i>${c.lBlocked}</span>${db.settings.demoBusy!==false?`<span><i style="background:#cfd4d1"></i>${c.lSample}</span>`:""}</div>
+    <div class="note">${c.tHelp}</div></div>`; }
+
+function tableTap(id){ const c=L(), db=mezDB(), date=ymd(dayDate(dayIdx)); const b=slotBusy(db,date,time,id);
+  if(b&&b.kind==="booked"){ const x=b.b; openModal(`<h3>${c.bookedT.replace("{t}",id)}</h3><p dir="auto"><b>${esc(x.name)}</b> · ${num(x.time)} · ${c.guests.replace("{n}",num(x.guests))}<br><span dir="ltr">${esc(x.phone)}</span> · ${x.code}</p><button class="ghost" onclick="closeModal()">${c.close}</button>`); return; }
+  if(b&&b.kind==="blocked"){ openModal(`<h3>${c.freeT.replace("{t}",id)}</h3>${b.k.note?`<p dir="auto">📝 ${esc(b.k.note)}</p>`:""}<div class="row"><button class="btn" onclick="unblock('${id}')">${c.freeBtn}</button><button class="ghost" onclick="closeModal()">${c.close}</button></div>`); return; }
+  openModal(`<h3>${c.blockT.replace("{t}",id)}</h3><p class="note">${c.blockP.replace("{time}",num(time))}</p><label>${c.blockNote}</label><input type="text" id="bNote" dir="auto"><div class="row" style="margin-top:12px"><button class="btn" onclick="block('${id}')">${c.blockBtn}</button><button class="ghost" onclick="closeModal()">${c.close}</button></div>`); }
+function block(id){ const db=mezDB(); db.blocks.push({date:ymd(dayDate(dayIdx)),time,tableId:id,note:($("bNote").value||"").trim(),created:Date.now()}); mezSave(db); closeModal(); draw(); }
+function unblock(id){ const db=mezDB(), date=ymd(dayDate(dayIdx)), m=tmin(time); db.blocks=db.blocks.filter(x=>!(x.date===date&&x.tableId===id&&Math.abs(tmin(x.time)-m)<120)); mezSave(db); closeModal(); draw(); }
+
+function viewPhotos(){ const c=L(), db=mezDB();
+  return `<div class="card"><h2>${c.pTitle}</h2><p class="note" style="margin-top:0">${c.pHelp}</p>${AREAS.map(a=>`<h3 style="font-size:.95rem;margin:14px 0 8px">${a.e} ${a[lang]}</h3><div class="photos">${a.tables.map(t=>{ const p=db.photos[t.id];
+    return `<div class="ph"><div class="img" style="${p?`background-image:url(${p})`:""}">${p?"":"📷"}</div><div class="b"><b>${c.table} ${t.id}</b><span class="row" style="gap:4px"><label class="mini" style="margin:0;font-weight:400">${p?c.change:c.upload}<input type="file" accept="image/*" hidden onchange="addPhoto('${t.id}',this)"></label>${p?`<button class="mini danger" onclick="delPhoto('${t.id}')">${c.remove}</button>`:""}</span></div></div>`; }).join("")}</div>`).join("")}</div>`; }
+function addPhoto(id,inp){ const f=inp.files&&inp.files[0]; if(!f) return; const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{ const W=720,H=300, cv=document.createElement("canvas"); cv.width=W; cv.height=H; const x=cv.getContext("2d");
+    const s=Math.max(W/img.width,H/img.height), w=img.width*s, h=img.height*s; x.drawImage(img,(W-w)/2,(H-h)/2,w,h); URL.revokeObjectURL(url);
+    const db=mezDB(); db.photos[id]=cv.toDataURL("image/jpeg",.72); if(!mezSave(db)){ toast(L().phFull); return; } draw(); };
+  img.src=url; }
+function delPhoto(id){ const db=mezDB(); delete db.photos[id]; mezSave(db); draw(); }
+
+function viewSettings(){ const c=L(), s=mezDB().settings;
+  return `<div class="card"><h2>${c.setT}</h2>
+    <label for="sName">${c.nameL}</label><input type="text" id="sName" dir="auto" value="${esc(s.name)}" placeholder="${c.nameP}">
+    <label for="sWa">${c.waL}</label><input type="tel" id="sWa" dir="ltr" value="${esc(s.wa)}" placeholder="${c.waP}"><div class="note">${c.waHelp}</div>
+    <div class="switch"><input type="checkbox" id="sDemo" ${s.demoBusy!==false?"checked":""}><label for="sDemo" style="margin:0;font-weight:400">${c.demoL}</label></div>
+    <div style="margin-top:14px"><button class="btn" onclick="saveSettings()">${c.save}</button></div></div>
+    <div class="card"><h2>${c.dataT}</h2><div class="row"><button class="ghost" onclick="exportCSV()">${c.exportB}</button><button class="ghost" style="color:var(--red)" onclick="clearAll()">${c.clearB}</button></div></div>`; }
+function saveSettings(){ const db=mezDB(); db.settings.name=$("sName").value.trim(); db.settings.wa=$("sWa").value.trim(); db.settings.demoBusy=$("sDemo").checked; mezSave(db); toast(L().saved); draw(); }
+function exportCSV(){ const db=mezDB(); const head=["code","date","time","table","area","guests","name","phone","occasion","notes","status"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const rows=db.bookings.map(b=>[b.code,b.date,b.time,b.tableId,b.areaId,b.guests,b.name,b.phone,T.en.occs[b.occ]||"",b.notes,b.status].map(q).join(","));
+  const blob=new Blob(["\ufeff"+[head.join(","),...rows].join("\n")],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mez-bookings.csv"; a.click(); }
+function clearAll(){ if(!confirm(L().clearQ)) return; const db=mezDB(); db.bookings=[]; db.blocks=[]; db.photos={}; mezSave(db); toast(L().cleared); draw(); }
+
+function openModal(h){ $("sheet").innerHTML=h; $("modal").classList.add("on"); }
+function closeModal(){ $("modal").classList.remove("on"); }
+function draw(){ const c=L(); drawStats();
+  $("tabs").innerHTML=c.tabs.map((t,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};draw()">${t}</button>`).join("");
+  $("view").innerHTML=[viewBookings,viewTables,viewPhotos,viewSettings][tab](); }
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hTitle").textContent=`🌿 ${restName(mezDB())} · ${c.title}`; $("hSub").textContent=c.sub; $("backLink").textContent=c.back; draw(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+addEventListener("storage",e=>{ if(e.key===MEZ_KEY) render(); });
+setInterval(drawStats,60000);
+render();
+</script>
+</body>
+</html>

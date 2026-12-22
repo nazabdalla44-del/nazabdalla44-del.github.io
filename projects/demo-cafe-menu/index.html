@@ -48,6 +48,12 @@
   .qty button{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:1rem}
   .msg{background:#e7f8ee;border-radius:16px;padding:12px 14px;white-space:pre-wrap;font-size:.88rem;margin:14px 0}
   .note{font-size:.82rem;color:var(--muted)}
+  .wabtn{display:none;margin-top:10px;text-align:center;text-decoration:none;background:#25a35a;color:#fff;font-weight:800;border-radius:14px;padding:12px}
+  .owner{margin-top:10px;border:1px dashed var(--line);border-radius:14px;padding:10px;font-size:.85rem}
+  .owner input{width:100%;margin:6px 0;padding:9px;border:1px solid var(--line);border-radius:10px;font:inherit}
+  .owner button,.owner summary{cursor:pointer;font-weight:700;color:var(--coffee)}
+  .owner button{border:1px solid var(--coffee);background:none;border-radius:10px;padding:7px 12px}
+  .owner code{display:block;word-break:break-all;background:#f6efe7;border-radius:8px;padding:6px;margin-top:6px;font-size:.78rem}
   .close{margin-top:10px;width:100%;border:2px solid var(--coffee);background:none;color:var(--coffee);font-weight:700;border-radius:14px;padding:10px;cursor:pointer}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 16px 0}
   footer a{color:var(--pink);font-weight:700}
@@ -102,7 +108,9 @@
   <p><b id="totalLine"></b></p>
   <p class="note" id="waLabel"></p>
   <div class="msg" id="msg"></div>
+  <a class="wabtn" id="waBtn" target="_blank" rel="noopener"></a>
   <p class="note" id="waNote"></p>
+  <div class="owner" id="ownerBox"></div>
   <button class="close" id="closeBtn" onclick="closeCart()"></button>
 </div></div>
 
@@ -119,14 +127,20 @@ const T = {
   en:{demo:'✨ Demo project by Naz Diyari, not a real café. <a href="../../#hire">Want a site like this for your shop?</a>',
       tagline:"Coffee, sweets & breakfast in the heart of the city",hours:"🕗 Open daily 8am to 11pm",place:"📍 Sulaymaniyah",
       add:"Add",items:"items",empty:"Tap + to start your order",order:"Order on WhatsApp 💬",cart:"Your order 🧾",total:"Total",
-      waLabel:"This message is sent to the café on WhatsApp:",waNote:"In a real shop, this button opens WhatsApp with the message ready to send.",
+      waLabel:"This message is sent to the café on WhatsApp:",waNote:"The café hasn't added its WhatsApp number yet, so this is a preview.",waSend:"📲 Send order on WhatsApp",waReal:"WhatsApp opens with your order ready, just press send.",ownT:"For the café owner: connect your WhatsApp",ownP:"Type your WhatsApp number and orders go straight to you.",ownSave:"Save number",ownLink:"Share this link with customers (it has your number built in):",
       close:"Keep browsing",hello:"Hello Gul & Bean! I'd like to order:",foot:'Designed &amp; built by <a href="../../">Naz Diyari</a> 💖',iqd:"IQD",lang:"کوردی"},
   ku:{demo:'✨ ئەمە پرۆژەیەکی نموونەییە لەلایەن ناز دیاری، کافێیەکی ڕاستەقینە نییە. <a href="../../#hire">ماڵپەڕێکی وات بۆ دوکانەکەت دەوێت؟</a>',
       tagline:"قاوە، شیرینی و نانی بەیانی لە دڵی شاردا",hours:"🕗 ڕۆژانە کراوەیە لە ٨ی بەیانی تا ١١ی شەو",place:"📍 سلێمانی",
       add:"زیادکردن",items:"دانە",empty:"بۆ دەستپێکردنی داواکاری + دابگرە",order:"داواکردن بە واتسئاپ 💬",cart:"داواکارییەکەت 🧾",total:"کۆی گشتی",
-      waLabel:"ئەم نامەیە بە واتسئاپ بۆ کافێکە دەنێردرێت:",waNote:"لە دوکانێکی ڕاستەقینەدا، ئەم دوگمەیە واتسئاپ دەکاتەوە و نامەکە ئامادەیە بۆ ناردن.",
+      waLabel:"ئەم نامەیە بە واتسئاپ بۆ کافێکە دەنێردرێت:",waNote:"کافێکە هێشتا ژمارەی واتسئاپی دانەناوە، بۆیە ئەمە تەنها پێشبینینە.",waSend:"📲 ناردنی داواکاری بە واتسئاپ",waReal:"واتسئاپ دەکرێتەوە و داواکارییەکەت ئامادەیە، تەنها بنێرە.",ownT:"بۆ خاوەنی کافێ: واتسئاپەکەت ببەستەوە",ownP:"ژمارەی واتسئاپەکەت بنووسە و داواکارییەکان ڕاستەوخۆ بۆ تۆ دێن.",ownSave:"پاشەکەوتکردنی ژمارە",ownLink:"ئەم لینکە بۆ کڕیاران بنێرە (ژمارەکەتی تێدایە):",
       close:"بەردەوامبە لە سەیرکردن",hello:"سڵاو Gul & Bean! دەمەوێت ئەمانە داوا بکەم:",foot:'دیزاین و دروستکراوە لەلایەن <a href="../../">ناز دیاری</a> 💖',iqd:"دینار",lang:"English"}
 };
+// ---- shop settings: from the link (?wa=07701234567&shop=Name) or saved on this device
+const SHOP=(()=>{ const q=new URLSearchParams(location.search); let wa=q.get("wa")||"", fromLink=!!wa;
+  if(!wa){ try{ wa=localStorage.getItem("gul_wa")||""; }catch(e){} }
+  return {wa, fromLink}; })();
+function waDigits(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
+function saveShopWa(){ const v=document.getElementById("ownWa").value.trim(); SHOP.wa=v; try{ localStorage.setItem("gul_wa",v); }catch(e){} fillCart(); }
 const MENU = [
   {id:"hot",en:"Hot drinks",ku:"خواردنەوەی گەرم",items:[
     {e:"🫖",en:"Kurdish tea",ku:"چای کوردی",den:"Strong, sweet and served in a glass",dku:"بەهێز و شیرین لە پەرداخدا",p:1000},
@@ -180,8 +194,16 @@ function fillCart(){
     return `<div class="row"><span>${it.e} ${it[lang]}</span><div class="qty"><button onclick="change('${k}',-1)">−</button>${lang==="ku"?toKu(q):q}<button onclick="change('${k}',1)">+</button></div></div>`;}).join("");
   document.getElementById("totalLine").textContent = `${t.total}: ${money(tot)}`;
   document.getElementById("waLabel").textContent=t.waLabel;
-  document.getElementById("msg").textContent = t.hello+"\n"+Object.entries(cart).map(([k,q])=>`• ${lang==="ku"?toKu(q):q} × ${byKey(k)[lang]}`).join("\n")+`\n${t.total}: ${money(tot)}`;
-  document.getElementById("waNote").textContent=t.waNote;
+  const msgText = t.hello+"\n"+Object.entries(cart).map(([k,q])=>`• ${lang==="ku"?toKu(q):q} × ${byKey(k)[lang]}`).join("\n")+`\n${t.total}: ${money(tot)}`;
+  document.getElementById("msg").textContent = msgText;
+  const wd=waDigits(SHOP.wa), wb=document.getElementById("waBtn");
+  wb.style.display=wd?"block":"none"; wb.textContent=t.waSend; if(wd) wb.href=`https://wa.me/${wd}?text=${encodeURIComponent(msgText)}`;
+  document.getElementById("waNote").textContent= wd? t.waReal : t.waNote;
+  const link=wd? `${location.origin}${location.pathname}?wa=${encodeURIComponent(SHOP.wa)}` : "";
+  document.getElementById("ownerBox").style.display=SHOP.fromLink?"none":"block";
+  document.getElementById("ownerBox").innerHTML=`<details${wd?"":" open"}><summary>🏪 ${t.ownT}</summary><div>${t.ownP}</div>
+    <input type="tel" id="ownWa" dir="ltr" placeholder="0770 123 4567" value="${String(SHOP.wa).replace(/"/g,"")}"><button onclick="saveShopWa()">${t.ownSave}</button>
+    ${link?`<div style="margin-top:8px">${t.ownLink}</div><code>${link}</code>`:""}</details>`;
   document.getElementById("closeBtn").textContent=t.close;
 }
 function openCart(){ fillCart(); document.getElementById("modal").classList.add("on"); }

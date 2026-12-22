@@ -36,6 +36,17 @@
   .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{background:var(--soft);color:#a3245f;border-radius:99px;padding:5px 12px;font-size:.84rem;font-weight:600}
+  .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+  .fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+  .fc .vid{position:relative;aspect-ratio:9/12;background:#1f1a1d;cursor:pointer}
+  .fc video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .fc .play{position:absolute;inset:auto 10px 10px auto;background:rgba(255,255,255,.92);color:#222;border-radius:99px;padding:6px 12px;font-weight:800;font-size:.82rem;pointer-events:none}
+  .fc .vid.on .play{display:none}
+  .fc .b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+  .fc h3{margin:0;font-size:1.02rem} .fc .for{color:var(--pink);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:2px 0 6px}
+  .fc p{margin:0 0 10px;color:var(--muted);font-size:.88rem;flex:1}
+  .fc a{font-weight:800;text-decoration:none;color:var(--pink)}
+  .badge-new{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;font-size:.7rem;padding:2px 8px;margin-inline-start:6px;vertical-align:2px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(224,67,140,.14)}
@@ -61,7 +72,7 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap">
   <span class="hello">👋 Hi, I'm Naz</span>
@@ -78,6 +89,13 @@
     <div><b>📍</b>Kurdistan Region</div>
   </div>
 </div></header>
+
+<section id="featured"><div class="wrap">
+  <h2>Ready-to-use tools for businesses <span class="badge-new">NEW</span></h2>
+  <p class="sub">Five apps I built for local shops, cafés and restaurants. They all work in Kurdish and English. Tap a video to watch, or try the live demo.</p>
+  <div class="feat" id="feat"></div>
+  <p style="margin-top:18px"><a class="btn main" href="#hire">Want one for your business? 💼</a></p>
+</div></section>
 
 <section id="about"><div class="wrap about">
   <div class="box">
@@ -169,6 +187,19 @@
   const repoBase = user ? `https://github.com/${user}/${location.hostname}/tree/main/projects/` : "projects/";
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
+  const FEATURED = [
+    {slug:"reng", vid:"reng", t:"Reng 🪞", f:"Clothing stores & malls", d:"An AI mirror. Two deep-learning models find your skin, hair and eyes, tell you your color season, and recolor your outfit live."},
+    {slug:"mez", vid:"mez", t:"Mez 🪑", f:"Restaurants & lounges", d:"Guests pick their exact table on real floor plans: sofa or chairs, inside or outside, with a view. Comes with a restaurant dashboard."},
+    {slug:"birsima", vid:"birsima", t:"Birsima 🍽️", f:"Food apps & delivery", d:"Describe what you're craving and it finds matching dishes across 40 places and 305 dishes."},
+    {slug:"demo-cafe-menu", vid:"ask-gul", t:"Ask Gul ☕", f:"Cafés & bakeries", d:"A café menu website with a friendly chatbot that recommends drinks and sends the order on WhatsApp."},
+    {slug:"wishe", vid:"wishe", t:"Wishe ✍️", f:"Any shop on Instagram", d:"Three ready-to-post captions with hashtags in seconds, including Newroz, Eid and Ramadan posts."}
+  ];
+  document.getElementById("feat").innerHTML = FEATURED.map(p => `<div class="fc">
+      <div class="vid" onclick="playVid(this)"><video src="pitch/${p.vid}.mp4" poster="pitch/${p.vid}.jpg" preload="none" playsinline muted loop></video><span class="play">▶ Watch</span></div>
+      <div class="b"><h3>${p.t}</h3><div class="for">${p.f}</div><p>${p.d}</p><a href="projects/${p.slug}/">Try the live demo →</a></div></div>`).join("");
+  function playVid(box){ const v=box.querySelector("video"); if(v.paused){ v.play(); box.classList.add("on"); } else { v.pause(); box.classList.remove("on"); } }
+  const featuredSlugs = new Set(FEATURED.map(p=>p.slug));
+
   const projects = [
     {slug:"reng", title:"Reng: AI Color Mirror", emoji:"🪞", metric:"2 on-device deep-learning models · 12 color seasons", desc:"A magic mirror for clothing stores: MediaPipe segmentation recolors your clothes live, a 478-point face mesh reads your skin, hair and eye color with white balance from the sclera, and Lab color science finds your color season and palette. Kurdish + English.", tags:["Deep learning","Computer vision","MediaPipe","Color science"], demo:"projects/reng/"},
     {slug:"mez", title:"Mez: Pick Your Exact Table", emoji:"🪑", metric:"Live floor plans · 4 areas · Kurdish + English", desc:"Restaurant reservations where guests see each floor\u2019s seating chart, choose inside or outside, sofa or chairs, see the view from each table, and book that exact table with a WhatsApp confirmation.", tags:["Reservations","Interactive floor plan","Kurdish","Web app"], demo:"projects/mez/"},
@@ -191,7 +222,7 @@
     {slug:"market-basket-knn", title:"Market Basket Classifier", emoji:"🛒", metric:"KNN with K-search", desc:"Classifies shoppers as light, medium or heavy buyers from 51 grocery products.", tags:["KNN","Data analysis"]}
   ];
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  document.getElementById("grid").innerHTML = projects.map(p => `
+  document.getElementById("grid").innerHTML = projects.filter(p=>!featuredSlugs.has(p.slug)).map(p => `
     <article class="card">
       ${p.img ? `<img src="${p.img}" alt="${esc(p.title)} results chart" loading="lazy">` : `<div class="emoji">${p.emoji}</div>`}
       <div class="body">

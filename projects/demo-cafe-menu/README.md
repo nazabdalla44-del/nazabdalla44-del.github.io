@@ -17,3 +17,6 @@ A sample website for a local café, built to show shops what I can make for them
 **Live demo:** [open it](https://nazabdalla44-del.github.io/projects/demo-cafe-menu/)
 
 Built by Naz Diyari 💖
+
+## Real WhatsApp orders (new)
+The café owner types their WhatsApp number in the order window ("For the café owner"), or uses a link like `?wa=07701234567`. After that, "Send order on WhatsApp" opens WhatsApp with the order message ready to send.
