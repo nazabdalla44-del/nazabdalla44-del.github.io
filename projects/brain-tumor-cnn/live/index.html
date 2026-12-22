@@ -24,7 +24,7 @@
   .up{display:block;margin-top:10px;border:2px dashed var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;color:var(--muted);font-weight:700}
   .stage{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:1}
   .stage canvas{position:absolute;inset:0;width:100%;height:100%}
-  #heat{opacity:.55;mix-blend-mode:screen;transition:opacity .3s}
+  #heat{opacity:.75;mix-blend-mode:screen;transition:opacity .3s}
   .verdict{margin-top:12px;font-size:1.2rem;font-weight:800}
   .meter{height:12px;border-radius:99px;background:#222a47;overflow:hidden;margin-top:8px} .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .4s}
   .truth{margin-top:8px;font-size:.9rem;color:var(--muted)} .truth b.ok{color:var(--ok)} .truth b.bad{color:var(--bad)}
@@ -91,11 +91,12 @@ async function loadModel(){
   const h=new Uint16Array(buf), f=new Float32Array(h.length);
   for(let i=0;i<h.length;i++){ const x=h[i], s=x>>15?-1:1, e=(x>>10)&31, m=x&1023; f[i]= e===0? s*m*5.960464477539063e-8 : e===31? (m?NaN:s*Infinity) : s*Math.pow(2,e-15)*(1+m/1024); }
   let o=0; const W=man.map(w=>{ const n=w.shape.reduce((a,b)=>a*b,1); const t=tf.tensor(f.subarray(o,o+n),w.shape); o+=n; return t; });
-  // features: 4 full conv blocks + the 5th conv block up to BatchNorm (the layer Grad-CAM looks at)
+  // features: 4 full conv blocks + the 5th conv layer
   feat=tf.sequential(); const filters=[32,64,128,256,256];
   filters.forEach((n,i)=>{ feat.add(tf.layers.conv2d(i===0?{inputShape:[150,150,3],filters:n,kernelSize:3,padding:"same",activation:"relu"}:{filters:n,kernelSize:3,padding:"same",activation:"relu"}));
-    feat.add(tf.layers.batchNormalization({epsilon:1e-3})); if(i<4) feat.add(tf.layers.maxPooling2d({poolSize:2})); });
-  head=tf.sequential(); head.add(tf.layers.maxPooling2d({inputShape:[9,9,256],poolSize:2})); head.add(tf.layers.flatten());
+    if(i<4){ feat.add(tf.layers.batchNormalization({epsilon:1e-3})); feat.add(tf.layers.maxPooling2d({poolSize:2})); } });
+  // Grad-CAM looks at the output of the last conv layer (after ReLU), so the head starts with its BatchNorm
+  head=tf.sequential(); head.add(tf.layers.batchNormalization({inputShape:[9,9,256],epsilon:1e-3})); head.add(tf.layers.maxPooling2d({poolSize:2})); head.add(tf.layers.flatten());
   head.add(tf.layers.dense({units:256,activation:"relu"})); head.add(tf.layers.dense({units:64,activation:"relu"})); head.add(tf.layers.dense({units:1}));
   // give each layer its own weights, in Keras order (conv: kernel, bias · batchnorm: gamma, beta, mean, variance · dense: kernel, bias)
   let k=0; for(const layer of [...feat.layers,...head.layers]){ const n=layer.getWeights().length; if(n){ layer.setWeights(W.slice(k,k+n)); k+=n; } } }
@@ -111,8 +112,8 @@ function analyze(imgEl){ return tf.tidy(()=>{
 function drawImg(imgEl){ const c=$("img").getContext("2d"); c.fillStyle="#000"; c.fillRect(0,0,300,300); const s=Math.min(300/imgEl.naturalWidth,300/imgEl.naturalHeight)*1; const w=imgEl.naturalWidth*s,h=imgEl.naturalHeight*s; c.drawImage(imgEl,0,0,300,300); }
 function drawCam(cam){ const c=$("heat").getContext("2d"); c.clearRect(0,0,300,300); if(!cam||!showCam) return;
   const n=cam.length, s=document.createElement("canvas"); s.width=s.height=n; const sc=s.getContext("2d"), im=sc.createImageData(n,n);
-  for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=cam[y][x], i=(y*n+x)*4; im.data[i]=255; im.data[i+1]=Math.round(60+180*v*v); im.data[i+2]=Math.round(40*(1-v)); im.data[i+3]=Math.round(255*Math.min(1,v*1.2)); }
-  sc.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.filter="blur(6px)"; c.drawImage(s,0,0,300,300); c.filter="none"; }
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=cam[y][x], i=(y*n+x)*4; const a=Math.max(0,Math.min(1,(v-0.35)/0.5)); im.data[i]=255; im.data[i+1]=Math.round(70+170*v); im.data[i+2]=Math.round(60*(1-v)); im.data[i+3]=Math.round(255*a*a*(3-2*a)); }
+  sc.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.filter="blur(10px)"; c.drawImage(s,0,0,300,300); c.filter="none"; }
 
 async function run(src, truth, idx){ const c=L(); cur=idx; document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===idx)); $("verdict").textContent=c.thinking; $("truth").textContent="";
   const img=new Image(); img.src=src; await img.decode(); drawImg(img); await ready;
