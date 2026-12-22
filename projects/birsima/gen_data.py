@@ -48,7 +48,7 @@ BBQ chicken pizza|پیتزای مریشکی باربیکیو|🍕|pizza chicken 
 Four cheese pizza|پیتزای چوار پەنیر|🧀|pizza veg cheesy warm|10000
 Spicy hot pizza|پیتزای تیژ|🌶️|pizza beef spicy cheesy warm|9500
 Veggie pizza|پیتزای سەوزە|🫑|pizza veg warm|8000
-Family pizza (large)|پیتزای خێزانی (گەورە)|👨‍👩‍👧|pizza chicken cheesy sharing filling warm|16000
+Family pizza (large)|پیتزای خێزانی (گەورە)|🍕|pizza chicken cheesy sharing filling warm|16000
 Garlic bread|نانی سیر|🥖|bread garlic veg warm|2500
 Chicken mushroom pizza|پیتزای مریشک و قارچک|🍄|pizza chicken mushroom cheesy warm|9500""",
 "chicken": """Crispy chicken bucket (8 pcs)|سەتڵی مریشکی ترسکە (٨ پارچە)|🍗|chicken fried sharing filling warm|15000

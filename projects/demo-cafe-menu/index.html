@@ -123,6 +123,7 @@
 </div>
 
 <script src="ai-meaning.js"></script>
+<script src="food-art.js"></script>
 <script>
 const T = {
   en:{demo:'✨ Demo project by Naz Diyari, not a real café. <a href="../../#hire">Want a site like this for your shop?</a>',
@@ -176,7 +177,7 @@ var render = function(){
   document.getElementById("menu").innerHTML = MENU.map(s=>`
     <h2 id="${s.id}">${s[lang]}</h2>
     <div class="items">${s.items.map((it,i)=>`
-      <div class="item"><div class="pic">${it.e}</div>
+      <div class="item">${FoodArt.html(it.e,{hot:"cup",cold:"glass",sweet:"sweet",breakfast:"board"}[s.id]||"plate")}
         <div class="txt"><b>${it[lang]}</b><small>${lang==="ku"?it.dku:it.den}</small><div class="price">${money(it.p)}</div></div>
         <button class="add" aria-label="${t.add} ${it.en}" onclick="add('${s.id+i}')">+</button></div>`).join("")}</div>`).join("");
   update();
@@ -312,7 +313,7 @@ function bubble(text, who){ const d=document.createElement("div"); d.className="
 function showPicks(items){
   const l = chatLang || lang, c = C[l], box = document.createElement("div"); box.className="picks";
   items.forEach(it => { const r=document.createElement("div"); r.className="pick";
-    r.innerHTML = `<span class="e">${it.e}</span><span class="n">${it[l]}<small>${moneyL(it.p,l)}</small></span><button>${c.add}</button>`;
+    r.innerHTML = `<span style="--fa:40px;display:contents">${FoodArt.html(it.e,{hot:"cup",cold:"glass",sweet:"sweet",breakfast:"board"}[it.key.replace(/\d+$/,"")]||"plate")}</span><span class="n">${it[l]}<small>${moneyL(it.p,l)}</small></span><button>${c.add}</button>`;
     r.querySelector("button").onclick = e => { add(it.key); e.target.textContent=c.added; e.target.className="done";
       bubble(c.addedMsg.replace("{a}",it[l]),"bot"); const pk=PAIR[it.key];
       if(pk){ const p=byKey(pk); setTimeout(()=>{ bubble(c.tip.replace("{a}",it[l]).replace("{b}",p[l]),"bot"); showPicks([p]); },500); } };
