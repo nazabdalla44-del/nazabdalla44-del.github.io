@@ -28,3 +28,6 @@ Checked and run in November 2026. Fix: The app looked for a model file that wasn
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs this exact CNN in the browser with TensorFlow.js: the trained Keras weights are exported in half precision (4 MB) and loaded layer by layer. I checked it against the original model layer by layer: same outputs to 5 decimal places, and 77 of 80 test scans right in a numpy copy. It includes 7 test scans, one of which the model gets wrong, plus a gradient × activation heatmap of where it looked. A school project, not a medical tool.

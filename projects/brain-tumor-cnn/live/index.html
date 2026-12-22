@@ -68,17 +68,17 @@ const T={
   warn:"⚠️ A school deep-learning project, not a medical tool. It must never be used to diagnose anyone. Uploaded images stay on your device.",
   stats:[["94.75%","test accuracy"],["100%","of no-tumor scans found"],["90%","of meningioma scans found"],["800","test scans"]],
   pickT:"Pick a test scan (the model never saw these while training)",up:"📤 Or upload a brain MRI image",upNote:"It only knows these two classes, so other images give meaningless answers.",
-  cam:"🔥 Where it looked",camNote:"Grad-CAM heatmap: the brighter, the more that area pushed the decision.",
+  cam:"🔥 Where it looked",camNote:"Heatmap from the last conv layer (gradient × activation): the brighter, the more that spot pushed the decision. It is a coarse 9×9 grid.",
   loading:"Loading the CNN (4 MB)…",thinking:"Thinking…",men:"Meningioma",none:"No tumor",conf:"{p}% confident",truth:"Real label: {t}",right:"✅ correct",wrong:"❌ wrong, a real mistake my model makes on this scan",yours:"Your image",
-  howT:"How it works",how:["The scan is resized to 150×150 pixels and scaled to 0–1, exactly like in training.","5 blocks of Conv 3×3 → ReLU → BatchNorm → MaxPool turn it from 150×150×3 into 4×4×256 features (32, 64, 128, 256, 256 filters).","Dense layers (256 → 64) with dropout during training, then one sigmoid neuron: above 0.5 means no tumor, below means meningioma.","Grad-CAM takes the gradient of that decision with respect to the last conv features and shows which places mattered most.","I trained it in Keras on 3,400 scans and exported the weights (half precision) to run here."],
+  howT:"How it works",how:["The scan is resized to 150×150 pixels and scaled to 0–1, exactly like in training.","5 blocks of Conv 3×3 → ReLU → BatchNorm → MaxPool turn it from 150×150×3 into 4×4×256 features (32, 64, 128, 256, 256 filters).","Dense layers (256 → 64) with dropout during training, then one sigmoid neuron: above 0.5 means no tumor, below means meningioma.","For the heatmap, it takes the gradient of that decision with respect to the last conv layer and multiplies it by the activations, a Grad-CAM-style method that shows which spots mattered most.","I trained it in Keras on 3,400 scans and exported the weights (half precision) to run here."],
   foot:'Built and trained by <a href="../../../">Naz Diyari</a> · Keras → TensorFlow.js'},
  ku:{lang:"English",h1:"🧠 پۆلێنکەری MRIی مێشک، ڕاستەوخۆ",sub:"CNNەکەم (٥ بلۆکی conv، ٢ ملیۆن کێش) سەیری وێنەی MRIی مێشک دەکات و دەڵێت مێنینجیۆما یان بێ تومۆر. بە TensorFlow.js لە وێبگەڕەکەتدا کار دەکات.",
   warn:"⚠️ پڕۆژەیەکی خوێندنی فێربوونی قووڵە، ئامرازێکی پزیشکی نییە. هەرگیز نابێت بۆ دەستنیشانکردنی نەخۆشی کەس بەکاربێت. وێنە بارکراوەکان لەسەر ئامێرەکەت دەمێننەوە.",
   stats:[["٩٤٫٧٥%","وردی تاقیکردنەوە"],["١٠٠%","ی وێنە بێ تومۆرەکان دۆزرانەوە"],["٩٠%","ی وێنە مێنینجیۆماکان دۆزرانەوە"],["٨٠٠","وێنەی تاقیکردنەوە"]],
   pickT:"وێنەیەکی تاقیکردنەوە هەڵبژێرە (مۆدێلەکە لە کاتی ڕاهێناندا ئەمانەی نەبینیوە)",up:"📤 یان وێنەیەکی MRIی مێشک باربکە",upNote:"تەنها ئەم دوو پۆلە دەناسێت، بۆیە وێنەی تر وەڵامی بێمانا دەدەن.",
-  cam:"🔥 سەیری کوێی کرد",camNote:"نەخشەی گەرمی Grad-CAM: ڕووناکتر واتە ئەو شوێنە زیاتر کاری کردە سەر بڕیارەکە.",
+  cam:"🔥 سەیری کوێی کرد",camNote:"نەخشەی گەرمی دوایین چینی conv (گرادیێنت × چالاکی): ڕووناکتر واتە ئەو شوێنە زیاتر کاری کردە سەر بڕیارەکە. تۆڕێکی ٩×٩ی زبرە.",
   loading:"بارکردنی CNN (٤ MB)…",thinking:"بیردەکاتەوە…",men:"مێنینجیۆما",none:"بێ تومۆر",conf:"{p}% دڵنیا",truth:"ناونیشانی ڕاستەقینە: {t}",right:"✅ ڕاستە",wrong:"❌ هەڵەیە، هەڵەیەکی ڕاستەقینەی مۆدێلەکەمە لەسەر ئەم وێنەیە",yours:"وێنەکەی تۆ",
-  howT:"چۆن کار دەکات",how:["وێنەکە دەکرێتە ١٥٠×١٥٠ پیکسڵ و بۆ ٠–١ دەگۆڕدرێت، ڕێک وەک ڕاهێنان.","٥ بلۆکی Conv 3×3 ← ReLU ← BatchNorm ← MaxPool لە ١٥٠×١٥٠×٣ەوە دەیکەنە ٤×٤×٢٥٦ تایبەتمەندی (٣٢، ٦٤، ١٢٨، ٢٥٦، ٢٥٦ فلتەر).","چینە Denseەکان (٢٥٦ ← ٦٤) لەگەڵ dropout لە کاتی ڕاهێناندا، پاشان یەک دەماری sigmoid: سەرووی ٠٫٥ واتە بێ تومۆر، خوارووی واتە مێنینجیۆما.","Grad-CAM گرادیێنتی ئەو بڕیارە بەرامبەر دوایین تایبەتمەندییەکانی conv وەردەگرێت و نیشان دەدات کام شوێن گرنگتر بوو.","بە Keras لەسەر ٣٬٤٠٠ وێنە ڕاهێنام و کێشەکانم (نیو-وردی) گواستەوە بۆ ئێرە."],
+  howT:"چۆن کار دەکات",how:["وێنەکە دەکرێتە ١٥٠×١٥٠ پیکسڵ و بۆ ٠–١ دەگۆڕدرێت، ڕێک وەک ڕاهێنان.","٥ بلۆکی Conv 3×3 ← ReLU ← BatchNorm ← MaxPool لە ١٥٠×١٥٠×٣ەوە دەیکەنە ٤×٤×٢٥٦ تایبەتمەندی (٣٢، ٦٤، ١٢٨، ٢٥٦، ٢٥٦ فلتەر).","چینە Denseەکان (٢٥٦ ← ٦٤) لەگەڵ dropout لە کاتی ڕاهێناندا، پاشان یەک دەماری sigmoid: سەرووی ٠٫٥ واتە بێ تومۆر، خوارووی واتە مێنینجیۆما.","بۆ نەخشەی گەرمی، گرادیێنتی ئەو بڕیارە بەرامبەر دوایین چینی conv وەردەگرێت و لە چالاکییەکان دەیدات، شێوازێکی وەک Grad-CAM کە نیشان دەدات کام شوێن گرنگتر بوو.","بە Keras لەسەر ٣٬٤٠٠ وێنە ڕاهێنام و کێشەکانم (نیو-وردی) گواستەوە بۆ ئێرە."],
   foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · Keras ← TensorFlow.js'}
 };
 let lang="en", samples=[], cur=null, showCam=true, last=null, modelOk=false;
@@ -95,7 +95,7 @@ async function loadModel(){
   feat=tf.sequential(); const filters=[32,64,128,256,256];
   filters.forEach((n,i)=>{ feat.add(tf.layers.conv2d(i===0?{inputShape:[150,150,3],filters:n,kernelSize:3,padding:"same",activation:"relu"}:{filters:n,kernelSize:3,padding:"same",activation:"relu"}));
     if(i<4){ feat.add(tf.layers.batchNormalization({epsilon:1e-3})); feat.add(tf.layers.maxPooling2d({poolSize:2})); } });
-  // Grad-CAM looks at the output of the last conv layer (after ReLU), so the head starts with its BatchNorm
+  // the heatmap looks at the output of the last conv layer (after ReLU), so the head starts with its BatchNorm
   head=tf.sequential(); head.add(tf.layers.batchNormalization({inputShape:[9,9,256],epsilon:1e-3})); head.add(tf.layers.maxPooling2d({poolSize:2})); head.add(tf.layers.flatten());
   head.add(tf.layers.dense({units:256,activation:"relu"})); head.add(tf.layers.dense({units:64,activation:"relu"})); head.add(tf.layers.dense({units:1}));
   // give each layer its own weights, in Keras order (conv: kernel, bias · batchnorm: gamma, beta, mean, variance · dense: kernel, bias)
@@ -104,9 +104,10 @@ async function loadModel(){
 function analyze(imgEl){ return tf.tidy(()=>{
   const x=tf.browser.fromPixels(imgEl).resizeBilinear([150,150]).toFloat().div(255).expandDims(0);
   const A=feat.predict(x); const logit=head.predict(A).dataSync()[0]; const p=1/(1+Math.exp(-logit));
-  // Grad-CAM for the class it chose
+  // heatmap for the class it chose
   const sign= p>0.5? 1 : -1; const g=tf.grad(a=>head.apply(a).mul(sign).sum())(A);
-  const w=g.mean([1,2]); let cam=A.mul(w.reshape([1,1,1,256])).sum(-1).relu().squeeze(); const mx=cam.max(); cam=cam.div(mx.add(1e-8));
+  // gradient × activation: how much each spot of the last conv layer pushed the decision (a Grad-CAM-style map that keeps location detail)
+  let cam=A.mul(g).sum(-1).relu().squeeze(); const mx=cam.max(); cam=cam.div(mx.add(1e-8));
   return {p, cam:cam.arraySync()}; }); }
 
 function drawImg(imgEl){ const c=$("img").getContext("2d"); c.fillStyle="#000"; c.fillRect(0,0,300,300); const s=Math.min(300/imgEl.naturalWidth,300/imgEl.naturalHeight)*1; const w=imgEl.naturalWidth*s,h=imgEl.naturalHeight*s; c.drawImage(imgEl,0,0,300,300); }

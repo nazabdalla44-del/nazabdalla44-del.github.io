@@ -22,3 +22,6 @@ Checked and run in November 2026.
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs my trained network in plain JavaScript (no library): the Keras weights are exported to `weights.bin`, the drawing goes through the same preprocessing as `preprocessing.py`, and you can watch the 128 hidden neurons light up while you draw. The JavaScript outputs match the Keras model exactly.
