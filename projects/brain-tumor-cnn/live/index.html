@@ -97,7 +97,8 @@ async function loadModel(){
     feat.add(tf.layers.batchNormalization({epsilon:1e-3})); if(i<4) feat.add(tf.layers.maxPooling2d({poolSize:2})); });
   head=tf.sequential(); head.add(tf.layers.maxPooling2d({inputShape:[9,9,256],poolSize:2})); head.add(tf.layers.flatten());
   head.add(tf.layers.dense({units:256,activation:"relu"})); head.add(tf.layers.dense({units:64,activation:"relu"})); head.add(tf.layers.dense({units:1}));
-  feat.setWeights(W.slice(0,30)); head.setWeights(W.slice(30)); }
+  // give each layer its own weights, in Keras order (conv: kernel, bias · batchnorm: gamma, beta, mean, variance · dense: kernel, bias)
+  let k=0; for(const layer of [...feat.layers,...head.layers]){ const n=layer.getWeights().length; if(n){ layer.setWeights(W.slice(k,k+n)); k+=n; } } }
 
 function analyze(imgEl){ return tf.tidy(()=>{
   const x=tf.browser.fromPixels(imgEl).resizeBilinear([150,150]).toFloat().div(255).expandDims(0);
@@ -113,7 +114,7 @@ function drawCam(cam){ const c=$("heat").getContext("2d"); c.clearRect(0,0,300,3
   for(let y=0;y<n;y++) for(let x=0;x<n;x++){ const v=cam[y][x], i=(y*n+x)*4; im.data[i]=255; im.data[i+1]=Math.round(60+180*v*v); im.data[i+2]=Math.round(40*(1-v)); im.data[i+3]=Math.round(255*Math.min(1,v*1.2)); }
   sc.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.filter="blur(6px)"; c.drawImage(s,0,0,300,300); c.filter="none"; }
 
-async function run(src, truth, idx){ const c=L(); cur=idx; drawThumbs(); $("verdict").textContent=c.thinking; $("truth").textContent="";
+async function run(src, truth, idx){ const c=L(); cur=idx; document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===idx)); $("verdict").textContent=c.thinking; $("truth").textContent="";
   const img=new Image(); img.src=src; await img.decode(); drawImg(img); if(!feat) await ready;
   const r=analyze(img); last={...r,truth}; show(); }
 function show(){ const c=L(); if(!last) return; const p=last.p, pred=p>0.5?"none":"men", conf=Math.round((p>0.5?p:1-p)*100);
