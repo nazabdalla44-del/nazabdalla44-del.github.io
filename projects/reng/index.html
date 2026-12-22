@@ -317,13 +317,19 @@ function showLoading(t,p,mb){ const box=$("loading"); if(p>=100){ box.style.disp
 
 // ---------------------------------------------------------------- inference
 function nextTs(){ const t=performance.now(); lastTs = t<=lastTs? lastTs+1 : t; return lastTs; }
+let camFrame=0, faceLm=null, faceAge=99, analyzingNow=false, keepCache=null;
 function infer(){ // runs both models on the work canvas, returns float masks + landmarks
+  const t0=performance.now(), live=mode==="camera"; camFrame++;
   const ts=nextTs(); const r=seg.segmentForVideo(work,ts); const ms=r.confidenceMasks||[];
+  // in the live mirror only the clothes mask is needed each frame; the others are read when analyzing or showing AI vision
+  const all=!live||showVision||analyzingNow;
   const get=i=>ms[i]?ms[i].getAsFloat32Array().slice():null;
-  const out={w:work.width,h:work.height,hair:get(idx("hair",1)),faceSkin:get(idx("face",3)),bodySkin:get(idx("body",2)),clothes:get(idx("cloth",4)),
+  const out={w:work.width,h:work.height,hair:all?get(idx("hair",1)):null,faceSkin:all?get(idx("face",3)):null,bodySkin:all?get(idx("body",2)):null,clothes:get(idx("cloth",4)),
     mw:ms[0]?ms[0].width:work.width,mh:ms[0]?ms[0].height:work.height};
   if(r.close) r.close();
-  const fr=face.detectForVideo(work,nextTs()); out.lm=(fr.faceLandmarks&&fr.faceLandmarks[0])||null; return out; }
+  // the face moves slowly: in the live mirror find it every 2nd frame, and keep the last one for a moment if a frame misses it
+  if(!live||analyzingNow||camFrame%2===0||!faceLm){ const fr=face.detectForVideo(work,nextTs()); const lm=(fr.faceLandmarks&&fr.faceLandmarks[0])||null; if(lm){ faceLm=lm; faceAge=0; } else faceAge++; } else faceAge++;
+  out.lm= live? (faceAge<12?faceLm:null) : (faceAge===0?faceLm:null); out.tInfer=performance.now()-t0; return out; }
 
 // ---------------------------------------------------------------- rendering
 function sizeWork(srcW,srcH,maxW){ const s=Math.min(1,maxW/srcW); work.width=Math.round(srcW*s); work.height=Math.round(srcH*s); view.width=work.width; view.height=work.height; }
@@ -336,6 +342,16 @@ function topRegion(m,d){ // find the waist by watching where the garment color c
   const shirt=acc.map(v=>v/n); let waist=H, run=0;
   for(let y=Math.round(chin+fh*1.2);y<H;y+=2){ const v=rowLab(y); if(v&&dE(v,shirt)>20){ run++; if(run>=4){ waist=y-6; break; } } else run=0; }
   return {waist,shirt,fh}; }
+function smallKeep(m,d,reg){ // garment mask on a grid of about 200 px wide (fast enough for live video), reused for 2 frames
+  const g=Math.max(1,Math.ceil(m.mw/200)); const live=mode==="camera";
+  if(live&&keepCache&&keepCache.mw===m.mw&&camFrame-keepCache.frame<2) return keepCache.keep;
+  let keep;
+  if(g===1) keep=garmentKeep(m,d,reg);
+  else { const sw=Math.ceil(m.mw/g), sh=Math.ceil(m.mh/g), c=new Float32Array(sw*sh);
+    for(let y=0;y<sh;y++) for(let x=0;x<sw;x++) c[y*sw+x]=m.clothes[Math.min(m.mh-1,y*g+(g>>1))*m.mw+Math.min(m.mw-1,x*g+(g>>1))];
+    const ks=garmentKeep({...m,mw:sw,mh:sh,clothes:c},d,reg); keep=new Uint8Array(m.mw*m.mh);
+    for(let y=0;y<m.mh;y++){ const o=y*m.mw, so=Math.min(sh-1,(y/g)|0)*sw; for(let x=0;x<m.mw;x++) keep[o+x]=ks[so+Math.min(sw-1,(x/g)|0)]; } }
+  if(live) keepCache={keep,mw:m.mw,frame:camFrame}; return keep; }
 function garmentKeep(m,d,reg){ // removes bags, scarves and other things that are not the same garment
   const W=work.width,H=work.height,mw=m.mw,mh=m.mh,N=mw*mh, keep=new Uint8Array(N); if(!m.clothes) return keep;
   const on=new Uint8Array(N); for(let k=0;k<N;k++) on[k]=m.clothes[k]>0.35?1:0;
@@ -372,7 +388,8 @@ function compose(m, color, ctx, opts={}){ // recolor clothes, optional AI-vision
   const W=work.width,H=work.height; const src=wctx.getImageData(0,0,W,H); const d=src.data;
   if(!m.clothes || before){ ctx.putImageData(src,0,0); if(showVision&&!before) overlay(ctx,m); return; }
   const [tr,tg,tb]=hex2rgb(color); const tY=(0.299*tr+0.587*tg+0.114*tb)/255; const reg=topRegion(m,d); const lim=reg.waist, ext=Math.min(H,lim+reg.fh*2.2);
-  const keep= topOnly? garmentKeep(m,d,reg) : null; lastDbg={keep,reg,mw:m.mw,mh:m.mh,clothes:m.clothes,W,H};
+  if(mode==="camera"&&topOnly&&!m.lm&&!before){ ctx.drawImage(work,0,0); if(showVision) overlay(ctx,m); return; }
+  const tk=performance.now(); const keep= topOnly? smallKeep(m,d,reg) : null; const tKeep=performance.now()-tk; lastDbg={keep,reg,mw:m.mw,mh:m.mh,clothes:m.clothes,W,H,tKeep,tInfer:m.tInfer,fps};
   const sx=m.mw/W, sy=m.mh/H; let sum=0,cnt=0;
   for(let y=0;y<H;y+=3){ if(y>lim) break;  const my=Math.min(m.mh-1,(y*sy)|0); for(let x=0;x<W;x+=3){ const c=m.clothes[my*m.mw+Math.min(m.mw-1,(x*sx)|0)]; if(c>0.6){ const i=(y*W+x)*4; sum+=(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])/255; cnt++; } } }
   const mean=cnt?sum/cnt:clothesMean; clothesMean=mean;
@@ -479,7 +496,8 @@ function classify({skin,hair,eye,wb,frames=1,agree=1}){
     const gm=c=>255*(c<=0.0031308?12.92*c:1.055*Math.pow(Math.max(0,c),1/2.4)-0.055); return rgb2hex([gm(r),gm(g),gm(b)]); };
   return {season,confidence,wb,skin,hair,eye,skinHex:toHex(skin),hairHex:toHex(hair),eyeHex:toHex(eye),under,depthVal,contrast,clear,frames,agree}; }
 const medLab=list=>{ const v=list.filter(Boolean); if(!v.length) return null; return [0,1,2].map(k=>median(v.map(x=>x[k]))); };
-async function analyzeLive(btn,c){ // camera: measure many frames and combine them, so one bad frame or a flicker can't change the result
+async function analyzeLive(btn,c){ analyzingNow=true; try{ return await analyzeLive2(btn,c); } finally{ analyzingNow=false; } }
+async function analyzeLive2(btn,c){ // camera: measure many frames and combine them, so one bad frame or a flicker can't change the result
   const N=10, got=[]; const t0=performance.now();
   while(got.length<N && performance.now()-t0<5000){ await new Promise(r=>setTimeout(r,140)); if(!lastM||!lastM.lm) continue;
     const r=measureFrame(lastM); if(!r.err) got.push(r); btn.textContent=c.analyzingN.replace("{n}",num(got.length)).replace("{t}",num(N)); }
