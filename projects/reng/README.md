@@ -24,3 +24,8 @@
 The sample photo is **Naz Gull**, my own AI character.
 
 Built by **Naz Diyari** 💖
+
+## Upgrades (Dec 2026)
+- **Live camera reads 10 frames, not 1.** Skin, hair and eye colors are combined (median) across frames, so a flicker or a bad frame can't change your season. The result shows how many frames agreed.
+- **Only the garment you're wearing gets recolored.** The clothes mask is split into connected pieces, then pieces with a very different color (a bag, a big print) and small islands sitting inside them (flowers on a bag) stay original. For white, black and gray clothes, brightness counts too.
+- **Faster loading.** The AI engine and both models download at the same time, with a real MB progress bar, start quietly while you read the start screen, and are saved in the browser, so the second visit opens in about a second.

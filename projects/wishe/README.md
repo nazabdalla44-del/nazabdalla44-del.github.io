@@ -14,3 +14,7 @@
 One HTML file with plain JavaScript and hand-written Kurdish and English phrase banks. It runs on any phone with no server and no AI fees. It can be upgraded with an AI model later (for example, to describe the photo automatically).
 
 Built by **Naz Diyari** 💖
+
+## New
+- **Save favorites ❤️**: keep the captions you like and reuse or copy them later (saved on this device).
+- **No repeats**: 8 openings per tone (up from 3), and Wishe remembers which ones you saw recently, so "Write new ones" really gives new ones.

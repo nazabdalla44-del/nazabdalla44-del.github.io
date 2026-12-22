@@ -20,3 +20,6 @@ Built by Naz Diyari 💖
 
 ## Real WhatsApp orders (new)
 The café owner types their WhatsApp number in the order window ("For the café owner"), or uses a link like `?wa=07701234567`. After that, "Send order on WhatsApp" opens WhatsApp with the order message ready to send.
+
+## AI meaning search + food cards (new)
+Ask Gul uses the same in-browser language model as Birsima (`ai-meaning.js`, BGE-small). "I didn't eat this morning" gets breakfast, "energy for studying" gets coffee and "a hot afternoon" gets iced drinks. Kurdish questions use the keyword brain. Menu pictures are now illustrated cards (`food-art.js`).

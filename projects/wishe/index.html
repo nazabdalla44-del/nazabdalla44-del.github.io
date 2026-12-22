@@ -93,6 +93,7 @@
       <div class="ig-cap" id="igCap"></div>
     </div>
     <section class="vars" id="vars"></section>
+    <section class="vars" id="favs"></section>
   </aside>
 </main>
 <footer id="foot"></footer>
@@ -103,14 +104,14 @@ const T={
   h1:"Write your Instagram caption in seconds ✨",lBiz:"1. What kind of business?",lProd:"2. Product or offer",prodPh:"e.g. Iced Spanish Latte",
   lPrice:"Price (optional)",pricePh:"e.g. 5000",lShop:"Shop name (optional)",shopPh:"e.g. Gul & Bean",lDet:"Anything special? (optional)",detPh:"e.g. 20% off until Friday, free delivery",
   lTone:"3. Tone",lOcc:"4. Occasion",lCta:"5. What should people do?",lOut:"6. Caption language",lPhoto:"Photo for the preview (optional)",upTxt:"Choose a photo",
-  go:"✨ Write my captions",vars:"Pick your favorite 👇",use:"Use in preview",copy:"Copy",copied:"Copied ✓",again:"🔄 Write new ones",
+  go:"✨ Write my captions",vars:"Pick your favorite 👇",use:"Use in preview",copy:"Copy",copied:"Copied ✓",save:"🤍 Save",saved:"❤️ Saved",remove:"🗑️ Remove",favT:"❤️ Your saved captions ({n})",again:"🔄 Write new ones",
   empty:"Fill in the product and tap “Write my captions”.",needProd:"Type a product or offer first 🙈",foot:'Designed &amp; built by <a href="../../">Naz Diyari</a> 💖',
   price:"Price: {p} IQD",capFor:"Caption"},
  ku:{lang:"English",demo:'✨ نموونەیەکە لەلایەن ناز دیاری. <a href="../../#hire">ئامرازی وات بۆ کارەکەت دەوێت؟</a>',sub:"کەپشن بە کوردی و ئینگلیزی",
   h1:"کەپشنی ئینستاگرامەکەت لە چەند چرکەیەکدا بنووسە ✨",lBiz:"١. جۆری کارەکەت چییە؟",lProd:"٢. بەرهەم یان ئۆفەر",prodPh:"بۆ نموونە: ئایس سپانیش لاتێ",
   lPrice:"نرخ (ئارەزوومەندانە)",pricePh:"بۆ نموونە: ٥٠٠٠",lShop:"ناوی دوکان (ئارەزوومەندانە)",shopPh:"بۆ نموونە: گوڵ و بین",lDet:"شتێکی تایبەت؟ (ئارەزوومەندانە)",detPh:"بۆ نموونە: ٢٠٪ داشکاندن تا هەینی، گەیاندنی بێبەرامبەر",
   lTone:"٣. شێواز",lOcc:"٤. بۆنە",lCta:"٥. خەڵک چی بکەن؟",lOut:"٦. زمانی کەپشن",lPhoto:"وێنە بۆ پێشبینین (ئارەزوومەندانە)",upTxt:"وێنەیەک هەڵبژێرە",
-  go:"✨ کەپشنەکانم بنووسە",vars:"دڵخوازەکەت هەڵبژێرە 👇",use:"بەکارهێنان لە پێشبینین",copy:"کۆپی",copied:"کۆپی کرا ✓",again:"🔄 نوێیان بنووسە",
+  go:"✨ کەپشنەکانم بنووسە",vars:"دڵخوازەکەت هەڵبژێرە 👇",use:"بەکارهێنان لە پێشبینین",copy:"کۆپی",copied:"کۆپی کرا ✓",save:"🤍 پاشەکەوت",saved:"❤️ پاشەکەوت کرا",remove:"🗑️ لابردن",favT:"❤️ کەپشنە پاشەکەوتکراوەکانت ({n})",again:"🔄 نوێیان بنووسە",
   empty:"ناوی بەرهەمەکە بنووسە و «کەپشنەکانم بنووسە» دابگرە.",needProd:"سەرەتا ناوی بەرهەمێک یان ئۆفەرێک بنووسە 🙈",foot:'دیزاین و دروستکراوە لەلایەن <a href="../../">ناز دیاری</a> 💖',
   price:"نرخ: {p} دینار",capFor:"کەپشن"}
 };
@@ -127,10 +128,10 @@ const BIZ={
  flowers:{e:"💐",en:"Flowers & gifts",ku:"گوڵ و دیاری",tags:["#flowers","#gifts","#bouquet","#گوڵ","#دیاری"],why:{en:["Say it with flowers.","The sweetest gift for the people you love."],ku:["بە گوڵ بیڵێ.","شیرینترین دیاری بۆ ئەوانەی خۆشت دەوێن."]}}
 };
 const TONE={
- fun:{e:"🎉",en:"Fun",ku:"خۆش",op:{en:["Guess what just landed? 👀 {p}!","Okay but have you tried this yet? 😍 {p}","POV: you just found {p} 🤩"],ku:["مەزەندە بکە چی گەیشت؟ 👀 {p}!","باشە، تاقیت کردووەتەوە؟ 😍 {p}","ئەو ساتەی {p} دەدۆزیتەوە 🤩"]}},
- elegant:{e:"✨",en:"Elegant",ku:"شیک",op:{en:["Introducing {p} ✨","Simply beautiful: {p}.","For those who love the finer things: {p}."],ku:["پێشکەشکردنی {p} ✨","بە سادەیی جوان: {p}.","بۆ ئەوانەی حەزیان لە شتە ناوازەکانە: {p}."]}},
- friendly:{e:"💖",en:"Friendly",ku:"دۆستانە",op:{en:["Hey friends! 💖 Meet {p}.","We made something we think you'll love: {p} 🥰","Your day just got better with {p} 🌸"],ku:["سڵاو هاوڕێیان! 💖 ناساندنی {p}.","شتێکمان ئامادە کردووە کە دڵنیاین حەزت لێی دەبێت: {p} 🥰","ڕۆژەکەت جوانتر دەبێت لەگەڵ {p} 🌸"]}},
- bold:{e:"🔥",en:"Bold",ku:"بەهێز",op:{en:["{p} is HERE. 🔥","Don't miss this: {p}! 🔥","The one everyone's talking about: {p} 💥"],ku:["{p} گەیشت! 🔥","لەدەستی مەدە: {p}! 🔥","ئەوەی هەمووان باسی دەکەن: {p} 💥"]}}
+ fun:{e:"🎉",en:"Fun",ku:"خۆش",op:{en:["Guess what just landed? 👀 {p}!","Okay but have you tried this yet? 😍 {p}","POV: you just found {p} 🤩","Stop scrolling! 🛑 {p} is here 😋","Your sign to treat yourself today: {p} 💫","Tag someone who needs {p} 👇😄","Not to brag, but {p} is kind of amazing 😎","Life update: {p} just made everything better 🎈"],ku:["مەزەندە بکە چی گەیشت؟ 👀 {p}!","باشە، تاقیت کردووەتەوە؟ 😍 {p}","ئەو ساتەی {p} دەدۆزیتەوە 🤩","وەستە! 🛑 {p} گەیشت 😋","ئەمە نیشانەیە بۆ ئەوەی ئەمڕۆ خۆت دڵخۆش بکەیت: {p} 💫","هاوڕێیەک تاگ بکە کە پێویستی بە {p} هەیە 👇😄","بێ فیز، بەڵام {p} زۆر نایابە 😎","هەواڵی نوێ: {p} هەموو شتێکی خۆشتر کرد 🎈"]}},
+ elegant:{e:"✨",en:"Elegant",ku:"شیک",op:{en:["Introducing {p} ✨","Simply beautiful: {p}.","For those who love the finer things: {p}.","Crafted with care: {p}.","Quiet luxury, made for you: {p} 🤍","A little elegance for your day: {p}.","Timeless and made to impress: {p}.","Some things are worth the wait. {p} ✨"],ku:["پێشکەشکردنی {p} ✨","بە سادەیی جوان: {p}.","بۆ ئەوانەی حەزیان لە شتە ناوازەکانە: {p}.","بە وردی و خەمخۆرییەوە دروستکراوە: {p}.","شکۆیەکی هێمن، بۆ تۆ: {p} 🤍","کەمێک شیکی بۆ ڕۆژەکەت: {p}.","هەمیشەیی و سەرنجڕاکێش: {p}.","هەندێک شت شایەنی چاوەڕوانین. {p} ✨"]}},
+ friendly:{e:"💖",en:"Friendly",ku:"دۆستانە",op:{en:["Hey friends! 💖 Meet {p}.","We made something we think you'll love: {p} 🥰","Your day just got better with {p} 🌸","Good morning, lovely people ☀️ {p} is ready for you!","Made just for you, with lots of love: {p} 💕","We can't wait for you to try {p} 😊","A little something to make you smile: {p} 🌼","Thank you for always choosing us 💖 Today: {p}!"],ku:["سڵاو هاوڕێیان! 💖 ناساندنی {p}.","شتێکمان ئامادە کردووە کە دڵنیاین حەزت لێی دەبێت: {p} 🥰","ڕۆژەکەت جوانتر دەبێت لەگەڵ {p} 🌸","بەیانیتان باش، خەڵکی خۆشەویست ☀️ {p} ئامادەیە بۆتان!","تایبەت بۆ تۆ، بە خۆشەویستییەکی زۆرەوە: {p} 💕","بە پەرۆشین تا {p} تاقی بکەیتەوە 😊","شتێکی بچووک بۆ ئەوەی پێبکەنیت: {p} 🌼","سوپاس کە هەمیشە ئێمە هەڵدەبژێرن 💖 ئەمڕۆ: {p}!"]}},
+ bold:{e:"🔥",en:"Bold",ku:"بەهێز",op:{en:["{p} is HERE. 🔥","Don't miss this: {p}! 🔥","The one everyone's talking about: {p} 💥","Big news: {p} 🚀","No more waiting. {p} starts NOW ⚡","Limited and loud: {p} 🔥","You asked, we delivered: {p} 💪","Go big or go home: {p} 💥"],ku:["{p} گەیشت! 🔥","لەدەستی مەدە: {p}! 🔥","ئەوەی هەمووان باسی دەکەن: {p} 💥","هەواڵی گەورە: {p} 🚀","چیتر چاوەڕێ مەکە. {p} لە ئێستاوە ⚡","ژمارەی سنووردار: {p} 🔥","داواتان کرد، ئێمەش هێنامان: {p} 💪","یان گەورە یان هیچ: {p} 💥"]}}
 };
 const OCC={
  none:{e:"📅",en:"Everyday",ku:"ئاسایی",line:{en:"",ku:""},tags:[]},
@@ -160,8 +161,8 @@ const shuffle=a=>{a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Mat
 function pills(id,obj,key){ $(id).innerHTML=Object.entries(obj).map(([k,v])=>`<button type="button" class="${st[key]===k?"on":""}" data-k="${k}">${v.e} ${v[lang]}</button>`).join("");
   $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{ st[key]=b.dataset.k; pills(id,obj,key); if(key==="biz") preview(); }); }
 function priceText(l){ const p=toEnDigits($("price").value).replace(/[^\d]/g,""); if(!p) return ""; const f=(+p).toLocaleString("en-US"); return T[l].price.replace("{p}", l==="ku"?toKu(f):f); }
-function one(l,i){ const p=$("prod").value.trim(), b=BIZ[st.biz], t=TONE[st.tone], o=OCC[st.occ], c=CTA[st.cta];
-  const op=t.op[l][i%3].replace("{p}",p), why=b.why[l][(i+(Math.random()<.5?0:1))%2];
+function one(l,i,w){ const p=$("prod").value.trim(), b=BIZ[st.biz], t=TONE[st.tone], o=OCC[st.occ], c=CTA[st.cta];
+  const op=t.op[l][i].replace("{p}",p), why=b.why[l][w%b.why[l].length];
   const lines=[op, why]; const extra=[o.line[l], $("det").value.trim()?("💬 "+$("det").value.trim()):"", priceText(l), c.line[l]].filter(Boolean);
   const shop=$("shop").value.trim(); if(shop) extra.push(l==="ku"?`📌 ${shop}`:`📌 ${shop}`);
   return lines.join("\n")+"\n\n"+extra.join("\n"); }
@@ -170,13 +171,29 @@ function tagsFor(){ const p=$("prod").value.trim(); const ascii=p.replace(/[^A-Z
   const shop=$("shop").value.trim(); const shopTag=shop?("#"+shop.replace(/[^A-Za-z0-9\u0600-\u06FF]/g,"")):null;
   return [prodTag].concat(shopTag&&shopTag.length>1?[shopTag]:[], BIZ[st.biz].tags, OCC[st.occ].tags, shuffle(CITY).slice(0,3)).join(" "); }
 function generate(){ if(!$("prod").value.trim()){ $("vars").innerHTML=`<div class="empty">${L().needProd}</div>`; $("prod").focus(); return; }
-  const order=shuffle([0,1,2]); results=order.map(i=>{ let text;
-    if(st.out==="both") text=one("ku",i)+"\n\n— — —\n\n"+one("en",i); else text=one(st.out,i);
+  // never repeat an opening line you saw recently (remembered on this device)
+  const n=TONE[st.tone].op.en.length, key="wishe_recent_"+st.tone; let recent=[]; try{ recent=JSON.parse(localStorage.getItem(key))||[]; }catch(e){}
+  let fresh=shuffle([...Array(n).keys()].filter(i=>!recent.includes(i))); if(fresh.length<3) fresh=fresh.concat(shuffle([...Array(n).keys()].filter(i=>!fresh.includes(i))));
+  const order=fresh.slice(0,3); try{ localStorage.setItem(key,JSON.stringify(order.concat(recent).slice(0,n-3))); }catch(e){}
+  const w0=Math.floor(Math.random()*4);
+  results=order.map((i,k)=>{ let text;
+    if(st.out==="both") text=one("ku",i,w0+k)+"\n\n— — —\n\n"+one("en",i,w0+k); else text=one(st.out,i,w0+k);
     return {text, tags:tagsFor()}; }); sel=0; drawVars(); preview(); try{ document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
 function drawVars(){ const c=L(); if(!results.length){ $("vars").innerHTML=`<div class="empty">${c.empty}</div>`; return; }
   $("vars").innerHTML=`<h2>${c.vars}</h2>`+results.map((r,i)=>`<div class="var${i===sel?" sel":""}"><div class="tx">${lines(r.text)}</div><div class="tags" dir="auto">${esc(r.tags)}</div>
-    <div class="bt"><button class="p" onclick="pick(${i})">${c.use}</button><button onclick="copyIt(${i},this)">${c.copy}</button></div></div>`).join("")+
+    <div class="bt"><button class="p" onclick="pick(${i})">${c.use}</button><button onclick="copyIt(${i},this)">${c.copy}</button><button class="${isFav(r)?"done":""}" onclick="saveFav(${i})">${isFav(r)?c.saved:c.save}</button></div></div>`).join("")+
     `<button class="again" onclick="generate()">${c.again}</button>`; }
+// ---- favorites: saved on this device
+function getFavs(){ try{ return JSON.parse(localStorage.getItem("wishe_favs"))||[]; }catch(e){ return []; } }
+function setFavs(f){ try{ localStorage.setItem("wishe_favs",JSON.stringify(f.slice(0,50))); }catch(e){} }
+function isFav(r){ return getFavs().some(f=>f.text===r.text); }
+function saveFav(i){ const r=results[i]; let f=getFavs(); if(isFav(r)) f=f.filter(x=>x.text!==r.text); else f.unshift({text:r.text,tags:r.tags,biz:st.biz,at:Date.now()}); setFavs(f); drawVars(); drawFavs(); }
+function delFav(i){ const f=getFavs(); f.splice(i,1); setFavs(f); drawFavs(); if(results.length) drawVars(); }
+function copyFav(i,btn){ const f=getFavs()[i]; results.push(f); copyIt(results.length-1,btn); results.pop(); }
+function useFav(i){ const f=getFavs()[i]; results=[f]; sel=0; drawVars(); preview(); try{ document.querySelector('.phone').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+function drawFavs(){ const c=L(), f=getFavs(); const box=$("favs"); if(!f.length){ box.innerHTML=""; return; }
+  box.innerHTML=`<h2>${c.favT.replace("{n}",lang==="ku"?toKu(f.length):f.length)}</h2>`+f.map((r,i)=>`<div class="var"><div class="tx">${lines(r.text)}</div><div class="tags" dir="auto">${esc(r.tags)}</div>
+    <div class="bt"><button class="p" onclick="useFav(${i})">${c.use}</button><button onclick="copyFav(${i},this)">${c.copy}</button><button onclick="delFav(${i})">${c.remove}</button></div></div>`).join(""); }
 const lines=t=>t.split("\n").map(l=>l.trim()?`<div dir="auto">${esc(l)}</div>`:`<div class="sp"></div>`).join("");
 const esc=s=>s.replace(/[&<>]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[ch]));
 function pick(i){ sel=i; drawVars(); preview(); $("igCap").scrollTop=0; }
@@ -195,7 +212,7 @@ function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":
   $("demoNote").innerHTML=c.demo; $("langBtn").textContent=c.lang; $("sub").textContent=c.sub; $("h1").textContent=c.h1;
   ["lBiz","lProd","lPrice","lShop","lDet","lTone","lOcc","lCta","lOut","lPhoto","upTxt"].forEach(k=>$(k).textContent=c[k]);
   $("prod").placeholder=c.prodPh; $("price").placeholder=c.pricePh; $("shop").placeholder=c.shopPh; $("det").placeholder=c.detPh; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot;
-  pills("biz",BIZ,"biz"); pills("tone",TONE,"tone"); pills("occ",OCC,"occ"); pills("cta",CTA,"cta"); pills("out",OUT,"out"); drawVars(); preview(); }
+  pills("biz",BIZ,"biz"); pills("tone",TONE,"tone"); pills("occ",OCC,"occ"); pills("cta",CTA,"cta"); pills("out",OUT,"out"); drawVars(); drawFavs(); preview(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
 render();
 </script>
