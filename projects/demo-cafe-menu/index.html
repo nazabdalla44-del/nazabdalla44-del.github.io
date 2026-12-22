@@ -122,6 +122,7 @@
   <form class="ask" onsubmit="event.preventDefault();send()"><input id="q" autocomplete="off"><button aria-label="Send">➤</button></form>
 </div>
 
+<script src="ai-meaning.js"></script>
 <script>
 const T = {
   en:{demo:'✨ Demo project by Naz Diyari, not a real café. <a href="../../#hire">Want a site like this for your shop?</a>',
@@ -217,7 +218,7 @@ const TAGS = {hot0:"hot tea caffeine cheap popular", hot1:"hot coffee caffeine s
 all.forEach(it => it.tags = TAGS[it.key].split(" "));
 const PAIR = {sweet0:"hot1", sweet1:"hot2", sweet2:"hot0", breakfast0:"hot0", breakfast1:"hot0", hot1:"sweet0", hot0:"sweet2", cold0:"sweet1"};
 const C = {
-  en:{fab:"💬 Ask Gul", title:"Ask Gul", sub:"Café helper · demo", ph:"Ask me… e.g. something cold under 5,000",
+  en:{fab:"💬 Ask Gul", title:"Ask Gul", sub:"Café helper · demo",aiOn:"🧠 understands meaning",aiLoad:"🧠 AI loading…", ph:"Ask me… e.g. something cold under 5,000",
     hi:"Hi! 👋 I'm Gul, the café's helper. Tell me what you feel like: something cold, sweet, cheap, no caffeine, or a full breakfast.",
     found:"Here's what I'd pick for you:", close:"I couldn't find an exact match, but these are close:",
     under:"Everything here is under", none:"Sorry, nothing on the menu is that cheap 🙈 The cheapest thing is",
@@ -227,7 +228,7 @@ const C = {
     lost:"Hmm, I'm not sure I got that 🙈 Try one of these:", add:"+ Add", added:"Added ✓", addedMsg:"Added {a} to your order ✅",
     tip:"Tip: {a} goes really well with {b} 😋",
     chips:["Something cold 🧊","Something sweet 🍰","No caffeine 🌿","Under 4,000 IQD 💸","Breakfast 🍳","Opening hours 🕗"]},
-  ku:{fab:"💬 پرسیار لە گوڵ", title:"پرسیار لە گوڵ بکە", sub:"یاریدەدەری کافێ · نموونە", ph:"پرسیار بکە… بۆ نموونە: شتێکی سارد کەمتر لە ٥٠٠٠",
+  ku:{fab:"💬 پرسیار لە گوڵ", title:"پرسیار لە گوڵ بکە", sub:"یاریدەدەری کافێ · نموونە",aiOn:"🧠 واتا تێدەگات (ئینگلیزی)",aiLoad:"🧠 AI باردەکرێت…", ph:"پرسیار بکە… بۆ نموونە: شتێکی سارد کەمتر لە ٥٠٠٠",
     hi:"سڵاو! 👋 من گوڵم، یاریدەدەری کافێکە. پێم بڵێ حەزت لە چییە: شتێکی سارد، شیرین، هەرزان، بێ کافایین، یان نانی بەیانی.",
     found:"ئەمانە پێشنیاری منن بۆ تۆ:", close:"شتێکی تەواو وەک ئەوەم نەدۆزییەوە، بەڵام ئەمانە نزیکن:",
     under:"هەموو ئەمانە کەمترن لە", none:"ببورە، هیچ شتێک لە مینیوەکەدا ئەوەندە هەرزان نییە 🙈 هەرزانترینیان",
@@ -267,9 +268,20 @@ function budget(t){
   const m = t.match(/(\d+(?:\.\d+)?)\s*(k|thousand|ههزار|الف)?/); if(!m) return null;
   let v = parseFloat(m[1]); if(m[2] || v < 100) v *= 1000; return v >= 500 ? v : null;
 }
-function think(raw){
-  const t = norm(raw), l = (/[\u0600-\u06FF]/.test(raw) ? "ku" : "en"); chatLang = l; const c = C[l];
+// ---- AI meaning search: what each menu item is, in plain words, for the language model
+const TAGDESC={hot:"a hot drink that warms you up on a cold day",cold:"an iced cold drink to cool you down in hot summer weather",coffee:"coffee",tea:"tea",caffeine:"has caffeine to wake you up and give energy",
+  sweet:"a sweet dessert treat for a sweet tooth",breakfast:"breakfast food for the morning",fruit:"fruity and fresh",milk:"with milk",cheap:"cheap and budget friendly",popular:"very popular",strong:"strong",warm:"served warm",filling:"filling, good when you are hungry",healthy:"healthy"};
+const AI_TEXTS=all.map(it=>`${it.en}: ${it.den}. ${(TAGS[it.key]||"").split(" ").filter(Boolean).map(t=>TAGDESC[t]||t).join(", ")}.`);
+function aiStatus(){ const el=document.getElementById("cSub"); if(!el||!window.MeaningAI) return; const c=L();
+  el.textContent = c.sub + (MeaningAI.state==="ready"? " · "+c.aiOn : (MeaningAI.state==="download"||MeaningAI.state==="learn")? " · "+c.aiLoad : ""); }
+function startAI(){ if(window.MeaningAI && MeaningAI.state==="idle") MeaningAI.init({texts:AI_TEXTS,key:"askgul",onStatus:aiStatus}); }
+function think(raw,sims){
+  let t = norm(raw); const l = (/[\u0600-\u06FF]/.test(raw) ? "ku" : "en"); chatLang = l; const c = C[l];
+  // "a cold day" means something hot, "a hot day" means something cold
+  if(/(cold|freezing|rainy|chilly)\s+(day|night|evening|weather|morning)|\bwinter\b|warm me up/.test(t)) t=t.replace(/\b(cold|freezing|chilly)\b/g," ")+" hot ";
+  else if(/(hot|sunny)\s+(day|weather|afternoon)|so hot|\bsummer\b|cool me down/.test(t)) t=t.replace(/\bhot\b/g," ")+" cold ";
   const want = ["cold","hot","sweet","coffee","tea","breakfast","fruit","nocaf","cheap","popular"].filter(k=>has(t,k));
+  const sim = it => sims ? sims[all.indexOf(it)] : 0;
   const cap = budget(t);
   if(!want.length && cap===null){
     if(has(t,"hours")) return {text:c.hours};
@@ -277,6 +289,7 @@ function think(raw){
     if(has(t,"order")) return {text:c.order};
     if(has(t,"thanks")) return {text:c.thanks};
     if(has(t,"hello")) return {text:c.hello, chips:true};
+    if(sims){ const ranked=[...all].sort((a,b)=>sim(b)-sim(a)); if(sim(ranked[0])>0.55) return {text:c.found, items:ranked.slice(0,3), ai:true}; }
     return {text:c.lost, chips:true};
   }
   const tagsWanted = want.filter(k=>!["cheap","popular","nocaf"].includes(k)).map(k=>k==="hot"?"hot":k);
@@ -285,13 +298,13 @@ function think(raw){
   let pool = all.filter(ok);
   if(cap!==null && !pool.length){ const ch=[...all].sort((a,b)=>a.p-b.p)[0]; return {text:`${c.none} ${ch[l]} (${moneyL(ch.p,l)}).`, items:[ch]}; }
   const drinkFirst = it => (!tagsWanted.length && want.includes("nocaf") && (it.tags.includes("cold")||it.tags.includes("hot"))) ? 1 : 0;
-  const score = it => drinkFirst(it) + tagsWanted.filter(g => it.tags.includes(g) || (g==="hot" && it.tags.includes("warm"))).length + (it.tags.includes("popular")?0.3:0);
+  const score = it => drinkFirst(it) + tagsWanted.filter(g => it.tags.includes(g) || (g==="hot" && it.tags.includes("warm"))).length + (it.tags.includes("popular")?0.3:0) + (sims? (sim(it)-0.6)*6 : 0);
   pool.sort((a,b)=>score(b)-score(a) || a.p-b.p);
   const exact = pool.filter(it => tagsWanted.every(g => it.tags.includes(g) || (g==="hot" && it.tags.includes("warm"))));
   const picks = (exact.length ? exact : pool).slice(0,3);
   let text = exact.length || !tagsWanted.length ? c.found : c.close;
   if(cap!==null) text += `\n(${c.under} ${moneyL(cap,l)})`;
-  return {text, items:picks};
+  return {text, items:picks, ai:!!sims};
 }
 const moneyL = (n,l) => { const s=n.toLocaleString("en-US"); return l==="ku" ? toKu(s)+" "+T.ku.iqd : s+" "+T.en.iqd; };
 const log = () => document.getElementById("log");
@@ -311,12 +324,13 @@ function drawChips(){ const c=L(); document.getElementById("chips").innerHTML = 
 function send(text){
   const q=document.getElementById("q"); text = (text ?? q.value).trim(); if(!text) return; q.value="";
   bubble(text,"me"); const typing=bubble("•••","bot typing");
-  setTimeout(()=>{ typing.remove(); const r=think(text); bubble(r.text,"bot"); if(r.items) showPicks(r.items); if(r.chips) drawChips(); else drawChips(); },650);
+  const simP=(window.MeaningAI && MeaningAI.ready && !/[\u0600-\u06FF]/.test(text)) ? MeaningAI.score(text).catch(()=>null) : Promise.resolve(null);
+  Promise.all([simP,new Promise(r=>setTimeout(r,650))]).then(([sims])=>{ typing.remove(); const r=think(text,sims); bubble(r.text,"bot"); if(r.items) showPicks(r.items); if(r.chips) drawChips(); else drawChips(); });
 }
 function chatTexts(){ const c=L(); document.getElementById("fab").textContent=C[lang].fab; document.getElementById("cTitle").textContent=c.title;
-  document.getElementById("cSub").textContent=c.sub; document.getElementById("q").placeholder=c.ph; drawChips(); }
+  document.getElementById("cSub").textContent=c.sub; aiStatus(); document.getElementById("q").placeholder=c.ph; drawChips(); }
 function openChat(){ const ch=document.getElementById("chat"); ch.classList.add("on"); document.getElementById("fab").style.display="none";
-  if(!log().children.length){ chatLang=lang; chatTexts(); bubble(L().hi,"bot"); } }
+  startAI(); if(!log().children.length){ chatLang=lang; chatTexts(); bubble(L().hi,"bot"); } }
 function closeChat(){ document.getElementById("chat").classList.remove("on"); document.getElementById("fab").style.display=""; }
 const _render = render; render = function(){ _render(); chatLang = lang; chatTexts(); };
 

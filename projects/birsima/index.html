@@ -189,7 +189,9 @@ function understand(raw){
   // "a cold day" means the person wants something warm, "a hot day" means something cold
   if(/(cold|freezing|rainy|snowy|chilly)\s+(day|night|evening|weather|morning)|\bwinter\b|freezing|warm me up|زستان/.test(t)) t=t.replace(/\b(cold|freezing|chilly)\b/g," ")+" warm ";
   else if(/(hot|sunny|boiling)\s+(day|weather|afternoon)|so hot|\bsummer\b|cool me down|هاوین/.test(t)) t=t.replace(/\bhot\b/g," ")+" cold ";
-  const want=Object.keys(KW).filter(k=>KW[k].some(w=>has(t,w)));
+  const noMeat=/(no|without|zero|not)\s+meat|vegetarian|vegan|بێ گۆشت|بی گوشت/.test(t);
+  const want=Object.keys(KW).filter(k=>KW[k].some(w=>has(t,w))).filter(k=>!(noMeat&&["beef","lamb","chicken","fish"].includes(k)));
+  if(noMeat && !want.includes("veg")) want.push("veg");
   // "for 4 friends" style numbers are not a budget
   const cap = /(for|بو)\s*\d/.test(t) && !/(under|less|below|max|کهمتر|اقل)/.test(t) ? null : budget(t);
   const cats=Object.keys(CATKW).filter(c=>CATKW[c].some(w=>has(t,w)));
@@ -233,7 +235,7 @@ function search(raw,sims){
     return {it,h,v}; };
   let scored=capped.map(sc).sort((a,b)=>b.v-a.v);
   const exact=scored.filter(x=>x.h===hard.length && (!named.size || named.has(x.it.id) || hard.length)); const list=(exact.length?exact:scored);
-  const per={}, picks=[]; for(const lim of [2,4]){ for(const x of list){ if(picks.includes(x.it)) continue; const k=x.it.r.id; if((per[k]||0)>=lim) continue; per[k]=(per[k]||0)+1; picks.push(x.it); if(picks.length>=8) break; } if(picks.length>=6) break; }
+  const per={}, same={}, picks=[]; for(const lim of [2,4]){ for(const x of list){ if(picks.includes(x.it)) continue; const k=x.it.r.id, nmk=x.it.en; if((per[k]||0)>=lim || (same[nmk]||0)>=lim) continue; per[k]=(per[k]||0)+1; same[nmk]=(same[nmk]||0)+1; picks.push(x.it); if(picks.length>=8) break; } if(picks.length>=6) break; }
   return {u, picks, exact:exact.length>0, tooCheap, places:new Set(picks.map(p=>p.r.id)).size};
 }
 // ---- UI ----
