@@ -282,8 +282,9 @@ function matchScore(hex){ if(!result) return null; const S=SEASONS[result.season
   let sc=100-dBest*1.25; if(dBad<dBest) sc-= (dBest-dBad)*0.8; return Math.max(12,Math.min(99,Math.round(sc))); }
 
 // ---------------------------------------------------------------- models
-async function makeTask(Cls,opts){ try{ return await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"GPU"}}); }
-  catch(e){ return await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"CPU"}}); } }
+const delegates=[];
+async function makeTask(Cls,opts){ try{ const t=await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"GPU"}}); delegates.push("GPU"); return t; }
+  catch(e){ console.warn("GPU not available, using CPU",e); delegates.push("CPU"); return await Cls.createFromOptions(vision,{...opts,baseOptions:{...opts.baseOptions,delegate:"CPU"}}); } }
 // ---- downloads: all three files at once, with real progress, saved in the browser cache for next time
 const WASM_URL=new URL("./lib/wasm/vision_wasm_internal.wasm",location.href).href;
 const FILES=[{u:WASM_URL,size:13793926},{u:SEG_URL,size:16371837},{u:FACE_URL,size:3758596}];
@@ -498,9 +499,9 @@ function classify({skin,hair,eye,wb,frames=1,agree=1}){
 const medLab=list=>{ const v=list.filter(Boolean); if(!v.length) return null; return [0,1,2].map(k=>median(v.map(x=>x[k]))); };
 async function analyzeLive(btn,c){ analyzingNow=true; try{ return await analyzeLive2(btn,c); } finally{ analyzingNow=false; } }
 async function analyzeLive2(btn,c){ // camera: measure many frames and combine them, so one bad frame or a flicker can't change the result
-  const N=10, got=[]; const t0=performance.now();
-  while(got.length<N && performance.now()-t0<5000){ await new Promise(r=>setTimeout(r,140)); if(!lastM||!lastM.lm) continue;
-    const r=measureFrame(lastM); if(!r.err) got.push(r); btn.textContent=c.analyzingN.replace("{n}",num(got.length)).replace("{t}",num(N)); }
+  const N=10, got=[]; const t0=performance.now(); let seen=null;
+  while(got.length<N && performance.now()-t0<9000){ await new Promise(r=>setTimeout(r,140)); if(!lastM||!lastM.lm||!lastM.faceSkin||lastM===seen) continue; seen=lastM; // wait for a full new frame
+    let r; try{ r=measureFrame(lastM); }catch(e){ continue; } if(!r.err) got.push(r); btn.textContent=c.analyzingN.replace("{n}",num(got.length)).replace("{t}",num(N)); }
   if(got.length<3) return {err:"noFace"};
   const comb={skin:medLab(got.map(g=>g.skin)),hair:got.filter(g=>g.hair).length>=got.length/2?medLab(got.map(g=>g.hair)):null,eye:medLab(got.map(g=>g.eye)),wb:got.filter(g=>g.wb).length>=got.length/2,frames:got.length};
   const per=got.map(g=>classify(g).season), first=classify({...comb}).season; comb.agree=per.filter(s=>s===first).length/per.length;
@@ -575,7 +576,7 @@ $("picker").oninput=e=>setColor(e.target.value);
 $("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").classList.remove("on"); };
 render();
 let lastDbg=null;
-window.__reng={get dbg(){return lastDbg;},get result(){return result;},analyze,setColor,get still(){return still;}};
+window.__reng={get delegates(){return delegates;},get dbg(){return lastDbg;},get result(){return result;},analyze,setColor,get still(){return still;}};
 </script>
 </body>
 </html>
