@@ -115,7 +115,7 @@ function drawCam(cam){ const c=$("heat").getContext("2d"); c.clearRect(0,0,300,3
   sc.putImageData(im,0,0); c.imageSmoothingEnabled=true; c.filter="blur(6px)"; c.drawImage(s,0,0,300,300); c.filter="none"; }
 
 async function run(src, truth, idx){ const c=L(); cur=idx; document.querySelectorAll('#thumbs button').forEach((b,i)=>b.classList.toggle('on',i===idx)); $("verdict").textContent=c.thinking; $("truth").textContent="";
-  const img=new Image(); img.src=src; await img.decode(); drawImg(img); if(!feat) await ready;
+  const img=new Image(); img.src=src; await img.decode(); drawImg(img); await ready;
   const r=analyze(img); last={...r,truth}; show(); }
 function show(){ const c=L(); if(!last) return; const p=last.p, pred=p>0.5?"none":"men", conf=Math.round((p>0.5?p:1-p)*100);
   $("verdict").textContent=`${pred==="men"?"🔴":"🟢"} ${c[pred]} · ${c.conf.replace("{p}",num(conf))}`; $("meter").style.width=conf+"%";
@@ -127,10 +127,10 @@ function drawThumbs(){ $("thumbs").innerHTML=samples.map((s,i)=>`<button class="
 function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
   for(const k of ["h1","sub","warn","pickT","upNote","camNote","howT"]) $(k).textContent=c[k]; $("langBtn").textContent=c.lang; $("upT").textContent=c.up; $("camBtn").textContent=c.cam;
   $("stats").innerHTML=c.stats.map(([v,k])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join(""); $("howL").innerHTML=c.how.map(x=>`<li>${x}</li>`).join(""); $("foot").innerHTML=c.foot;
-  $("load").textContent=feat?"":c.loading; show(); }
+  $("load").textContent=modelOk?"":c.loading; show(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
 render();
-const ready=loadModel().then(()=>{ $("load").textContent=""; });
+let modelOk=false; const ready=loadModel().then(()=>{ modelOk=true; $("load").textContent=""; });
 fetch("samples/samples.json").then(r=>r.json()).then(s=>{ samples=s; drawThumbs(); run(s[0].f,s[0].truth,0); });
 window.__bt={get last(){return last;}, run, get samples(){return samples;}};
 </script>
