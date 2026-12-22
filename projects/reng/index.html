@@ -317,7 +317,7 @@ function showLoading(t,p,mb){ const box=$("loading"); if(p>=100){ box.style.disp
 
 // ---------------------------------------------------------------- inference
 function nextTs(){ const t=performance.now(); lastTs = t<=lastTs? lastTs+1 : t; return lastTs; }
-let camFrame=0, faceLm=null, faceAge=99, analyzingNow=false, keepCache=null;
+let camFrame=0, faceLm=null, faceAge=99, faceT=-1e9, analyzingNow=false, keepCache=null;
 function infer(){ // runs both models on the work canvas, returns float masks + landmarks
   const t0=performance.now(), live=mode==="camera"; camFrame++;
   const ts=nextTs(); const r=seg.segmentForVideo(work,ts); const ms=r.confidenceMasks||[];
@@ -328,8 +328,8 @@ function infer(){ // runs both models on the work canvas, returns float masks + 
     mw:ms[0]?ms[0].width:work.width,mh:ms[0]?ms[0].height:work.height};
   if(r.close) r.close();
   // the face moves slowly: in the live mirror find it every 2nd frame, and keep the last one for a moment if a frame misses it
-  if(!live||analyzingNow||camFrame%2===0||!faceLm){ const fr=face.detectForVideo(work,nextTs()); const lm=(fr.faceLandmarks&&fr.faceLandmarks[0])||null; if(lm){ faceLm=lm; faceAge=0; } else faceAge++; } else faceAge++;
-  out.lm= live? (faceAge<12?faceLm:null) : (faceAge===0?faceLm:null); out.tInfer=performance.now()-t0; return out; }
+  if(!live||analyzingNow||camFrame%2===0||!faceLm){ const fr=face.detectForVideo(work,nextTs()); const lm=(fr.faceLandmarks&&fr.faceLandmarks[0])||null; if(lm){ faceLm=lm; faceAge=0; faceT=performance.now(); } else faceAge++; } else faceAge++;
+  out.lm= live? (performance.now()-faceT<600?faceLm:null) : (faceAge===0?faceLm:null); out.tInfer=performance.now()-t0; return out; }
 
 // ---------------------------------------------------------------- rendering
 function sizeWork(srcW,srcH,maxW){ const s=Math.min(1,maxW/srcW); work.width=Math.round(srcW*s); work.height=Math.round(srcH*s); view.width=work.width; view.height=work.height; }
