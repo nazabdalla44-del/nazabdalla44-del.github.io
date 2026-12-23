@@ -244,7 +244,9 @@ const DEFAULT_COLORS=["#FF5FA2","#E0115F","#FF6F3C","#FFD300","#C9E4A5","#3DDC97
 // ---------------------------------------------------------------- state
 let lang="en", vision=null, seg=null, face=null, labels=null;
 let mode=null, running=false, raf=0, lastTs=0, fpsT=0, fpsN=0, fps=0;
-let target="#FF5FA2", showVision=false, topOnly=true, before=false, result=null;
+// a shop page can open the mirror with a color: ?color=1f3a93
+const _qc=(new URLSearchParams(location.search).get("color")||"").replace(/[^0-9a-f]/gi,"");
+let target=_qc.length===6?"#"+_qc.toUpperCase():"#FF5FA2", showVision=false, topOnly=true, before=false, result=null;
 let lastLm=null, still=null, clothesMean=0.6;
 const $=id=>document.getElementById(id), L=()=>T[lang];
 const view=$("view"), vctx=view.getContext("2d",{willReadFrequently:true});

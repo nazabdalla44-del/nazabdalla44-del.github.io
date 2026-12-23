@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jil · AI shopping assistant for clothing stores | Demo by Naz Diyari</title>
+<style>
+  :root{--bg:#f6f4f1;--card:#fff;--ink:#1f1b24;--muted:#7d7684;--a:#1f1b24;--accent:#d4577b;--line:#e8e3df;--soft:#f3eee9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  .demo{background:var(--ink);color:#f3e9ef;text-align:center;font-size:.82rem;padding:8px 14px}
+  header{padding:22px 0 10px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .logo{font-family:Georgia,"Noto Naskh Arabic",serif;font-size:1.7rem;letter-spacing:.04em} .logo span{color:var(--accent)}
+  header p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .search{display:flex;gap:8px;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px}
+  .search input{flex:1;border:none;padding:10px 12px;font:inherit;font-size:1rem;outline:none;background:transparent}
+  .search button{border:none;border-radius:14px;padding:0 18px;background:var(--ink);color:#fff;font-weight:800;cursor:pointer}
+  .ex{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px} .ex button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font-size:.82rem;cursor:pointer;color:var(--ink)}
+  .ai{font-size:.78rem;color:var(--muted);margin-top:8px;min-height:1em}
+  .got{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:16px 0 8px;font-size:.9rem;color:var(--muted)} .got span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;color:var(--ink);font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s}
+  .item:hover{transform:translateY(-2px)}
+  .pic{aspect-ratio:1/1.05;background:radial-gradient(circle at 50% 35%,#fff,var(--soft));display:flex;align-items:center;justify-content:center;position:relative}
+  .pic svg{width:78%;height:78%}
+  .tagx{position:absolute;top:10px;inset-inline-start:10px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-size:.72rem;font-weight:800}
+  .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .body h3{margin:0;font-size:.95rem} .body .pr{font-weight:900;margin-top:auto} .body small{color:var(--muted);font-size:.78rem}
+  .sz{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px} .sz i{font-style:normal;font-size:.7rem;border:1px solid var(--line);border-radius:6px;padding:1px 5px} .sz i.out{opacity:.35;text-decoration:line-through}
+  .empty{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;color:var(--muted)}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:18px} .cat{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;cursor:pointer;font-weight:700;color:var(--ink)}
+  .modal{position:fixed;inset:0;background:rgba(20,15,25,.5);display:none;align-items:flex-end;justify-content:center;z-index:9} .modal.on{display:flex}
+  .sheet{background:#fff;border-radius:24px 24px 0 0;max-width:720px;width:100%;padding:18px;max-height:94vh;overflow:auto}
+  @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:24px}}
+  .det{display:grid;grid-template-columns:1fr 1.1fr;gap:16px} .det .pic{border-radius:18px}
+  .det h2{margin:0;font-size:1.3rem} .det .pr{font-size:1.3rem;font-weight:900;margin:6px 0}
+  .sizes{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} .sizes button{min-width:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px;cursor:pointer;font-weight:800;color:var(--ink)} .sizes button.on{background:var(--ink);color:#fff} .sizes button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+  .stock{font-size:.84rem;color:var(--muted)} .stock b.low{color:#d4577b}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:12px;background:var(--ink);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:8px;text-align:center;text-decoration:none}
+  .btn.wa{background:#25a35a} .btn.mirror{background:linear-gradient(135deg,#ff5fa2,#7c6cff)}
+  .ghost{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px;color:var(--ink)}
+  .look{margin-top:16px} .look h3{font-size:1rem;margin:0 0 8px} .look .row{display:flex;gap:8px;overflow-x:auto} .look .mini{flex:none;width:120px;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#fff} .look .mini .pic svg{width:70%;height:70%} .look .mini div.t{padding:6px 8px;font-size:.75rem}
+  .owner{margin-top:24px} .owner summary{cursor:pointer;font-weight:800}
+  .owner input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;margin-top:6px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 0 30px} footer a{color:var(--accent);font-weight:700}
+  @media(max-width:640px){.det{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"></div>
+<header><div class="wrap">
+  <div class="top"><div><div class="logo">JIL <span>·</span> <span id="shopName"></span></div><p id="hS"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></div>
+  <div class="search"><input id="q" dir="auto" onkeydown="if(event.key==='Enter')go()"><button onclick="go()" id="goBtn"></button></div>
+  <div class="ex" id="ex"></div>
+  <div class="ai" id="aiStat"></div>
+</div></header>
+<main class="wrap">
+  <div class="got" id="got"></div>
+  <div class="grid" id="grid"></div>
+  <div class="cats" id="cats"></div>
+  <details class="owner"><summary id="ownT"></summary><p class="note" id="ownP" style="color:var(--muted);font-size:.85rem"></p><input id="ownWa" dir="ltr" placeholder="0770 123 4567" onchange="saveWa(this.value)"></details>
+</main>
+<footer id="foot"></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
+<script src="ai-meaning.js"></script>
+<script>
+// ---------------- drawings of each kind of garment
+function garment(type,col,acc){ const c=col, d="rgba(0,0,0,.12)", l="rgba(255,255,255,.28)", a=acc||"#c9a14a";
+  const G={
+   dress:`<path d="M80 18h40l6 26-10 6 34 120H50l34-120-10-6z" fill="${c}"/><path d="M84 50h32" stroke="${d}" stroke-width="4"/><path d="M95 60l-20 110h14z" fill="${l}"/>`,
+   gown:`<path d="M82 14h36l4 30-8 8 46 128H40l46-128-8-8z" fill="${c}"/><path d="M78 56h44" stroke="${a}" stroke-width="5"/><path d="M96 64l-30 116h16z" fill="${l}"/>`,
+   blouse:`<path d="M70 26l20-8h20l20 8 34 28-14 22-16-12v94H66V64L50 76 36 54z" fill="${c}"/><path d="M90 18l10 18 10-18" fill="${d}"/><path d="M100 40v120" stroke="${d}" stroke-width="2" stroke-dasharray="2 8"/>`,
+   tshirt:`<path d="M72 24l16-6h24l16 6 36 26-16 24-18-12v98H70V62L52 74 36 50z" fill="${c}"/><path d="M88 18q12 14 24 0" fill="none" stroke="${d}" stroke-width="4"/><path d="M78 70h20v14H78z" fill="${l}"/>`,
+   shirt:`<path d="M70 24l18-6h24l18 6 34 30-14 22-16-12v96H66V64L50 76 36 54z" fill="${c}"/><path d="M88 18l12 16 12-16 -6 18h-12z" fill="#fff" opacity=".9"/><path d="M100 36v124" stroke="${d}" stroke-width="2"/><g fill="${d}">${[56,80,104,128].map(y=>`<circle cx="104" cy="${y}" r="2.5"/>`).join("")}</g>`,
+   jeans:`<path d="M64 20h72l6 160h-30l-12-110-12 110H58z" fill="${c}"/><path d="M64 34h72" stroke="${d}" stroke-width="4"/><path d="M100 34v36" stroke="${d}" stroke-width="2"/><path d="M70 40q12 10 22 0M108 40q12 10 22 0" fill="none" stroke="${a}" stroke-width="2"/>`,
+   trousers:`<path d="M66 20h68l4 160h-28l-10-112-10 112H62z" fill="${c}"/><path d="M66 32h68" stroke="${d}" stroke-width="5"/><path d="M84 36v140M116 36v140" stroke="${l}" stroke-width="2"/>`,
+   skirt:`<path d="M72 30h56l26 120H46z" fill="${c}"/><path d="M72 30h56v12H72z" fill="${d}"/><path d="M86 42l-14 108M114 42l14 108M100 42v108" stroke="${l}" stroke-width="3"/>`,
+   jacket:`<path d="M68 22l20-6h24l20 6 30 30-8 108h-30V80l-12 80H88L76 80v80H46L38 52z" fill="${c}"/><path d="M88 16l12 40 12-40" fill="${d}"/><path d="M100 56v100" stroke="${a}" stroke-width="3"/><path d="M60 110h22M118 110h22" stroke="${d}" stroke-width="4"/>`,
+   coat:`<path d="M68 18l20-6h24l20 6 30 32-6 132H44L38 50z" fill="${c}"/><path d="M88 12l12 46 12-46" fill="${d}"/><g fill="${a}"><circle cx="90" cy="80" r="4"/><circle cx="110" cy="80" r="4"/><circle cx="90" cy="110" r="4"/><circle cx="110" cy="110" r="4"/></g><path d="M100 58v122" stroke="${d}" stroke-width="2"/>`,
+   hoodie:`<path d="M70 30q30-34 60 0l34 26-14 22-16-12v96H66V66L50 78 36 56z" fill="${c}"/><path d="M80 32q20 26 40 0" fill="${d}"/><path d="M92 50v22M108 50v22" stroke="#fff" stroke-width="2.5"/><path d="M78 120h44v22H78z" fill="${d}"/>`,
+   abaya:`<path d="M80 14h40l40 40-14 14-10-8 14 120H50l14-120-10 8-14-14z" fill="${c}"/><path d="M100 22v158" stroke="${a}" stroke-width="3"/><path d="M84 18q16 20 32 0" fill="none" stroke="${a}" stroke-width="3"/>`,
+   kurdW:`<path d="M80 16h40l8 26-8 6 38 132H42l38-132-8-6z" fill="${c}"/><path d="M76 20l-30 34 12 12 26-22zM124 20l30 34-12 12-26-22z" fill="${c}"/><path d="M76 22h48l-4 40H80z" fill="${a}" opacity=".85"/><path d="M60 150h80" stroke="${a}" stroke-width="5"/><path d="M50 170h100" stroke="${a}" stroke-width="4"/>`,
+   kurdM:`<path d="M66 20h68l10 40-6 4 4 116h-30l-12-100-12 100H58l4-116-6-4z" fill="${c}"/><path d="M62 64h76v12H62z" fill="${a}"/><path d="M66 20l-24 30 12 10 18-18M134 20l24 30-12 10-18-18" fill="${c}"/><path d="M100 22v40" stroke="${d}" stroke-width="2"/>`,
+   suit:`<path d="M68 22l20-6h24l20 6 30 30-8 108H46L38 52z" fill="${c}"/><path d="M88 16l12 30 12-30v0" fill="#fff"/><path d="M96 34l4 10 4-10-4 50z" fill="${a}"/><path d="M88 16l12 60-22-40zM112 16l-12 60 22-40z" fill="${d}"/>`,
+   sneakers:`<path d="M30 120q10-30 40-34l30 10q30 8 52 14 18 6 18 22v10H30z" fill="${c}"/><path d="M30 142h140v10H30z" fill="#fff" stroke="${d}"/><path d="M70 96l10 20M84 100l10 20M98 104l10 18" stroke="#fff" stroke-width="4"/>`,
+   heels:`<path d="M40 130q30-6 60-40 10 30 60 40v10H128l-6 30h-8l2-30H40z" fill="${c}"/><path d="M40 130h120" stroke="${l}" stroke-width="3"/>`,
+   bag:`<path d="M70 70q0-34 30-34t30 34" fill="none" stroke="${c}" stroke-width="8"/><rect x="44" y="70" width="112" height="90" rx="16" fill="${c}"/><rect x="88" y="92" width="24" height="12" rx="3" fill="${a}"/><path d="M44 104h112" stroke="${d}" stroke-width="3"/>`,
+   scarf:`<path d="M70 30q30-14 60 0l-6 40q-24 12-48 0z" fill="${c}"/><path d="M78 66l-14 110h24l12-104M122 66l10 96h-22l-6-92" fill="${c}"/><path d="M64 176h24M110 162h22" stroke="${a}" stroke-width="4" stroke-dasharray="3 3"/>`
+  }; return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="60" ry="7" fill="rgba(0,0,0,.07)"/>${G[type]||G.tshirt}</svg>`; }
+// ---------------- the (made-up) shop's catalog
+const C={black:["#1f1b24","Black","ڕەش"],white:["#f4f1ea","White","سپی"],red:["#c8323c","Red","سوور"],pink:["#ef8fb0","Pink","پەمەیی"],blue:["#3c6fd1","Blue","شین"],navy:["#23305a","Navy","شینی تۆخ"],green:["#3e8a5a","Green","سەوز"],olive:["#6f7442","Olive","زەیتوونی"],beige:["#d8c3a2","Beige","بێژ"],brown:["#7a4f33","Brown","قاوەیی"],gray:["#8e9097","Gray","خۆڵەمێشی"],gold:["#c9a14a","Gold","ئاڵتوونی"],purple:["#7b4fb0","Purple","مۆر"],yellow:["#e8bd3a","Yellow","زەرد"],burgundy:["#7a1f35","Burgundy","سووری تۆخ"]};
+const M=[ // type, en, ku, gender, base price, colors, occasions, styles, season, sizes
+ ["gown","Evening gown","کراسی ئێوارە","w",95000,["black","burgundy","navy","gold","green"],["wedding","party"],["elegant"],"all","S M L"],
+ ["dress","Midi dress","کراسی ناوەند","w",45000,["black","pink","beige","blue","green"],["party","work","casual","eid"],["elegant","casual"],"summer","S M L XL"],
+ ["dress","Long sleeve modest dress","کراسی قۆڵدرێژی داپۆشراو","w",52000,["navy","brown","olive","black"],["work","university","eid"],["modest","elegant"],"winter","S M L XL"],
+ ["blouse","Silk blouse","بلووزی ئاوریشم","w",28000,["white","pink","beige","black"],["work","party"],["elegant"],"all","S M L"],
+ ["tshirt","Cotton T-shirt","تیشێرتی لۆکە","u",12000,["white","black","gray","pink","olive","navy"],["casual","university","sport"],["casual","basic"],"summer","S M L XL"],
+ ["shirt","Oxford shirt","کراسی ئۆکسفۆرد","m",27000,["white","blue","navy","gray"],["work","university"],["smart","casual"],"all","M L XL"],
+ ["jeans","Straight jeans","جینزی ڕاست","u",32000,["blue","black","gray"],["casual","university"],["casual"],"all","28 30 32 34"],
+ ["trousers","Wide-leg trousers","پانتۆڵی فراوان","w",34000,["beige","black","olive","white"],["work","casual"],["smart","elegant"],"all","S M L"],
+ ["trousers","Classic chinos","پانتۆڵی کلاسیک","m",30000,["beige","navy","olive","black"],["work","casual"],["smart"],"all","30 32 34 36"],
+ ["skirt","Pleated midi skirt","تەنووری پلیسە","w",26000,["black","beige","green","pink"],["work","university","party"],["elegant","modest"],"all","S M L"],
+ ["jacket","Denim jacket","چاکەتی جینز","u",42000,["blue","black"],["casual","university"],["casual"],"spring","S M L XL"],
+ ["jacket","Leather jacket","چاکەتی چەرم","u",85000,["black","brown"],["casual","party"],["bold"],"winter","S M L"],
+ ["coat","Wool coat","پاڵتۆی خوری","u",98000,["beige","black","gray","brown","navy"],["work","casual","wedding"],["elegant","warm"],"winter","S M L XL"],
+ ["hoodie","Oversized hoodie","هودی گەورە","u",29000,["gray","black","pink","olive","purple"],["casual","sport","university"],["cozy","casual"],"winter","S M L XL"],
+ ["abaya","Embroidered abaya","عەبای چنراو","w",65000,["black","navy","brown"],["eid","wedding","work"],["modest","elegant"],"all","S M L XL"],
+ ["kurdW","Kurdish dress (kras u kawa)","کراس و کەوای کوردی","w",120000,["purple","red","green","gold","blue","pink"],["newroz","wedding","eid"],["traditional","elegant"],"all","S M L XL"],
+ ["kurdM","Kurdish men's suit (rank u chogha)","ڕانک و چۆغەی پیاوانە","m",110000,["brown","gray","navy","olive","beige"],["newroz","wedding","eid"],["traditional"],"all","M L XL"],
+ ["suit","Slim suit","قاتی تەسک","m",145000,["navy","black","gray"],["wedding","work","party"],["elegant","smart"],"all","M L XL"],
+ ["sneakers","White sneakers","پێڵاوی وەرزشی سپی","u",38000,["white","black","pink"],["casual","sport","university"],["casual","sporty"],"all","38 39 40 41 42 43"],
+ ["heels","Block heels","پێڵاوی پاژنەدار","w",36000,["black","beige","gold","red"],["wedding","party","work"],["elegant"],"all","36 37 38 39 40"],
+ ["bag","Leather handbag","جانتای دەستی چەرم","w",48000,["black","brown","beige","burgundy"],["work","party","casual"],["elegant"],"all","One size"],
+ ["scarf","Chiffon hijab scarf","لەچکی شیفۆن","w",9000,["black","beige","pink","navy","white","olive"],["work","university","eid","casual"],["modest"],"all","One size"]
+];
+function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+const ITEMS=[]; M.forEach((m,mi)=>m[5].forEach((col,ci)=>{ const sizes=m[9].split(" "), stock={}; sizes.forEach(z=>stock[z]=hash(mi+col+z)%7===0?0:1+hash(z+col+mi)%5);
+  ITEMS.push({id:`i${mi}_${ci}`,type:m[0],en:m[1],ku:m[2],g:m[3],price:m[4]+((hash(col+mi)%5)-2)*1000,col,occ:m[6],sty:m[7],season:m[8],stock,isNew:hash("n"+mi+col)%5===0}); }));
+// ---------------- understanding a request
+const KW={type:{dress:["dress","کراس"],gown:["gown","evening dress","ball","کراسی ئێوارە","فستان"],blouse:["blouse","top","بلووز"],tshirt:["t-shirt","tshirt","tee","تیشێرت","تیشرت"],shirt:["shirt","button","قەمیس"],jeans:["jeans","denim","جینز"],trousers:["trousers","pants","chinos","پانتۆڵ","پانتۆل"],skirt:["skirt","تەنوور","تەنووره"],jacket:["jacket","چاکەت"],coat:["coat","پاڵتۆ","پالتو","مانتۆ"],hoodie:["hoodie","sweatshirt","هودی"],abaya:["abaya","عەبا","عبایە"],kurdW:["kurdish dress","kras","kawa","کەوا","کراس و کەوا","جلی کوردی ئافرەت"],kurdM:["rank","chogha","kurdish suit","ڕانک","چۆغە","شەروال"],suit:["suit","قات"],sneakers:["sneakers","trainers","shoes","پێڵاوی وەرزشی","پێڵاو"],heels:["heels","heel","پاژنە"],bag:["bag","handbag","purse","جانتا"],scarf:["scarf","hijab","headscarf","لەچک","حیجاب"]},
+ occ:{wedding:["wedding","زەماوەند","ئاهەنگ","bride","بووک"],party:["party","birthday","night out","ئاهەنگی","پارتی"],work:["work","office","interview","job","کار","ئۆفیس","دەوام"],university:["university","uni","school","college","زانکۆ","قوتابخانە","پەیمانگا"],sport:["gym","sport","workout","run","وەرزش","یاری"],casual:["casual","everyday","daily","ڕۆژانە","ئاسایی"],newroz:["newroz","nowruz","نەورۆز"],eid:["eid","جەژن"]},
+ g:{w:["women","woman","her","girl","ladies","female","ئافرەت","ژن","کچ","ئافرەتان"],m:["men","man","him","boy","male","guy","پیاو","کوڕ","پیاوان","پیاوانە"]},
+ sty:{modest:["modest","covered","داپۆشراو","ساتر"],elegant:["elegant","classy","fancy","chic","شیک","جوان"],cozy:["cozy","comfy","comfortable","warm","گەرم","ئاسوودە"],traditional:["traditional","kurdish","کوردی","فۆلکلۆر"]},
+ season:{winter:["winter","cold","زستان","سارد"],summer:["summer","hot","هاوین","گەرما"]}};
+function norm(s){ return (" "+s+" ").toLowerCase().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/ك/g,"ک").replace(/ي/g,"ی").replace(/[،,!?؟]/g," "); }
+// Kurdish words take endings (قاتی، کراسەکە), so Kurdish keywords match the start of a word; short English words must match a whole word
+function has(t,w){ if(/[\u0600-\u06FF]/.test(w)) return new RegExp(`(^|\\s)${w}`).test(t); return w.length<=3? new RegExp(`(^|[\\s])${w}([\\s]|$)`).test(t) : t.includes(w); }
+function understand(raw){ const t=norm(raw), u={types:[],occ:[],g:null,sty:[],season:null,colors:[],cap:null,size:null};
+  const sortedTypes=Object.entries(KW.type).sort((a,b)=>Math.max(...b[1].map(x=>x.length))-Math.max(...a[1].map(x=>x.length)));
+  let rest=t; for(const [k,ws] of sortedTypes){ const w=ws.find(w=>has(rest,w)); if(w){ u.types.push(k); rest=rest.replace(w," "); } }
+  if(u.types.includes("gown")) u.types=u.types.filter(x=>x!=="dress"); else if(u.types.includes("dress")) u.types.push("gown"); if(u.types.includes("kurdW")) u.types=u.types.filter(x=>x!=="dress"&&x!=="gown"); if(u.types.includes("sneakers")&&/heel|پاژنە/.test(t)) u.types=u.types.filter(x=>x!=="sneakers");
+  for(const k in KW.occ) if(KW.occ[k].some(w=>has(t,w))) u.occ.push(k);
+  for(const k in KW.g) if(KW.g[k].some(w=>has(t,w))) u.g=k;
+  for(const k in KW.sty) if(KW.sty[k].some(w=>has(t,w))) u.sty.push(k);
+  for(const k in KW.season) if(KW.season[k].some(w=>has(t,w))) u.season=k;
+  for(const k in C) if(has(t,k)||t.includes(C[k][2])) u.colors.push(k);
+  if(u.colors.includes("burgundy")) u.colors=u.colors.filter(x=>x!=="red"); if(u.colors.includes("navy")&&!/\bblue\b/.test(t.replace("navy blue",""))) u.colors=u.colors.filter(x=>x!=="blue");
+  const m=t.match(/(?:under|below|less than|max|up to|budget|کەمتر لە|خوار|تا|بە)\s*(\d[\d,.]*)\s*(k|هەزار|thousand)?/)||t.match(/(\d[\d,.]*)\s*(k|هەزار|thousand)/);
+  if(m){ let v=parseFloat(m[1].replace(/,/g,"")); if(m[2]||v<1000) v*=1000; u.cap=v; }
+  const s=t.match(/(?:size|in a size|قەبارە|سایز)\s*(xxl|xl|xs|s|m|l|\d{2})(?=\s|$)/); if(s) u.size=s[1].toUpperCase();
+  return u; }
+let lang="en", lastQ="", sims=null;
+function search(raw,simArr){ const u=understand(raw); let list=ITEMS.map((it,i)=>({it,i}));
+  if(u.types.length) list=list.filter(x=>u.types.includes(x.it.type));
+  if(u.g) list=list.filter(x=>x.it.g===u.g||x.it.g==="u");
+  if(u.colors.length) list=list.filter(x=>u.colors.includes(x.it.col));
+  if(u.cap) list=list.filter(x=>x.it.price<=u.cap);
+  if(u.size) list=list.filter(x=>x.it.stock[u.size]>0);
+  list.forEach(x=>{ let v=0; const it=x.it; v+=u.occ.filter(o=>it.occ.includes(o)).length*4; v+=u.sty.filter(s=>it.sty.includes(s)).length*3; if(u.season&&(it.season===u.season||it.season==="all")) v+=1; if(u.season==="winter"&&it.season==="summer") v-=3;
+    if(u.occ.length&&!u.occ.some(o=>it.occ.includes(o))) v-=5; if(simArr) v+=(simArr[x.i]-0.6)*30; if(u.cap) v+=it.price/u.cap; x.v=v; });
+  list.sort((a,b)=>b.v-a.v); const any=u.types.length||u.occ.length||u.g||u.colors.length||u.cap||u.sty.length||u.season||u.size;
+  return {u,list:(any||simArr)?list.slice(0,12):[],any}; }
+// ---------------- texts
+const T={
+ en:{lang:"کوردی",demo:"Demo by Naz Diyari · a made-up shop. Prices are in Iraqi dinar.",shop:"Jwan Style",hS:"Tell us what you need. Jil finds it, checks your size and builds the look.",ph:"e.g. a black dress for a wedding under 60k",go:"Find",
+  ex:["Black dress for a wedding under 100k","Something warm for university","Kurdish dress for Newroz","Men's suit for a wedding","Modest outfit for work","White sneakers size 39"],
+  aiDl:"🧠 Loading the AI that understands meaning… {p}%",aiLearn:"🧠 The AI is reading the catalog… {p}%",aiReady:"🧠 AI meaning search is on for English",
+  got:"Here's what I understood:",found:"{n} matches",none:"Nothing matches all of that. Try a bigger budget or another color.",all:"Browse by category",
+  t:{gown:"Evening gowns",dress:"Dresses",blouse:"Blouses",tshirt:"T-shirts",shirt:"Shirts",jeans:"Jeans",trousers:"Trousers",skirt:"Skirts",jacket:"Jackets",coat:"Coats",hoodie:"Hoodies",abaya:"Abayas",kurdW:"Kurdish dresses",kurdM:"Kurdish men's suits",suit:"Suits",sneakers:"Sneakers",heels:"Heels",bag:"Bags",scarf:"Scarves"},
+  occ:{wedding:"💍 Wedding",party:"🎉 Party",work:"💼 Work",university:"🎓 University",sport:"🏃 Sport",casual:"☕ Everyday",newroz:"🔥 Newroz",eid:"🌙 Eid"},g:{w:"👩 Women",m:"👨 Men"},
+  sty:{modest:"🧕 Modest",elegant:"✨ Elegant",cozy:"🧸 Cozy",traditional:"🪡 Traditional"},season:{winter:"❄️ Winter",summer:"☀️ Summer"},under:"💰 under {v}",size:"📏 size {s}",
+  newT:"NEW",inStock:"{n} left in size {s}",lowStock:"Only {n} left in size {s}!",outStock:"Size {s} is sold out",pickSize:"Pick your size",
+  ask:"📲 Ask the shop on WhatsApp",askMsg:"Hi! Is the {item} ({color}, size {size}, {price}) available? I saw it on your website.",noWa:"The shop hasn't added its WhatsApp number yet (bottom of the page).",
+  mirror:"🪞 Try this color on me in the AI mirror",lookT:"✨ Complete the look",close:"Close",
+  ownT:"🏪 For the shop owner",ownP:"Type your WhatsApp number and customers can ask about any item straight away.",foot:'Designed & built by <a href="../../">Naz Diyari</a> 💖 · works with the Reng AI mirror'},
+ ku:{lang:"English",demo:"نموونەیەکە لەلایەن ناز دیاری · دوکانێکی خەیاڵی. نرخەکان بە دیناری عێراقین.",shop:"جوان ستایل",hS:"پێمان بڵێ چیت پێویستە. جل دەیدۆزێتەوە، قەبارەکەت دەپشکنێت و جلێکی تەواوت بۆ ڕێک دەخات.",ph:"بۆ نموونە کراسێکی ڕەش بۆ زەماوەند بە ٦٠ هەزار",go:"بدۆزەرەوە",
+  ex:["کراسی ڕەش بۆ زەماوەند کەمتر لە ١٠٠ هەزار","شتێکی گەرم بۆ زانکۆ","کراس و کەوا بۆ نەورۆز","قاتی پیاوانە بۆ زەماوەند","جلی داپۆشراو بۆ کار","پێڵاوی وەرزشی سپی قەبارە ٣٩"],
+  aiDl:"🧠 بارکردنی ئەو AIیەی واتا تێدەگات… {p}%",aiLearn:"🧠 AI کاتالۆگەکە دەخوێنێتەوە… {p}%",aiReady:"🧠 گەڕانی واتا بە AI بۆ ئینگلیزی چالاکە، بۆ کوردی وشەکان بەکاردێن",
+  got:"ئەمە ئەوەیە کە تێگەیشتم:",found:"{n} دانە",none:"هیچ شتێک لەگەڵ هەموو ئەوانە ناگونجێت. بودجەی زیاتر یان ڕەنگێکی تر تاقی بکەرەوە.",all:"بەپێی جۆر بگەڕێ",
+  t:{gown:"کراسی ئێوارە",dress:"کراس",blouse:"بلووز",tshirt:"تیشێرت",shirt:"قەمیس",jeans:"جینز",trousers:"پانتۆڵ",skirt:"تەنووری",jacket:"چاکەت",coat:"پاڵتۆ",hoodie:"هودی",abaya:"عەبا",kurdW:"کراس و کەوا",kurdM:"ڕانک و چۆغە",suit:"قات",sneakers:"پێڵاوی وەرزشی",heels:"پێڵاوی پاژنەدار",bag:"جانتا",scarf:"لەچک"},
+  occ:{wedding:"💍 زەماوەند",party:"🎉 ئاهەنگ",work:"💼 کار",university:"🎓 زانکۆ",sport:"🏃 وەرزش",casual:"☕ ڕۆژانە",newroz:"🔥 نەورۆز",eid:"🌙 جەژن"},g:{w:"👩 ئافرەتان",m:"👨 پیاوان"},
+  sty:{modest:"🧕 داپۆشراو",elegant:"✨ شیک",cozy:"🧸 گەرم و ئاسوودە",traditional:"🪡 کوردی"},season:{winter:"❄️ زستان",summer:"☀️ هاوین"},under:"💰 کەمتر لە {v}",size:"📏 قەبارە {s}",
+  newT:"نوێ",inStock:"{n} دانە ماوە لە قەبارە {s}",lowStock:"تەنها {n} دانە ماوە لە قەبارە {s}!",outStock:"قەبارە {s} نەماوە",pickSize:"قەبارەکەت هەڵبژێرە",
+  ask:"📲 لە دوکانەکە بپرسە بە واتسئاپ",askMsg:"Hi! Is the {item} ({color}, size {size}, {price}) available? I saw it on your website.",noWa:"دوکانەکە هێشتا ژمارەی واتسئاپی دانەناوە (خوارەوەی پەڕەکە).",
+  mirror:"🪞 ئەم ڕەنگە لە ئاوێنەی AIدا لەسەر خۆم تاقی بکەرەوە",lookT:"✨ جلەکەت تەواو بکە",close:"داخستن",
+  ownT:"🏪 بۆ خاوەنی دوکان",ownP:"ژمارەی واتسئاپەکەت بنووسە و کڕیاران دەتوانن ڕاستەوخۆ دەربارەی هەر کاڵایەک بپرسن.",foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · لەگەڵ ئاوێنەی AIی ڕەنگ کار دەکات'}
+};
+const $=id=>document.getElementById(id), L=()=>T[lang]; const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>lang==="ku"?ku(s):String(s);
+const money=v=>lang==="ku"?ku(v.toLocaleString("en-US"))+" دینار":v.toLocaleString("en-US")+" IQD";
+const nameOf=it=>lang==="ku"?it.ku:it.en, colName=k=>lang==="ku"?C[k][2]:C[k][1];
+const accentFor=col=>["gold","yellow","beige","white"].includes(col)?"#8a6a2a":"#c9a14a";
+function card(it){ const c=L(); return `<div class="item" onclick="openItem('${it.id}')"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}${it.isNew?`<span class="tagx">${c.newT}</span>`:""}</div>
+  <div class="body"><h3>${nameOf(it)}</h3><small>${colName(it.col)} · ${it.occ.map(o=>c.occ[o].split(" ")[0]).join(" ")}</small><div class="sz">${Object.entries(it.stock).map(([z,n])=>`<i class="${n?"":"out"}">${num(z)}</i>`).join("")}</div><div class="pr">${money(it.price)}</div></div></div>`; }
+function chips(u){ const c=L(), out=[]; u.types.forEach(t=>out.push(c.t[t])); if(u.g) out.push(c.g[u.g]); u.colors.forEach(k=>out.push(`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${C[k][0]};border:1px solid #0002"></i> ${colName(k)}`)); u.occ.forEach(o=>out.push(c.occ[o])); u.sty.forEach(s=>out.push(c.sty[s])); if(u.season) out.push(c.season[u.season]); if(u.cap) out.push(c.under.replace("{v}",money(u.cap))); if(u.size) out.push(c.size.replace("{s}",num(u.size))); return out; }
+async function go(text){ const c=L(); text=(text??$("q").value).trim(); $("q").value=text; lastQ=text; if(!text){ showAll(); return; }
+  const sim= (window.MeaningAI&&MeaningAI.ready&&!/[\u0600-\u06FF]/.test(text))? await MeaningAI.score(text).catch(()=>null) : null; sims=sim;
+  const r=search(text,sim); const ch=chips(r.u).concat(sim?["🧠 AI"]:[]);
+  $("got").innerHTML=`${c.got} ${ch.map(x=>`<span>${x}</span>`).join("")} · ${c.found.replace("{n}",num(r.list.length))}`;
+  $("grid").innerHTML=r.list.length? r.list.map(x=>card(x.it)).join("") : `<div class="empty">${c.none}</div>`; }
+function showAll(type){ const c=L(); const list= type? ITEMS.filter(i=>i.type===type) : ITEMS.filter(i=>i.isNew).concat(ITEMS.filter(i=>!i.isNew)).slice(0,12);
+  $("got").innerHTML= type? `<span>${c.t[type]}</span> · ${c.found.replace("{n}",num(list.length))}` : ""; $("grid").innerHTML=list.map(card).join(""); }
+let curItem=null, curSize=null;
+function lookFor(it){ // matching pieces: a top + bottom + shoes + bag, in colors that go together
+  const neutral=["black","white","beige","gray","navy","brown"], ok=col=>neutral.includes(col)||col===it.col;
+  const want= ["dress","gown","kurdW","abaya"].includes(it.type)? ["heels","bag","scarf","coat"] : ["blouse","tshirt","shirt","hoodie"].includes(it.type)? ["jeans","trousers","skirt","sneakers"] : ["jeans","trousers","skirt"].includes(it.type)? ["blouse","tshirt","shirt","jacket","sneakers"] : it.type==="suit"||it.type==="kurdM"? ["shirt","coat","sneakers"] : ["tshirt","jeans","jacket","bag"];
+  const out=[]; for(const t of want){ const c=ITEMS.filter(x=>x.type===t&&x.id!==it.id&&ok(x.col)&&(x.g===it.g||x.g==="u"||it.g==="u")&&x.occ.some(o=>it.occ.includes(o))); if(c.length) out.push(c[hash(it.id+t)%c.length]); }
+  return out.slice(0,4); }
+function openItem(id){ const c=L(), it=ITEMS.find(x=>x.id===id); curItem=it; curSize=Object.keys(it.stock).find(z=>it.stock[z]>0)||null; drawItem(); $("modal").classList.add("on"); }
+function drawItem(){ const c=L(), it=curItem, n=curSize?it.stock[curSize]:0, wa=waNum(getWa());
+  const msg=c.askMsg.replace("{item}",it.en).replace("{color}",C[it.col][1]).replace("{size}",curSize||"-").replace("{price}",it.price.toLocaleString("en-US")+" IQD");
+  const tops=["dress","gown","blouse","tshirt","shirt","jacket","coat","hoodie","abaya","kurdW","kurdM","suit"].includes(it.type);
+  $("sheet").innerHTML=`<div class="det"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}</div><div><h2>${nameOf(it)}</h2><div class="stock">${colName(it.col)} · ${it.occ.map(o=>c.occ[o]).join(" · ")}</div><div class="pr">${money(it.price)}</div>
+   <div class="stock">${c.pickSize}</div><div class="sizes">${Object.entries(it.stock).map(([z,q])=>`<button class="${z===curSize?"on":""}" ${q?"":"disabled"} onclick="curSize='${z}';drawItem()">${num(z)}</button>`).join("")}</div>
+   <div class="stock">${curSize? (n<=2?`<b class="low">${c.lowStock.replace("{n}",num(n)).replace("{s}",num(curSize))}</b>`:c.inStock.replace("{n}",num(n)).replace("{s}",num(curSize))) : ""}</div>
+   ${wa?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.ask}</a>`:`<div class="stock" style="margin-top:8px">📲 ${c.noWa}</div>`}
+   ${tops?`<a class="btn mirror" href="../reng/?color=${C[it.col][0].slice(1)}" target="_blank" rel="noopener">${c.mirror}</a>`:""}<button class="ghost" onclick="closeM()">${c.close}</button></div></div>
+   <div class="look"><h3>${c.lookT}</h3><div class="row">${lookFor(it).map(x=>`<div class="mini" onclick="openItem('${x.id}')"><div class="pic">${garment(x.type,C[x.col][0],accentFor(x.col))}</div><div class="t">${nameOf(x)}<br><b>${money(x.price)}</b></div></div>`).join("")}</div></div>`; }
+function closeM(){ $("modal").classList.remove("on"); }
+function getWa(){ try{ return localStorage.getItem("jil_wa")||""; }catch(e){ return ""; } }
+function saveWa(v){ try{ localStorage.setItem("jil_wa",v.trim()); }catch(e){} }
+function waNum(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
+// ---------------- AI meaning search (same in-browser language model as Birsima)
+const AI_TEXTS=ITEMS.map(it=>`${C[it.col][1]} ${it.en} for ${it.g==="w"?"women":it.g==="m"?"men":"anyone"}. Good for ${it.occ.join(", ")}. Style: ${it.sty.join(", ")}. ${it.season==="winter"?"Warm, for cold winter days.":it.season==="summer"?"Light, for hot summer days.":""}`);
+function drawAi(st,p){ const c=L(), el=$("aiStat"); el.textContent= st==="download"? c.aiDl.replace("{p}",num(p||0)) : st==="learn"? c.aiLearn.replace("{p}",num(p||0)) : st==="ready"? c.aiReady : ""; }
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("shopName").textContent=c.shop; $("hS").textContent=c.hS; $("q").placeholder=c.ph; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot; $("ownT").textContent=c.ownT; $("ownP").textContent=c.ownP; $("ownWa").value=getWa();
+  $("ex").innerHTML=c.ex.map(x=>`<button onclick="go('${x}')">${x}</button>`).join("");
+  $("cats").innerHTML=`<span style="align-self:center;color:var(--muted);font-size:.85rem;flex:none">${c.all}:</span>`+Object.keys(c.t).map(k=>`<button class="cat" onclick="$('q').value='';showAll('${k}')">${c.t[k]}</button>`).join("");
+  if(window.MeaningAI) drawAi(MeaningAI.state); if(lastQ) go(lastQ); else showAll(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+setTimeout(()=>{ if(window.MeaningAI&&MeaningAI.state==="idle") MeaningAI.init({texts:AI_TEXTS,key:"jil",onStatus:drawAi}); },1500);
+window.__jil={understand,search,ITEMS};
+</script>
+</body>
+</html>
