@@ -24,3 +24,6 @@ Checked and run in November 2026. Fix: The web page file was empty, so I rebuilt
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs all five trained models in the browser: every tree of the Random Forest (100), XGBoost (150) and Decision Tree is exported to `model.json`, with the KNN data, K-Means centers, encoders and scaler. Results match Python to 4 decimal places. Move the scent sliders and the pick updates instantly, with a radar chart of your taste vs the perfume.

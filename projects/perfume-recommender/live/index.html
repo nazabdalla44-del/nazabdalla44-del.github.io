@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfume Finder · 5 ML models live | Naz Diyari</title>
+<style>
+  :root{--bg:#fff7f3;--card:#fff;--line:#f1dfd8;--ink:#3a2530;--muted:#8d7280;--a:#d94f86;--b:#b07ad9;--gold:#c99a4e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 90% -10%,#ffe0ec,transparent),radial-gradient(800px 500px at -10% 10%,#efe4ff,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h1{margin:0;font-size:1.5rem;font-family:Georgia,"Noto Naskh Arabic",serif} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 10px 30px rgba(217,79,134,.07)}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted)}
+  .s{display:grid;grid-template-columns:28px 1fr 34px;gap:8px;align-items:center;margin:6px 0}
+  .s span{font-size:1.25rem} .s input{width:100%;accent-color:var(--a)} .s b{text-align:end;font-size:.9rem}
+  .s label{grid-column:2;font-size:.8rem;color:var(--muted);margin-bottom:-6px}
+  .seg{display:flex;background:#f7ece8;border-radius:12px;padding:3px;margin:4px 0 10px}
+  .seg button{flex:1;border:none;background:none;border-radius:9px;padding:7px 4px;font-size:.82rem;cursor:pointer;color:var(--muted);font-weight:700}
+  .seg button.on{background:#fff;color:var(--a);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+  .lbl{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .pick{display:flex;gap:16px;align-items:center}
+  .bottle{flex:none;width:92px;height:120px}
+  .pick h3{margin:0;font-family:Georgia,serif;font-size:1.4rem} .pick .br{color:var(--muted)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .chips span{background:#fbeef3;color:var(--a);border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:700}
+  .models{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .models div{background:#fbf5f8;border-radius:14px;padding:8px;text-align:center} .models b{display:block;font-size:1.2rem} .models small{color:var(--muted);font-size:.74rem}
+  .radar{display:flex;justify-content:center;margin-top:8px} .legend{display:flex;gap:14px;justify-content:center;font-size:.8rem;color:var(--muted)} .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+  .list{margin-top:10px} .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:.9rem;cursor:pointer} .row:first-child{border-top:none} .row.on b{color:var(--a)}
+  .pipe{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--muted);margin-top:12px} .pipe span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="grid">
+    <div class="card"><h2 id="quizT"></h2><div id="quiz"></div></div>
+    <div class="card">
+      <div class="pick" id="pick"></div>
+      <div class="models" id="models"></div>
+      <div class="radar"><svg id="radar" width="300" height="270" viewBox="0 0 300 270"></svg></div>
+      <div class="legend" id="legend"></div>
+      <h2 id="shortT" style="margin-top:14px"></h2><div class="list" id="list"></div>
+      <div class="pipe" id="pipe"></div>
+    </div>
+  </div>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const SCENTS=[["floral","🌸"],["woody","🪵"],["fresh","🌊"],["spicy","🌶️"],["sweet","🍯"],["citrus","🍋"],["musky","🤍"],["green","🌿"]];
+const T={
+ en:{lang:"کوردی",h1:"🌸 Find your perfume",sub:"My hybrid recommender: 5 machine-learning models (KNN, Random Forest, XGBoost, Decision Tree, K-Means) work together, live in your browser.",
+  quizT:"Your scent quiz",age:"Age group",gender:"Perfume for",intensity:"How strong?",sc:{floral:"Floral",woody:"Woody",fresh:"Fresh",spicy:"Spicy",sweet:"Sweet",citrus:"Citrus",musky:"Musky",green:"Green"},
+  vals:{"18-24":"18–24","25-34":"25–34","35-44":"35–44","45+":"45+",Female:"Her",Male:"Him",Unisex:"Anyone",Subtle:"Subtle",Moderate:"Moderate",Strong:"Strong"},
+  by:"by {b}",acc:"{a} accord",lon:"⏳ lasts ~{h} h",sil:"💨 projection {s}/5",price:{Budget:"💰 budget",Mid:"💰💰 mid",Luxury:"💎 luxury"},family:"your scent family: {f}",
+  m:["Random Forest","XGBoost","Decision Tree"],mSub:["100 trees","150 boosted trees","second opinion"],rating:"predicted rating /5",
+  you:"Your taste",it:"This perfume",shortT:"The 5 perfumes KNN shortlisted (ranked by RF + XGBoost)",pipe:["🎯 KNN finds 5 nearest","🌲 RF + ⚡ XGBoost predict your rating","🌳 Decision Tree double-checks"],
+  howT:"How it works",how:["KNN compares your 8 scent scores with 600 past quiz answers and shortlists the 5 closest perfumes.","For each one it builds the same 25 features I trained on (you + the perfume), scales them, and Random Forest (100 trees) and XGBoost (150 trees) predict how much you'd rate it.","The pick is the one with the best average of the two. A small Decision Tree gives a second opinion.","K-Means puts your taste into one of 8 scent families. Every tree from my trained models is exported to run here, and the results match Python.","Trained on a 5,000-row synthetic quiz dataset, so the perfume names are made up."],
+  foot:'Built and trained by <a href="../../../">Naz Diyari</a> · scikit-learn + XGBoost → JavaScript'},
+ ku:{lang:"English",h1:"🌸 بۆنی خۆت بدۆزەرەوە",sub:"پێشنیارکەرە تێکەڵەکەم: ٥ مۆدێلی فێربوونی ئامێر (KNN، Random Forest، XGBoost، Decision Tree، K-Means) پێکەوە کار دەکەن، ڕاستەوخۆ لە وێبگەڕەکەتدا.",
+  quizT:"پرسیارەکانی بۆن",age:"تەمەن",gender:"بۆن بۆ",intensity:"چەند بەهێز؟",sc:{floral:"گوڵ",woody:"دار",fresh:"تازە",spicy:"بەهارات",sweet:"شیرین",citrus:"لیمۆیی",musky:"مسک",green:"سەوز"},
+  vals:{"18-24":"١٨–٢٤","25-34":"٢٥–٣٤","35-44":"٣٥–٤٤","45+":"٤٥+",Female:"ئافرەت",Male:"پیاو",Unisex:"هەموو کەس",Subtle:"سووک",Moderate:"مامناوەند",Strong:"بەهێز"},
+  by:"لە {b}",acc:"بۆنی {a}",lon:"⏳ نزیکەی {h} کاتژمێر دەمێنێت",sil:"💨 بڵاوبوونەوە {s}/٥",price:{Budget:"💰 هەرزان",Mid:"💰💰 مامناوەند",Luxury:"💎 گران"},family:"خێزانی بۆنەکەت: {f}",
+  m:["Random Forest","XGBoost","Decision Tree"],mSub:["١٠٠ دار","١٥٠ داری بەهێزکراو","ڕای دووەم"],rating:"نمرەی پێشبینیکراو /٥",
+  you:"حەزی تۆ",it:"ئەم بۆنە",shortT:"ئەو ٥ بۆنەی KNN هەڵیبژاردن (ڕیزکراو بە RF + XGBoost)",pipe:["🎯 KNN ٥ نزیکترین دەدۆزێتەوە","🌲 RF + ⚡ XGBoost نمرەکەت پێشبینی دەکەن","🌳 Decision Tree دووبارە دەپشکنێت"],
+  howT:"چۆن کار دەکات",how:["KNN ٨ نمرەی بۆنەکەت لەگەڵ ٦٠٠ وەڵامی پێشوو بەراورد دەکات و ٥ نزیکترین بۆن هەڵدەبژێرێت.","بۆ هەر یەکێک هەمان ٢٥ تایبەتمەندی ڕاهێنان دروست دەکات (تۆ + بۆنەکە)، ستانداردیان دەکات، و Random Forest (١٠٠ دار) و XGBoost (١٥٠ دار) پێشبینی دەکەن چەندت بەدڵ دەبێت.","هەڵبژاردەکە ئەوەیە کە باشترین تێکڕای هەردووکیانی هەیە. Decision Treeیەکی بچووک ڕای دووەم دەدات.","K-Means حەزەکەت دەخاتە یەکێک لە ٨ خێزانی بۆن. هەموو دارێکی مۆدێلە ڕاهێنراوەکانم بۆ ئێرە گوازراونەتەوە و ئەنجامەکان وەک پایثۆنن.","لەسەر داتایەکی دەستکردی ٥٬٠٠٠ ڕیز ڕاهێنراوە، بۆیە ناوی بۆنەکان دروستکراون."],
+  foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · scikit-learn + XGBoost ← JavaScript'}
+};
+let lang="en", M=null, sel=0, res=null;
+const Q={age:"18-24",gender:"Female",intensity:"Strong",p:{floral:8,woody:3,fresh:4,spicy:2,sweet:7,citrus:5,musky:4,green:2}};
+const $=id=>document.getElementById(id), L=()=>T[lang]; const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"):String(s);
+// ---- the five models, run from exported trees
+const skTree=(t,x)=>{ const [f,th,l,r,v]=t; let n=0; while(l[n]!==-1) n= Math.fround(x[f[n]])<=th[n]? l[n] : r[n]; return v[n]; };
+const xgbTree=(t,x)=>{ const [f,c,l,r]=t; let n=0; while(l[n]!==-1) n= Math.fround(x[f[n]])<Math.fround(c[n])? l[n] : r[n]; return c[n]; };
+function recommend(){ const keys=SCENTS.map(s=>s[0]), pref=keys.map(k=>Q.p[k]);
+  const d=M.knnX.map((row,i)=>[row.reduce((s,v,j)=>s+(v-pref[j])**2,0),i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,5).map(x=>x[1]);
+  const C=M.invCols, enc=(k,v)=>M.cats[k].indexOf(v);
+  const rows=d.map(i=>{ const p=Object.fromEntries(C.map((c,j)=>[c,M.inv[i][j]]));
+    const x=[enc("user_age_group",Q.age),enc("user_gender",Q.gender),enc("preferred_intensity",Q.intensity),...pref,enc("brand",p.brand),enc("main_accord",p.main_accord),p.longevity_hours,p.sillage,enc("price_tier",p.price_tier),p.cluster_label,...keys.map(k=>p["perfume_"+k])];
+    const xs=x.map((v,j)=>(v-M.mean[j])/M.scale[j]);
+    const rf=M.rf.reduce((s,t)=>s+skTree(t,xs),0)/M.rf.length, xg=M.xgbBase+M.xgb.reduce((s,t)=>s+xgbTree(t,xs),0), dt=skTree(M.dt,x);
+    return {i,p,rf,xg,dt,score:(rf+xg)/2}; }).sort((a,b)=>b.score-a.score);
+  const fam=M.km.map((c,i)=>[c.reduce((s,v,j)=>s+(v-pref[j])**2,0),i]).sort((a,b)=>a[0]-b[0])[0][1];
+  return {rows,fam,famAccord:keys[M.km[fam].indexOf(Math.max(...M.km[fam]))]}; }
+
+function quizHTML(){ const t=L(), seg=(k,opts)=>`<div class="seg">${opts.map(v=>`<button class="${Q[k]===v?"on":""}" onclick="Q.${k}='${v}';run()">${t.vals[v]}</button>`).join("")}</div>`;
+  return `<div class="lbl">${t.age}</div>${seg("age",["18-24","25-34","35-44","45+"])}<div class="lbl">${t.gender}</div>${seg("gender",["Female","Male","Unisex"])}<div class="lbl">${t.intensity}</div>${seg("intensity",["Subtle","Moderate","Strong"])}`+
+    SCENTS.map(([k,e])=>`<div class="s"><span>${e}</span><div><label>${t.sc[k]}</label><input type="range" min="1" max="10" step="1" value="${Q.p[k]}" oninput="Q.p.${k}=+this.value;this.closest('.s').querySelector('b').textContent=num(this.value);run(true)"></div><b>${num(Q.p[k])}</b></div>`).join(""); }
+function bottle(accord){ const col={floral:"#f497b8",woody:"#b98a5e",fresh:"#7cc8e8",spicy:"#e0734f",sweet:"#e9a7d0",citrus:"#f3c743",musky:"#d9cfe8",green:"#86c58a"}[accord.toLowerCase()]||"#d94f86";
+  return `<svg class="bottle" viewBox="0 0 92 120"><rect x="36" y="4" width="20" height="16" rx="4" fill="#c99a4e"/><rect x="40" y="18" width="12" height="10" fill="#e8d3a6"/><path d="M14 40q0-12 12-12h40q12 0 12 12v60q0 14-14 14H28q-14 0-14-14z" fill="${col}" opacity=".85"/><path d="M22 44q0-6 6-6h8v66h-6q-8 0-8-8z" fill="#fff" opacity=".35"/><rect x="26" y="62" width="40" height="22" rx="4" fill="#fff" opacity=".9"/><text x="46" y="77" font-size="9" text-anchor="middle" fill="#3a2530" font-family="Georgia">N·D</text></svg>`; }
+function radar(you,it){ const cx=150,cy=135,R=105, n=8, pt=(v,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*v/10, cy+Math.sin(a)*R*v/10]; };
+  let g=""; for(const r of [2.5,5,7.5,10]) g+=`<polygon points="${[...Array(n).keys()].map(i=>pt(r,i).join(",")).join(" ")}" fill="none" stroke="#f1dfd8"/>`;
+  SCENTS.forEach(([k,e],i)=>{ const [x,y]=pt(11.6,i); g+=`<text x="${x}" y="${y+5}" font-size="16" text-anchor="middle">${e}</text>`; });
+  const poly=(vals,c,o)=>`<polygon points="${vals.map((v,i)=>pt(v,i).join(",")).join(" ")}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-width="2"/>`;
+  $("radar").innerHTML=g+poly(it,"#b07ad9",.25)+poly(you,"#d94f86",.25); }
+function show(){ if(!res) return; const t=L(), r=res.rows[sel], p=r.p, keys=SCENTS.map(s=>s[0]);
+  $("pick").innerHTML=`${bottle(p.main_accord)}<div><h3>${p.perfume_name}</h3><div class="br">${t.by.replace("{b}",p.brand)} · ${t.acc.replace("{a}",t.sc[p.main_accord.toLowerCase()]||p.main_accord)}</div>
+    <div class="chips"><span>${t.lon.replace("{h}",num(p.longevity_hours))}</span><span>${t.sil.replace("{s}",num(p.sillage))}</span><span>${t.price[p.price_tier]||p.price_tier}</span><span>${t.family.replace("{f}",SCENTS.find(s=>s[0]===res.famAccord)[1]+" "+t.sc[res.famAccord])}</span></div></div>`;
+  $("models").innerHTML=[r.rf,r.xg,r.dt].map((v,i)=>`<div><b>${num(v.toFixed(2))}</b><small>${t.m[i]} · ${t.mSub[i]}</small></div>`).join("");
+  radar(keys.map(k=>Q.p[k]),keys.map(k=>Math.min(10,p["perfume_"+k])));
+  $("legend").innerHTML=`<span><i style="background:#d94f86"></i>${t.you}</span><span><i style="background:#b07ad9"></i>${t.it}</span><span>${t.rating}</span>`;
+  $("list").innerHTML=res.rows.map((x,i)=>`<div class="row ${i===sel?"on":""}" onclick="sel=${i};show()"><span>${i+1}. <b>${x.p.perfume_name}</b> · ${x.p.brand}</span><span>⭐ ${num(x.score.toFixed(2))}</span></div>`).join("");
+  $("pipe").innerHTML=t.pipe.map(x=>`<span>${x}</span>`).join("→"); }
+let raf=0; function run(soft){ if(!M) return; sel=0; res=recommend(); if(!soft) $("quiz").innerHTML=quizHTML(); show(); }
+function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","quizT","shortT","howT"]) $(k).textContent=t[k]; $("langBtn").textContent=t.lang; $("foot").innerHTML=t.foot; $("howL").innerHTML=t.how.map(x=>`<li>${x}</li>`).join(""); $("quiz").innerHTML=quizHTML(); show(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+fetch("model.json").then(r=>r.json()).then(m=>{ M=m; run(); });
+window.__perf={recommend, Q, get M(){return M;}};
+</script>
+</body>
+</html>
