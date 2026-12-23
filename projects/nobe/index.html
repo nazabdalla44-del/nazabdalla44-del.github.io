@@ -92,7 +92,23 @@ const SVC=[
  {id:"facial",e:"🧖‍♀️",min:60,p:25000,st:["dilan"],en:"Facial",ku:"خاوێنکردنەوەی پێست",kw:["facial","skin","face","cleaning","پێست","ڕووخسار","فەیشەڵ"]}
 ];
 const STAFF={shno:{n:"Shno",k:"شنۆ",c:"#c2417a",r:{en:"Hair",ku:"قژ"}},lana:{n:"Lana",k:"لانە",c:"#7a5bd6",r:{en:"Hair & makeup",ku:"قژ و مکیاج"}},rozhin:{n:"Rozhin",k:"ڕۆژین",c:"#2a9d74",r:{en:"Nails",ku:"نینۆک"}},dilan:{n:"Dilan",k:"دیلان",c:"#d98a2b",r:{en:"Makeup, brows & skin",ku:"مکیاج، برۆ و پێست"}}};
-const HOURS=d=>d.getDay()===5?[14*60,20*60]:[10*60,20*60]; // Friday opens later
+let HOURS=d=>d.getDay()===5?[14*60,20*60]:[10*60,20*60]; // Friday opens later
+// ---------------- "made for your shop": ?shop=<file in shops/> or ?cfg=<settings from the kit page>
+const SHOP=(()=>{ const clean=v=> typeof v==="string"? v.replace(/[<>"'`&\\]/g,"").slice(0,80) : Array.isArray(v)? v.slice(0,30).map(clean) : (v&&typeof v==="object")? Object.fromEntries(Object.entries(v).slice(0,40).map(([k,x])=>[clean(k),clean(x)])) : (typeof v==="number"&&isFinite(v))? v : (typeof v==="boolean"? v : null);
+  try{ const q=new URLSearchParams(location.search); let o=null; const c=q.get("cfg"), sh=q.get("shop");
+    if(c) o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,"+").replace(/_/g,"/")),ch=>ch.charCodeAt(0))));
+    else if(sh&&/^[a-z0-9-]{1,40}$/.test(sh)){ const x=new XMLHttpRequest(); x.open("GET","shops/"+sh+".json",false); x.send(); if(x.status===200){ o=JSON.parse(x.responseText); o.slug=sh; } }
+    if(!o||!o.name) return null; o=clean(o); o.slug=String(o.slug||o.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,30)||"shop";
+    const col=x=>/^#[0-9a-f]{6}$/i.test(x||"")?x:null; o.color=col(o.color); o.color2=col(o.color2); return o; }catch(e){ return null; } })();
+if(SHOP){ const PAL=["#c2417a","#7a5bd6","#2a9d74","#d98a2b","#3c6fd1","#b8569a"];
+  if(SHOP.staff&&SHOP.staff.length){ for(const k in STAFF) delete STAFF[k];
+    SHOP.staff.forEach((x,i)=>{ STAFF["s"+i]={n:x.n||("Staff "+(i+1)),k:x.k||x.n||("ستاف "+(i+1)),c:/^#[0-9a-f]{6}$/i.test(x.c||"")?x.c:PAL[i%PAL.length],r:{en:x.r||"",ku:x.rk||x.r||""}}; });
+    SVC.forEach(v=>v.st=SHOP.staff.map((x,i)=>(x.does||[]).includes(v.id)?"s"+i:null).filter(Boolean)); }
+  if(SHOP.svc) SVC.forEach(v=>{ const o=SHOP.svc[v.id]; if(o){ if(+o.p>0) v.p=Math.round(+o.p); if(+o.min>=10) v.min=Math.round(+o.min); if(o.off) v.off=true; } });
+  for(let i=SVC.length-1;i>=0;i--) if(SVC[i].off||!SVC[i].st.length) SVC.splice(i,1);
+  if(SHOP.open>=6&&SHOP.close>SHOP.open&&SHOP.close<=24){ const o=SHOP.open*60, c=SHOP.close*60, fo=SHOP.friOpen>=6?SHOP.friOpen*60:o, fc=SHOP.friClose>fo/60?SHOP.friClose*60:c, fri=SHOP.friOff;
+    HOURS=d=>d.getDay()===5? (fri?[o,o]:[fo,fc]) : [o,c]; }
+  const r=document.documentElement.style; if(SHOP.color){ r.setProperty("--a",SHOP.color); r.setProperty("--a2",SHOP.color2||SHOP.color); } }
 const T={
  en:{lang:"کوردی",demo:"Demo by Naz Diyari · a made-up salon. Bookings are saved in this browser only.",hT:"🌸 Gulnar Beauty · Nobe booking",hS:"Book your appointment in a few seconds, any time of day",tabs:["💬 Ask Nobe","📅 Book by hand","⭐ Reviews","🗂️ Salon dashboard"],
   hi:"Hi! 🌸 I'm Nobe. Tell me what you'd like and when, for example “nails and lashes on Thursday after 4” and I'll find the best free times.",ph:"What would you like, and when?",send:"Send",
@@ -141,8 +157,12 @@ const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${Str
 function dayName(i){ const c=L(), d=dayD(i); return i===0?c.today:i===1?c.tomorrow:`${c.days[d.getDay()]} ${num(d.getDate())} ${c.months[d.getMonth()]}`; }
 const svcName=s=>lang==="ku"?s.ku:s.en, staffName=k=>lang==="ku"?STAFF[k].k:STAFF[k].n;
 // ---------------- storage
-const KEY="nobe_v1";
-function db(){ let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} d.bk=d.bk||[]; d.wait=d.wait||[]; d.rev=d.rev||[]; d.set=Object.assign({name:"",wa:"",sample:true,policy:""},d.set||{}); return d; }
+const KEY="nobe_v1"+(SHOP?"_"+SHOP.slug:"");
+if(SHOP){ const em=SHOP.emoji||"🌸", nk=SHOP.nameKu||SHOP.name;
+  T.en.hT=`${em} ${SHOP.name} · Nobe booking`; T.ku.hT=`${em} ${nk} · نۆبە`;
+  T.en.demo=`A demo made for ${SHOP.name} by Naz Diyari 💖 Bookings are saved in this browser only.`; T.ku.demo=`نموونەیەکە بۆ ${nk} لەلایەن ناز دیاری 💖 نۆبەکان تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێن.`; }
+const salonName=d=>d.set.name||(SHOP?(lang==="ku"&&SHOP.nameKu||SHOP.name):"Gulnar Beauty");
+function db(){ let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} d.bk=d.bk||[]; d.wait=d.wait||[]; d.rev=d.rev||[]; d.set=Object.assign({name:"",wa:SHOP&&SHOP.wa||"",sample:true,policy:SHOP&&SHOP.policy||""},d.set||{}); return d; }
 const phoneKey=p=>waNum(p)||String(p||"").replace(/\D/g,"");
 function missedCount(d,phone,except){ const k=phoneKey(phone); return d.bk.filter(x=>x.code!==except&&x.status==="noshow"&&phoneKey(x.phone)===k).length; }
 const policyText=d=>d.set.policy||L().policyDef;
@@ -151,7 +171,9 @@ const SAMPLE_RV=[["Hana K.",5,{rozhin:5},["friendly","result","clean"],"Best gel
  ["Sara M.",4,{shno:4},["friendly","price"],"Lovely haircut. I waited about 10 minutes but it was worth it.",6,"cut"],["ڕۆژان",5,{lana:5},["clean","friendly"],"ساڵۆنەکە زۆر پاکە و لانە زۆر ڕووخۆشە",9,"blow"],
  ["Dana A.",3,{dilan:3},["wait"],"Lashes look nice but I waited 25 minutes after my booking time.",12,"lash"],["Avin",5,{shno:5},["result","ontime"],"Shno is a color genius ✨ exactly the shade I showed her",15,"color"],
  ["شیلان",4,{rozhin:4},["price","clean"],"پێدیکیۆرەکە باش بوو، نرخیشی گونجاوە",19,"pedi"],["Lara",5,{dilan:5,lana:5},["friendly","result"],"Came with my sister for makeup, both of us loved it 💕",23,"makeup"]];
-function reviews(d){ const s=d.set.sample? SAMPLE_RV.map((r,i)=>({id:"S"+i,name:r[0],stars:r[1],staff:r[2],tags:r[3],text:r[4],created:Date.now()-r[5]*864e5,svc:[r[6]],sample:true})) : [];
+function reviews(d){ let s=d.set.sample? SAMPLE_RV.map((r,i)=>({id:"S"+i,name:r[0],stars:r[1],staff:r[2],tags:r[3],text:r[4],created:Date.now()-r[5]*864e5,svc:[r[6]],sample:true})) : [];
+  if(SHOP&&SHOP.staff&&SHOP.staff.length) s=s.filter(r=>SVC.some(v=>v.id===r.svc[0])).map(r=>{ const st=SVC.find(v=>v.id===r.svc[0]).st[0], S=STAFF[st];
+    return Object.assign({},r,{staff:{[st]:r.stars},text:r.text.replace(/Rozhin|Shno|Lana|Dilan/g,S.n).replace(/ڕۆژین|شنۆ|لانە|دیلان/g,S.k)}); });
   return d.rev.concat(s).sort((a,b)=>b.created-a.created); }
 function staffRating(d,k){ const v=reviews(d).map(r=>r.staff&&r.staff[k]).filter(Boolean); return v.length? {avg:v.reduce((a,b)=>a+b,0)/v.length,n:v.length} : null; }
 const starStr=n=>"★".repeat(Math.round(n))+"☆".repeat(5-Math.round(n));
@@ -254,17 +276,17 @@ function viewDash(){ const c=L(), d=db(), date=ymd(dayD(dashDay)), [o,cl]=HOURS(
    <div class="sum" style="margin-top:12px">${[[num(live.length),c.stats[0]],[num(shows),c.stats[1]],[money(live.reduce((a,b)=>a+b.price,0)),c.stats[2]]].map(([v,k])=>`<div><b>${v}</b><br><span class="note">${k}</span></div>`).join("")}</div>
    <div class="tl"><div class="hours"><div></div><div>${hrs.join("")}</div></div>${lanes}</div></div>
    <div class="card"><h2>${c.dT}</h2>${list.length? list.map(b=>{ const items=b.items.map(i=>`${SVC.find(s=>s.id===i.id).e} ${svcName(SVC.find(s=>s.id===i.id))} · ${staffName(i.st)}`).join(", ");
-     const rm=c.remindMsg.replace("{name}",b.name).replace("{salon}",d.set.name||c.hT.replace(/^🌸 /,"").split(" · ")[0]).replace("{day}",dayName(dashDay)).replace("{time}",tm(b.start)).replace("{items}",b.items.map(i=>svcName(SVC.find(s=>s.id===i.id))).join(", "));
+     const rm=c.remindMsg.replace("{name}",b.name).replace("{salon}",salonName(d)).replace("{day}",dayName(dashDay)).replace("{time}",tm(b.start)).replace("{items}",b.items.map(i=>svcName(SVC.find(s=>s.id===i.id))).join(", "));
      const w=waNum(b.phone), miss=missedCount(d,b.phone,b.code);
      const pill= b.status==="noshow"? `<span class="pill bad">${c.noshowd}</span>` : b.status==="cancelled"? `<span class="pill">${b.cancelBy==="customer"?c.byCust:c.cancd}</span>` : b.status==="arrived"? `<span class="pill">✅</span>` : b.conf? `<span class="pill ok">${c.confd}</span>` : "";
      return `<div class="bk" style="${b.status==="cancelled"||b.status==="noshow"?"opacity:.5":b.status==="arrived"?"opacity:.6":""}"><div class="t">${tm(b.start)}</div><div><b dir="auto">${esc(b.name)}</b> ${pill} ${miss?`<span class="pill bad">${c.missed.replace("{n}",num(miss))}</span>`:""}<small>${items}<br><span dir="ltr">${esc(b.phone)}</span> · ${b.code} · ${money(b.price)}</small></div>
-       <div class="acts">${b.status==="booked"?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(rm)}">${c.remind}</a>`:""} <button class="mini" onclick="toggleConf('${b.code}')">${b.conf?"↩ ":""}${c.conf}</button> <button class="mini" onclick="setSt('${b.code}','arrived')">${c.arr}</button> <button class="mini" onclick="setSt('${b.code}','noshow')">${c.noshow}</button> <button class="mini" onclick="setSt('${b.code}','cancelled')">${c.can}</button>`:`${b.status==="arrived"&&w&&!d.rev.some(r=>r.code===b.code)?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(c.askRvMsg.replace("{name}",b.name).replace("{salon}",d.set.name||"Gulnar Beauty").replace("{link}",reviewLink(b.code)))}">${c.askRv}</a> `:""}<button class="mini" onclick="setSt('${b.code}','booked')">${c.undo}</button>`}</div></div>`; }).join("") : `<div class="note">${c.noBk}</div>`}</div>
+       <div class="acts">${b.status==="booked"?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(rm)}">${c.remind}</a>`:""} <button class="mini" onclick="toggleConf('${b.code}')">${b.conf?"↩ ":""}${c.conf}</button> <button class="mini" onclick="setSt('${b.code}','arrived')">${c.arr}</button> <button class="mini" onclick="setSt('${b.code}','noshow')">${c.noshow}</button> <button class="mini" onclick="setSt('${b.code}','cancelled')">${c.can}</button>`:`${b.status==="arrived"&&w&&!d.rev.some(r=>r.code===b.code)?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(c.askRvMsg.replace("{name}",b.name).replace("{salon}",salonName(d)).replace("{link}",reviewLink(b.code)))}">${c.askRv}</a> `:""}<button class="mini" onclick="setSt('${b.code}','booked')">${c.undo}</button>`}</div></div>`; }).join("") : `<div class="note">${c.noBk}</div>`}</div>
    ${feedbackCard(d)}
    <div class="card"><h2>${c.waitT} (${num(waits.length)})</h2>${freed.length&&waits.length?`<div class="sum" style="margin:0 0 8px">${c.opened.replace("{time}",tm(freed[freed.length-1].start)).replace("{n}",num(waits.length))}</div>`:""}
    ${waits.length? waits.map(x=>{ const ww=waNum(x.phone), sv=x.svc.map(id=>svcName(SVC.find(s=>s.id===id))).join(" + "); const slot=freed.length?tm(freed[freed.length-1].start):"…";
-     const msg=c.waitMsg.replace("{name}",x.name).replace("{salon}",d.set.name||"Gulnar Beauty").replace("{day}",dayName(dashDay)).replace("{time}",slot).replace("{svc}",sv);
+     const msg=c.waitMsg.replace("{name}",x.name).replace("{salon}",salonName(d)).replace("{day}",dayName(dashDay)).replace("{time}",slot).replace("{svc}",sv);
      return `<div class="bk"><div class="t">🔔</div><div><b dir="auto">${esc(x.name)}</b><small>${x.svc.map(id=>SVC.find(s=>s.id===id).e).join(" ")} ${sv}<br><span dir="ltr">${esc(x.phone)}</span></small></div><div class="acts">${ww?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${ww}?text=${encodeURIComponent(msg)}">${c.tellWait}</a>`:""} <button class="mini" onclick="delWait('${x.id}')">${c.remove}</button></div></div>`; }).join("") : `<div class="note">${c.waitNone}</div>`}</div>
-   <div class="card"><h2>${c.setT}</h2><label for="sN">${c.salonName}</label><input type="text" id="sN" dir="auto" value="${esc(d.set.name)}" placeholder="Gulnar Beauty"><label for="sW">${c.salonWa}</label><input type="tel" id="sW" dir="ltr" value="${esc(d.set.wa)}" placeholder="0770 123 4567">
+   <div class="card"><h2>${c.setT}</h2><label for="sN">${c.salonName}</label><input type="text" id="sN" dir="auto" value="${esc(d.set.name)}" placeholder="${esc(SHOP?SHOP.name:"Gulnar Beauty")}"><label for="sW">${c.salonWa}</label><input type="tel" id="sW" dir="ltr" value="${esc(d.set.wa)}" placeholder="0770 123 4567">
    <label for="sPol">${c.policyL}</label><textarea id="sPol" dir="auto" rows="3" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit">${esc(d.set.policy||c.policyDef)}</textarea>
    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sS" ${d.set.sample?"checked":""}> ${c.sample}</label><button class="btn" onclick="saveSet()">${c.save}</button><button class="ghost" style="color:#c8463d" onclick="clearAll()">${c.clear}</button></div>`; }
 let rvCode=null, rvForm=null;
@@ -303,7 +325,7 @@ function setSt(code,s){ const d=db(); const b=d.bk.find(x=>x.code===code); if(b)
 function saveSet(){ const d=db(); d.set.name=$("sN").value.trim(); d.set.wa=$("sW").value.trim(); d.set.sample=$("sS").checked; const pol=$("sPol").value.trim(); d.set.policy= pol===L().policyDef? "" : pol; save(d); render(); }
 function feedbackCard(d){ const c=L(), R=reviews(d), avg=R.length?R.reduce((a,r)=>a+r.stars,0)/R.length:0, att=d.rev.filter(r=>r.stars<=3&&!r.handled);
   const row=r=>{ const b=d.bk.find(x=>x.code===r.code), w=b&&waNum(b.phone); return `<div class="rv"><div class="rvh"><b dir="auto">${esc(r.name)}</b> <span class="st">${starStr(r.stars)}</span><small>${r.code}</small></div>${r.text?`<p dir="auto">${esc(r.text)}</p>`:""}<div class="chips">${(r.tags||[]).map(t=>`<span class="tagr">${c.tags[t]}</span>`).join("")}</div>
-     <div class="acts" style="margin-top:6px">${r.stars<=3&&!r.handled?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(c.fbSorryMsg.replace("{name}",r.name).replace("{salon}",d.set.name||"Gulnar Beauty"))}">${c.fbSorry}</a> `:""}<button class="mini" onclick="rvHandled('${r.id}')">${c.fbDone}</button>`:""}</div>
+     <div class="acts" style="margin-top:6px">${r.stars<=3&&!r.handled?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(c.fbSorryMsg.replace("{name}",r.name).replace("{salon}",salonName(d)))}">${c.fbSorry}</a> `:""}<button class="mini" onclick="rvHandled('${r.id}')">${c.fbDone}</button>`:""}</div>
      <div class="ask" style="margin-top:6px"><input id="rp_${r.id}" dir="auto" placeholder="${c.fbReplyPh}" value="${esc(r.reply||"")}"><button onclick="rvReply('${r.id}')">${c.fbReplyBtn}</button></div></div>`; };
   return `<div class="card"><h2>${c.fbT}</h2><div class="sum" style="margin:0 0 10px">${[[`★ ${num(avg.toFixed(1))}`,c.fbAvg],[num(R.length),c.fbNew],[num(att.length),c.fbAtt]].map(([v,k])=>`<div><b>${v}</b><br><span class="note">${k}</span></div>`).join("")}</div>
    <b>${c.fbAttT}</b>${att.length? att.map(row).join("") : `<div class="note">${c.fbOk}</div>`}
@@ -315,7 +337,7 @@ function clearAll(){ if(!confirm(L().clearQ)) return; const d=db(); d.bk=[]; sav
 function draw(){ const c=L(); $("tabs").innerHTML=c.tabs.map((x,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};draw()">${x}</button>`).join("");
   $("view").innerHTML=[viewChat,viewHand,viewReviews,viewDash][tab](); if(tab===0) drawChat(); }
 function render(){ const c=L(), d=db(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
-  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hT").textContent=d.set.name?`🌸 ${d.set.name} · ${lang==="ku"?"نۆبە":"Nobe"}`:c.hT; $("hS").textContent=c.hS; $("foot").innerHTML=c.foot; draw(); }
+  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hT").textContent=d.set.name?`${SHOP&&SHOP.emoji||"🌸"} ${d.set.name} · ${lang==="ku"?"نۆبە":"Nobe"}`:c.hT; $("hS").textContent=c.hS; $("foot").innerHTML=c.foot; draw(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; chatLog=[]; render(); }
 const _rv=new URLSearchParams(location.search).get("review"); if(_rv){ tab=2; }
 render(); if(_rv) openReview(_rv);

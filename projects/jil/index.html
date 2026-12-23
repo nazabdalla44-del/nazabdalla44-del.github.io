@@ -119,6 +119,13 @@ function garment(type,col,acc){ const c=col, d="rgba(0,0,0,.12)", l="rgba(255,25
   // light colors (white, beige…) get a soft outline so they don't disappear on the light background
   const rgb=c.match(/\w\w/g).map(h=>parseInt(h,16)), light=(0.299*rgb[0]+0.587*rgb[1]+0.114*rgb[2])>200;
   return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="60" ry="7" fill="rgba(0,0,0,.07)"/><g ${light?'stroke="rgba(60,50,60,.35)" stroke-width="2" stroke-linejoin="round"':''}>${G[type]||G.tshirt}</g></svg>`; }
+// ---------------- "made for your shop": ?shop=<file in shops/> or ?cfg=<settings from the kit page>
+const SHOP=(()=>{ const clean=v=> typeof v==="string"? v.replace(/[<>"'`&\\]/g,"").slice(0,80) : Array.isArray(v)? v.slice(0,30).map(clean) : (v&&typeof v==="object")? Object.fromEntries(Object.entries(v).slice(0,40).map(([k,x])=>[clean(k),clean(x)])) : (typeof v==="number"&&isFinite(v))? v : (typeof v==="boolean"? v : null);
+  try{ const q=new URLSearchParams(location.search); let o=null; const c=q.get("cfg"), sh=q.get("shop");
+    if(c) o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(c.replace(/-/g,"+").replace(/_/g,"/")),ch=>ch.charCodeAt(0))));
+    else if(sh&&/^[a-z0-9-]{1,40}$/.test(sh)){ const x=new XMLHttpRequest(); x.open("GET","shops/"+sh+".json",false); x.send(); if(x.status===200){ o=JSON.parse(x.responseText); o.slug=sh; } }
+    if(!o||!o.name) return null; o=clean(o); o.slug=String(o.slug||o.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,30)||"shop";
+    o.color=/^#[0-9a-f]{6}$/i.test(o.color||"")?o.color:null; return o; }catch(e){ return null; } })();
 // ---------------- the (made-up) shop's catalog
 const C={black:["#1f1b24","Black","ڕەش"],white:["#f4f1ea","White","سپی"],red:["#c8323c","Red","سوور"],pink:["#ef8fb0","Pink","پەمەیی"],blue:["#3c6fd1","Blue","شین"],navy:["#23305a","Navy","شینی تۆخ"],green:["#3e8a5a","Green","سەوز"],olive:["#6f7442","Olive","زەیتوونی"],beige:["#d8c3a2","Beige","بێژ"],brown:["#7a4f33","Brown","قاوەیی"],gray:["#8e9097","Gray","خۆڵەمێشی"],gold:["#c9a14a","Gold","ئاڵتوونی"],purple:["#7b4fb0","Purple","مۆر"],yellow:["#e8bd3a","Yellow","زەرد"],burgundy:["#7a1f35","Burgundy","سووری تۆخ"]};
 const M=[ // type, en, ku, gender, base price, colors, occasions, styles, season, sizes
@@ -149,6 +156,9 @@ function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt
 const sizesOf=m=>m[9]==="One size"?["One size"]:m[9].split(" ");
 const ITEMS=[]; M.forEach((m,mi)=>m[5].forEach((col,ci)=>{ const sizes=sizesOf(m), stock={}; sizes.forEach(z=>stock[z]=hash(mi+col+z)%7===0?0:1+hash(z+col+mi)%5);
   ITEMS.push({id:`i${mi}_${ci}`,type:m[0],en:m[1],ku:m[2],g:m[3],price:m[4]+((hash(col+mi)%5)-2)*1000,col,occ:m[6],sty:m[7],season:m[8],stock,isNew:hash("n"+mi+col)%5===0}); }));
+if(SHOP){ const f=+SHOP.price>0.3&&+SHOP.price<5? +SHOP.price : 1, offT=SHOP.off||[];
+  for(let i=ITEMS.length-1;i>=0;i--){ const it=ITEMS[i]; if(offT.includes(it.type)||(SHOP.g==="w"&&it.g==="m")||(SHOP.g==="m"&&it.g==="w")) ITEMS.splice(i,1); else it.price=Math.round(it.price*f/1000)*1000; }
+  if(SHOP.color) document.documentElement.style.setProperty("--accent",SHOP.color); }
 // ---------------- understanding a request
 const KW={type:{dress:["dress","کراس"],gown:["gown","evening dress","ball","کراسی ئێوارە","فستان"],blouse:["blouse","top","بلووز"],tshirt:["t-shirt","tshirt","tee","تیشێرت","تیشرت"],shirt:["shirt","button","قەمیس"],jeans:["jeans","denim","جینز"],trousers:["trousers","pants","chinos","پانتۆڵ","پانتۆل"],skirt:["skirt","تەنوور","تەنووره"],jacket:["jacket","چاکەت"],coat:["coat","پاڵتۆ","پالتو","مانتۆ"],hoodie:["hoodie","sweatshirt","هودی"],abaya:["abaya","عەبا","عبایە"],kurdW:["kurdish dress","kras","kawa","کەوا","کراس و کەوا","جلی کوردی ئافرەت"],kurdM:["rank","chogha","kurdish suit","ڕانک","چۆغە","شەروال"],suit:["suit","قات"],sneakers:["sneakers","trainers","shoes","پێڵاوی وەرزشی","پێڵاو"],heels:["heels","heel","پاژنە"],bag:["bag","handbag","purse","جانتا"],scarf:["scarf","hijab","headscarf","لەچک","حیجاب"]},
  occ:{wedding:["wedding","زەماوەند","ئاهەنگ","bride","بووک"],party:["party","birthday","night out","ئاهەنگی","پارتی"],work:["work","office","interview","job","کار","ئۆفیس","دەوام"],university:["university","uni","school","college","زانکۆ","قوتابخانە","پەیمانگا"],sport:["gym","sport","workout","run","وەرزش","یاری"],casual:["casual","everyday","daily","ڕۆژانە","ئاسایی"],newroz:["newroz","nowruz","نەورۆز"],eid:["eid","جەژن"]},
@@ -228,6 +238,8 @@ const T={
   rvList:"⭐ دوایین هەڵسەنگاندنەکان",hideRv:"شاردنەوە",lowRv:"⚠️ ناڕازی",waT:"📲 ژمارەی واتسئاپی دوکان",sampleT:"پیشاندانی داتای نموونە (بۆ پیشاندان)",reset:"🗑️ سڕینەوەی هەموو داتاکان",resetQ:"هەموو هەڵسەنگاندن، داواکاری و پاشەکەوتکراوەکان لەم وێبگەڕەدا بسڕدرێنەوە؟",
   ownT:"🏪 بۆ خاوەنی دوکان",ownP:"ژمارەی واتسئاپەکەت بنووسە و کڕیاران دەتوانن ڕاستەوخۆ دەربارەی هەر کاڵایەک بپرسن.",foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · لەگەڵ ئاوێنەی AIی ڕەنگ کار دەکات'}
 };
+if(SHOP){ const nk=SHOP.nameKu||SHOP.name; T.en.shop=SHOP.name; T.ku.shop=nk;
+  T.en.demo=`A demo made for ${SHOP.name} by Naz Diyari 💖 Prices are in Iraqi dinar.`; T.ku.demo=`نموونەیەکە بۆ ${nk} لەلایەن ناز دیاری 💖 نرخەکان بە دیناری عێراقین.`; }
 const $=id=>document.getElementById(id), L=()=>T[lang]; const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>s==="One size"?(lang==="ku"?"یەک قەبارە":s):lang==="ku"?ku(s):String(s);
 const money=v=>lang==="ku"?ku(v.toLocaleString("en-US"))+" دینار":v.toLocaleString("en-US")+" IQD";
 const nameOf=it=>lang==="ku"?it.ku:it.en, colName=k=>lang==="ku"?C[k][2]:C[k][1];
@@ -287,13 +299,15 @@ function postReview(){ const c=L(); rvKeep(); const f=rvDraft; if(!f.stars){ $("
 function saveNtf(){ const c=L(), name=$("nN").value.trim(), phone=$("nP").value.trim(); if(!name||phone.replace(/\D/g,"").length<7){ $("nE").textContent=c.ntfBad; return; }
   const d=jdb(); d.ntf.push({id:"N"+Date.now(),item:curItem.id,size:curSize,name,phone,created:Date.now(),done:false}); jsave(d); ntfOpen=false; drawItem(); }
 function closeM(){ $("modal").classList.remove("on"); refreshView(); }
-function getWa(){ try{ return localStorage.getItem("jil_wa")||""; }catch(e){ return ""; } }
-function saveWa(v){ try{ localStorage.setItem("jil_wa",v.trim()); }catch(e){} }
+const WAKEY="jil_wa"+(SHOP?"_"+SHOP.slug:"");
+function getWa(){ try{ return localStorage.getItem(WAKEY)||(SHOP&&SHOP.wa)||""; }catch(e){ return SHOP&&SHOP.wa||""; } }
+function saveWa(v){ try{ localStorage.setItem(WAKEY,v.trim()); }catch(e){} }
 function waNum(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
 // ---------------- reviews, saved items, back-in-stock requests (kept in this browser)
 const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-function jdb(){ let d; try{ d=JSON.parse(localStorage.getItem("jil_v1")||"{}")||{}; }catch(e){ d={}; } d.fav=d.fav||[]; d.rev=d.rev||[]; d.ntf=d.ntf||[]; d.miss=d.miss||[]; d.add=d.add||{}; d.hide=d.hide||[]; if(d.sample===undefined) d.sample=true; return d; }
-function jsave(d){ try{ localStorage.setItem("jil_v1",JSON.stringify(d)); }catch(e){} }
+const JKEY="jil_v1"+(SHOP?"_"+SHOP.slug:"");
+function jdb(){ let d; try{ d=JSON.parse(localStorage.getItem(JKEY)||"{}")||{}; }catch(e){ d={}; } d.fav=d.fav||[]; d.rev=d.rev||[]; d.ntf=d.ntf||[]; d.miss=d.miss||[]; d.add=d.add||{}; d.hide=d.hide||[]; if(d.sample===undefined) d.sample=true; return d; }
+function jsave(d){ try{ localStorage.setItem(JKEY,JSON.stringify(d)); }catch(e){} }
 ITEMS.forEach(it=>it.base={...it.stock});
 function applyStock(){ const d=jdb(); ITEMS.forEach(it=>{ for(const z in it.base) it.stock[z]=it.base[z]+((d.add[it.id]||{})[z]||0); }); }
 applyStock();
@@ -328,12 +342,12 @@ function refreshView(){ drawFavBtn(); if(lastView) lastView(); }
 const SAMPLE_MISS=[["kids dress",7],["پێڵاوی منداڵان",6],["linen shirt for men",5],["plus size abaya XXL",4],["red heels size 41",3],["عەبای سپی",3],["swimsuit",2],["جلی وەرزشی ئافرەتان",2]];
 function openOwner(){ $("sheet").innerHTML=""; drawOwner(); $("modal").classList.add("on"); $("sheet").scrollTop=0; }
 function drawOwner(){ const c=L(), d=jdb(), keep=$("sheet").scrollTop, mName=mi=>lang==="ku"?M[mi][2]:M[mi][1];
-  const allR=[]; M.forEach((m,mi)=>reviewsFor("i"+mi,d).forEach(r=>allR.push(r))); allR.sort((a,b)=>b.created-a.created);
+  const allR=[]; M.forEach((m,mi)=>{ if(ITEMS.some(i=>mkey(i)==="i"+mi)) reviewsFor("i"+mi,d).forEach(r=>allR.push(r)); }); allR.sort((a,b)=>b.created-a.created);
   const open=d.ntf.filter(x=>!x.done);
   const mm={}; d.miss.forEach(x=>{ const k=x.q.trim().toLowerCase(); (mm[k]=mm[k]||{q:x.q,n:0}).n++; });
   const miss=Object.values(mm).sort((a,b)=>b.n-a.n).concat(d.sample?SAMPLE_MISS.map(([q,n])=>({q,n,sample:true})):[]);
   const low=ITEMS.map(it=>{ const v=Object.values(it.stock); return {it,out:v.filter(q=>q===0).length,one:v.filter(q=>q===1).length}; }).filter(x=>x.out||x.one).sort((a,b)=>(b.out*2+b.one)-(a.out*2+a.one)).slice(0,8);
-  const fits=M.map((m,mi)=>({mi,fi:fitInfo(reviewsFor("i"+mi,d))})).filter(x=>x.fi&&x.fi.k!=="true");
+  const has=mi=>ITEMS.some(i=>mkey(i)==="i"+mi), fits=M.map((m,mi)=>({mi,fi:has(mi)&&fitInfo(reviewsFor("i"+mi,d))})).filter(x=>x.fi&&x.fi.k!=="true");
   const ntfRow=x=>{ const it=ITEMS.find(i=>i.id===x.item); if(!it) return ""; const back=it.stock[x.size]>0, w=waNum(x.phone),
       m=c.ntfMsg.replace("{name}",x.name).replace("{item}",nameOf(it)).replace("{color}",colName(it.col)).replace("{size}",x.size).replace("{shop}",c.shop);
     return `<div class="orow"><div><b dir="auto">${esc(x.name)}</b> <small dir="ltr">${esc(x.phone)}</small><br><small>${nameOf(it)} · ${colName(it.col)} · ${num(x.size)}</small></div><div class="oacts">${back?`<span class="ok">${c.backNow}</span>${w?` <a class="sbtn wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(m)}" onclick="setTimeout(()=>ntfDoneX('${x.id}'),400)">${c.tell}</a>`:""}`:`<button class="sbtn" onclick="restock('${it.id}','${x.size}')">${c.restock}</button>`} <button class="sbtn" onclick="ntfDoneX('${x.id}')">${c.clear}</button></div></div>`; };
@@ -351,14 +365,14 @@ function restock(id,z){ const d=jdb(); d.add[id]=d.add[id]||{}; d.add[id][z]=(d.
 function ntfDoneX(id){ const d=jdb(), x=d.ntf.find(n=>n.id===id); if(x){ x.done=true; jsave(d); } drawOwner(); }
 function hideRv(id){ const d=jdb(); d.hide.push(id); jsave(d); drawOwner(); }
 function setSample(v){ const d=jdb(); d.sample=v; jsave(d); drawOwner(); }
-function resetJil(){ if(!confirm(L().resetQ)) return; try{ localStorage.removeItem("jil_v1"); }catch(e){} applyStock(); drawOwner(); }
+function resetJil(){ if(!confirm(L().resetQ)) return; try{ localStorage.removeItem(JKEY); }catch(e){} applyStock(); drawOwner(); }
 // ---------------- AI meaning search (same in-browser language model as Birsima)
 const AI_TEXTS=ITEMS.map(it=>`${C[it.col][1]} ${it.en} for ${it.g==="w"?"women":it.g==="m"?"men":"anyone"}. Good for ${it.occ.join(", ")}. Style: ${it.sty.join(", ")}. ${it.season==="winter"?"Warm, for cold winter days.":it.season==="summer"?"Light, for hot summer days.":""}`);
 function drawAi(st,p){ const c=L(), el=$("aiStat"); el.textContent= st==="download"? c.aiDl.replace("{p}",num(p||0)) : st==="learn"? c.aiLearn.replace("{p}",num(p||0)) : st==="ready"? c.aiReady : ""; }
 function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
   $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("shopName").textContent=c.shop; $("hS").textContent=c.hS; $("q").placeholder=c.ph; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot; $("ownOpen").textContent=c.own; $("ownBtn").title=c.own; drawFavBtn();
   $("ex").innerHTML=c.ex.map(x=>`<button onclick="go('${x}')">${x}</button>`).join("");
-  $("cats").innerHTML=`<span style="align-self:center;color:var(--muted);font-size:.85rem;flex:none">${c.all}:</span>`+Object.keys(c.t).map(k=>`<button class="cat" onclick="$('q').value='';showAll('${k}')">${c.t[k]}</button>`).join("");
+  $("cats").innerHTML=`<span style="align-self:center;color:var(--muted);font-size:.85rem;flex:none">${c.all}:</span>`+Object.keys(c.t).filter(k=>ITEMS.some(i=>i.type===k)).map(k=>`<button class="cat" onclick="$('q').value='';showAll('${k}')">${c.t[k]}</button>`).join("");
   if(window.MeaningAI) drawAi(MeaningAI.state); if(lastView) lastView(); else showAll(); if($("modal").classList.contains("on")) (curItem&&!$("sheet").querySelector(".ostats")?drawItem:drawOwner)(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
 render();

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo kit · make a demo for one shop | Naz Diyari</title>
+<style>
+  :root{--bg:#f7f3f6;--card:#fff;--ink:#2a2130;--muted:#867a88;--a:#c2417a;--line:#ece2e8;--soft:#fbeff5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{background:linear-gradient(135deg,#c2417a,#7a5bd6);color:#fff;padding:22px 16px}
+  header h1{margin:0;font-size:1.5rem} header p{margin:4px 0 0;opacity:.9;font-size:.92rem}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px auto 40px}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+  h2{margin:0 0 10px;font-size:1.05rem}
+  label{display:block;font-weight:700;font-size:.84rem;margin:10px 0 4px}
+  input[type=text],input[type=tel],input[type=number],select{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 10px;font:inherit;background:#fff;color:var(--ink)}
+  input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:10px;padding:2px;background:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px} .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .apps{display:flex;gap:8px} .apps button,.pre button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+  .apps button.on{background:var(--ink);color:#fff}
+  .pre{display:flex;gap:6px;flex-wrap:wrap} .pre button{font-weight:600;font-size:.84rem;padding:7px 11px}
+  table{width:100%;border-collapse:collapse;font-size:.86rem} td,th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:start} th{font-size:.76rem;color:var(--muted)}
+  td input[type=number]{padding:6px;width:95px}
+  .staff{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:#fdfafc}
+  .chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px} .chips label{display:inline-flex;gap:4px;align-items:center;font-weight:600;font-size:.78rem;margin:0;border:1px solid var(--line);border-radius:99px;padding:4px 9px;background:#fff;cursor:pointer}
+  .chips input{margin:0}
+  .btn{display:inline-block;border:none;border-radius:14px;padding:11px 16px;background:var(--a);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+  .ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .x{border:none;background:none;color:#b02a54;font-weight:800;cursor:pointer}
+  .out{position:sticky;top:12px}
+  .link{word-break:break-all;font-size:.76rem;background:var(--soft);border-radius:12px;padding:10px;max-height:90px;overflow:auto;direction:ltr}
+  iframe{width:100%;height:640px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .note{font-size:.8rem;color:var(--muted)} .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .saved{display:flex;gap:6px;flex-wrap:wrap} .saved span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 11px;font-size:.84rem;background:#fff}
+  .saved button{border:none;background:var(--soft);border-radius:99px;padding:3px 8px;cursor:pointer;font:inherit;font-size:.78rem}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🎀 Demo kit</h1><p>Type a shop's details and get a demo made just for that shop, ready to show in a meeting. Only for me (Naz).</p></div></header>
+<div class="wrap grid">
+<div>
+  <div class="card"><h2>1. Which app?</h2><div class="apps"><button id="aNobe" onclick="setApp('nobe')">📅 Nobe · booking</button><button id="aJil" onclick="setApp('jil')">🛍️ Jil · clothing store</button></div>
+    <label>Quick start</label><div class="pre" id="pre"></div></div>
+  <div class="card"><h2>2. The shop</h2>
+    <div class="row"><div><label for="fName">Name (English)</label><input type="text" id="fName" placeholder="Lavender Beauty"></div><div><label for="fKu">Name (Kurdish)</label><input type="text" id="fKu" dir="rtl" placeholder="لاڤێندەر بیوتی"></div></div>
+    <div class="row3"><div><label for="fEmoji">Emoji</label><input type="text" id="fEmoji" placeholder="🌸"></div><div><label for="fCol">Main color</label><input type="color" id="fCol" value="#c2417a"></div><div class="nobe"><label for="fCol2">Second color</label><input type="color" id="fCol2" value="#e8739f"></div></div>
+    <label for="fWa">Their WhatsApp (optional, so the buttons work in the demo)</label><input type="tel" id="fWa" dir="ltr" placeholder="0770 123 4567">
+  </div>
+  <div class="card nobe"><h2>3. Opening hours</h2>
+    <div class="row"><div><label for="hO">Opens</label><select id="hO"></select></div><div><label for="hC">Closes</label><select id="hC"></select></div></div>
+    <div class="row"><div><label for="hFO">Friday opens</label><select id="hFO"></select></div><div><label for="hFC">Friday closes</label><select id="hFC"></select></div></div>
+    <label class="chips" style="margin-top:8px;display:flex"><span style="display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:.84rem"><input type="checkbox" id="hFoff"> Closed on Friday</span></label>
+  </div>
+  <div class="card nobe"><h2>4. Services and prices</h2><table><thead><tr><th>On</th><th>Service</th><th>Price (IQD)</th><th>Minutes</th></tr></thead><tbody id="svcT"></tbody></table></div>
+  <div class="card nobe"><h2>5. Staff</h2><div id="staffL"></div><button class="btn ghost" onclick="addStaff()">+ Add staff</button></div>
+  <div class="card jil"><h2>3. What they sell</h2>
+    <label for="jG">Customers</label><select id="jG"><option value="all">Women and men</option><option value="w">Women only</option><option value="m">Men only</option></select>
+    <label for="jP">Price level</label><select id="jP"><option value="0.8">Budget (−20%)</option><option value="1" selected>Normal</option><option value="1.3">Premium (+30%)</option><option value="1.7">Luxury (+70%)</option></select>
+    <label>Items they don't sell (untick)</label><div class="chips" id="jTypes"></div></div>
+  <div class="card"><h2>💾 My shops</h2><div class="saved" id="saved"></div><div class="acts"><button class="btn ghost" onclick="saveShop()">Save this shop</button></div><div class="note">Saved in this browser only.</div></div>
+</div>
+<div class="out">
+  <div class="card"><h2>✨ The demo link</h2><div class="link" id="link"></div>
+    <div class="acts"><a class="btn" id="open" target="_blank" rel="noopener">Open the demo</a><button class="btn ghost" onclick="copyLink()" id="copyB">Copy link</button><button class="btn ghost" onclick="dlShop()">Download shop file</button></div>
+    <div class="note" style="margin-top:8px">Want a short, pretty link like <b>…/nobe/?shop=lavender</b>? Download the shop file and ask Claude to add it 💕</div></div>
+  <iframe id="prev" title="Preview of the demo"></iframe>
+</div>
+</div>
+<script>
+const SVC=[["cut","✂️","Haircut & style",15000,45],["blow","💨","Blow-dry",10000,30],["color","🎨","Hair color",45000,120],["high","✨","Highlights",60000,150],["mani","💅","Manicure",12000,45],["pedi","🦶","Pedicure",15000,60],["gel","💖","Gel nails",20000,75],["makeup","💄","Makeup",30000,60],["bridal","👰","Bridal makeup",150000,150],["brows","〰️","Eyebrows",5000,20],["lash","👁️","Lash extensions",25000,60],["facial","🧖‍♀️","Facial",25000,60]];
+const TYPES=[["gown","Evening gowns"],["dress","Dresses"],["blouse","Blouses"],["tshirt","T-shirts"],["shirt","Shirts"],["jeans","Jeans"],["trousers","Trousers"],["skirt","Skirts"],["jacket","Jackets"],["coat","Coats"],["hoodie","Hoodies"],["abaya","Abayas"],["kurdW","Kurdish dresses"],["kurdM","Kurdish men's suits"],["suit","Suits"],["sneakers","Sneakers"],["heels","Heels"],["bag","Bags"],["scarf","Scarves"]];
+const PRE={nobe:[["🌸 Full salon",{name:"Lavender Beauty",nameKu:"لاڤێندەر بیوتی",emoji:"🌸",color:"#7a5bd6",color2:"#b49cf0",open:10,close:20,friOpen:14,friClose:20,staff:[{n:"Shno",k:"شنۆ",r:"Hair",rk:"قژ",does:["cut","blow","color","high"]},{n:"Rozhin",k:"ڕۆژین",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]},{n:"Dilan",k:"دیلان",r:"Makeup & lashes",rk:"مکیاج و برژانگ",does:["makeup","bridal","brows","lash","facial"]}]}],
+  ["💅 Nail studio",{name:"Polish Nail Studio",nameKu:"ستۆدیۆی نینۆکی پۆلیش",emoji:"💅",color:"#d4577b",color2:"#f29bb5",open:11,close:21,friOff:true,svc:{gel:{p:25000}},staff:[{n:"Avin",k:"ئاڤین",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]},{n:"Sara",k:"سارا",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]}]}],
+  ["👰 Bridal & makeup",{name:"Bride Studio",nameKu:"ستۆدیۆی بووک",emoji:"👰",color:"#b08a3e",color2:"#e1c27a",open:9,close:22,friOpen:9,friClose:22,svc:{bridal:{p:200000}},staff:[{n:"Lana",k:"لانە",r:"Bridal makeup",rk:"مکیاجی بووک",does:["makeup","bridal","lash","brows"]},{n:"Hana",k:"هانا",r:"Hair",rk:"قژ",does:["cut","blow"]}]}]],
+ jil:[["👗 Women's boutique",{name:"Rose Boutique",nameKu:"بووتیکی ڕۆز",color:"#d4577b",g:"w",price:1.3,off:["kurdM","suit"]}],["👔 Men's store",{name:"Classic Men",nameKu:"پیاوانی کلاسیک",color:"#23305a",g:"m",price:1}],["🪡 Kurdish clothes",{name:"Kurd Style",nameKu:"کورد ستایل",color:"#7b4fb0",g:"all",price:1,off:["jeans","tshirt","hoodie","sneakers"]}]]};
+const $=id=>document.getElementById(id); let app="nobe", staff=[];
+const BASE=location.pathname.replace(/kit\/?(index\.html)?$/,"");
+const hrs=sel=>{ $(sel).innerHTML=Array.from({length:19},(_,i)=>i+6).map(h=>`<option value="${h}">${String(h).padStart(2,"0")}:00</option>`).join(""); };
+["hO","hC","hFO","hFC"].forEach(hrs); $("hO").value=10; $("hC").value=20; $("hFO").value=14; $("hFC").value=20;
+$("svcT").innerHTML=SVC.map(([id,e,n,p,m])=>`<tr><td><input type="checkbox" id="on_${id}" checked onchange="upd()"></td><td>${e} ${n}</td><td><input type="number" id="p_${id}" value="${p}" step="1000" min="0" oninput="upd()"></td><td><input type="number" id="m_${id}" value="${m}" step="5" min="10" oninput="upd()"></td></tr>`).join("");
+$("jTypes").innerHTML=TYPES.map(([id,n])=>`<label><input type="checkbox" id="t_${id}" checked onchange="upd()"> ${n}</label>`).join("");
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",upd));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function drawStaff(){ $("staffL").innerHTML=staff.map((x,i)=>`<div class="staff"><div class="row"><input type="text" value="${esc(x.n)}" placeholder="Name" oninput="staff[${i}].n=this.value;upd()"><input type="text" dir="rtl" value="${esc(x.k)}" placeholder="ناو" oninput="staff[${i}].k=this.value;upd()"></div>
+  <div class="row" style="margin-top:6px"><input type="text" value="${esc(x.r)}" placeholder="Role (e.g. Nails)" oninput="staff[${i}].r=this.value;upd()"><input type="text" dir="rtl" value="${esc(x.rk)}" placeholder="کار (بۆ نموونە نینۆک)" oninput="staff[${i}].rk=this.value;upd()"></div>
+  <div class="chips">${SVC.map(([id,e,n])=>`<label><input type="checkbox" ${x.does.includes(id)?"checked":""} onchange="togDo(${i},'${id}',this.checked)"> ${e} ${n}</label>`).join("")}</div>
+  <div style="text-align:end"><button class="x" onclick="staff.splice(${i},1);drawStaff();upd()">✕ Remove</button></div></div>`).join("")||`<div class="note">No staff yet. Add at least one person.</div>`; }
+function togDo(i,id,on){ const d=staff[i].does; if(on&&!d.includes(id)) d.push(id); if(!on) staff[i].does=d.filter(x=>x!==id); upd(); }
+function addStaff(){ staff.push({n:"",k:"",r:"",rk:"",does:[]}); drawStaff(); upd(); }
+function setApp(a){ app=a; $("aNobe").classList.toggle("on",a==="nobe"); $("aJil").classList.toggle("on",a==="jil");
+  document.querySelectorAll(".nobe").forEach(e=>e.classList.toggle("hide",a!=="nobe")); document.querySelectorAll(".jil").forEach(e=>e.classList.toggle("hide",a!=="jil"));
+  $("pre").innerHTML=PRE[a].map((p,i)=>`<button onclick="fill(PRE.${a}[${i}][1])">${p[0]}</button>`).join(""); upd(); }
+function cfg(){ const o={name:$("fName").value.trim()||"My Shop",nameKu:$("fKu").value.trim(),emoji:$("fEmoji").value.trim(),color:$("fCol").value,wa:$("fWa").value.trim()};
+  if(app==="nobe"){ o.color2=$("fCol2").value; o.open=+$("hO").value; o.close=+$("hC").value; if($("hFoff").checked) o.friOff=true; else { o.friOpen=+$("hFO").value; o.friClose=+$("hFC").value; }
+    o.svc={}; SVC.forEach(([id,,,p,m])=>{ const x={}, on=$("on_"+id).checked, pp=+$("p_"+id).value, mm=+$("m_"+id).value; if(!on) x.off=true; if(pp&&pp!==p) x.p=pp; if(mm&&mm!==m) x.min=mm; if(Object.keys(x).length) o.svc[id]=x; });
+    if(!Object.keys(o.svc).length) delete o.svc; const st=staff.filter(x=>x.n.trim()); if(st.length) o.staff=st.map(x=>({n:x.n.trim(),k:x.k.trim(),r:x.r.trim(),rk:x.rk.trim(),does:x.does})); }
+  else { o.g=$("jG").value; o.price=+$("jP").value; const off=TYPES.map(t=>t[0]).filter(id=>!$("t_"+id).checked); if(off.length) o.off=off; }
+  Object.keys(o).forEach(k=>{ if(o[k]===""||o[k]==null) delete o[k]; }); return o; }
+const b64=s=>{ const u=new TextEncoder().encode(s); let t=""; u.forEach(c=>t+=String.fromCharCode(c)); return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+let tmr=null;
+function upd(){ const url=`${location.origin}${BASE}${app}/?cfg=${b64(JSON.stringify(cfg()))}`; $("link").textContent=url; $("open").href=url; clearTimeout(tmr); tmr=setTimeout(()=>{ if($("prev").src!==url) $("prev").src=url; },600); }
+function fill(o){ $("fName").value=o.name||""; $("fKu").value=o.nameKu||""; $("fEmoji").value=o.emoji||""; $("fCol").value=o.color||"#c2417a"; $("fWa").value=o.wa||"";
+  if(app==="nobe"){ $("fCol2").value=o.color2||o.color||"#e8739f"; $("hO").value=o.open||10; $("hC").value=o.close||20; $("hFoff").checked=!!o.friOff; $("hFO").value=o.friOpen||o.open||14; $("hFC").value=o.friClose||o.close||20;
+    SVC.forEach(([id,,,p,m])=>{ const x=(o.svc||{})[id]||{}; $("on_"+id).checked=!x.off; $("p_"+id).value=x.p||p; $("m_"+id).value=x.min||m; });
+    staff=(o.staff||[]).map(x=>({n:x.n||"",k:x.k||"",r:x.r||"",rk:x.rk||"",does:[...(x.does||[])]})); drawStaff(); }
+  else { $("jG").value=o.g||"all"; $("jP").value=String(o.price||1); TYPES.forEach(([id])=>$("t_"+id).checked=!(o.off||[]).includes(id)); }
+  upd(); }
+async function copyLink(){ try{ await navigator.clipboard.writeText($("link").textContent); $("copyB").textContent="Copied ✓"; setTimeout(()=>$("copyB").textContent="Copy link",1500); }catch(e){ prompt("Copy this link:",$("link").textContent); } }
+function dlShop(){ const o=cfg(), slug=o.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"shop"; const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,1)],{type:"application/json"})); a.download=`${app}-${slug}.json`; a.click(); }
+function getSaved(){ try{ return JSON.parse(localStorage.getItem("kit_shops")||"[]"); }catch(e){ return []; } }
+function saveShop(){ const L=getSaved(), o=cfg(); const i=L.findIndex(x=>x.app===app&&x.cfg.name===o.name); const e={app,cfg:o}; if(i>=0) L[i]=e; else L.push(e); try{ localStorage.setItem("kit_shops",JSON.stringify(L)); }catch(err){} drawSaved(); }
+function drawSaved(){ const L=getSaved(); $("saved").innerHTML=L.length? L.map((x,i)=>`<span>${x.app==="nobe"?"📅":"🛍️"} ${esc(x.cfg.name)} <button onclick="loadSaved(${i})">Open</button><button onclick="delSaved(${i})">✕</button></span>`).join("") : `<span class="note" style="border:none;background:none">Nothing saved yet.</span>`; }
+function loadSaved(i){ const x=getSaved()[i]; setApp(x.app); fill(x.cfg); }
+function delSaved(i){ const L=getSaved(); L.splice(i,1); try{ localStorage.setItem("kit_shops",JSON.stringify(L)); }catch(e){} drawSaved(); }
+setApp("nobe"); fill(PRE.nobe[0][1]); drawSaved();
+</script>
+</body>
+</html>
