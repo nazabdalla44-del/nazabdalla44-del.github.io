@@ -25,3 +25,6 @@ Checked and run in November 2026. Fix: Compressed the saved model from 27 MB to 
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs both stages in the browser: the ILSI extractor (scaler + the 5,000 known sites + severities in `ilsi.bin`) and the full 200-tree Random Forest (301,234 nodes packed into a 3 MB `forest.bin`). On 300 buildings it gives exactly the same probabilities as Python. Move the sliders to watch the building, the safety placard and the class probabilities change.

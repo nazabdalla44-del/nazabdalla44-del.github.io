@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeismicGuard · live demo | Naz Diyari</title>
+<style>
+  :root{--bg:#14110f;--card:#1d1916;--line:#3a312a;--ink:#f6efe8;--muted:#b3a597;--a:#ff8a3d;--g:#2fbf71;--y:#f2c12e;--r:#e5484d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#3b2416,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h1{margin:0;font-size:1.5rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .warn{margin-top:12px;background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.35);color:#ffd2b3;border-radius:14px;padding:10px 12px;font-size:.86rem}
+  .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin-top:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+  .card h2{margin:0 0 8px;font-size:1rem;color:var(--muted)}
+  .f{margin:8px 0} .lbl{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--muted)} .lbl b{color:var(--ink)}
+  input[type=range]{width:100%;accent-color:var(--a)}
+  .seg{display:flex;background:#2a231e;border-radius:12px;padding:3px;margin-top:4px;flex-wrap:wrap}
+  .seg button{flex:1;border:none;background:none;border-radius:9px;padding:7px 4px;font-size:.8rem;cursor:pointer;color:var(--muted);font-weight:700;min-width:60px}
+  .seg button.on{background:var(--a);color:#1a120c}
+  .scene{position:relative;background:linear-gradient(#2b3a52,#4b5b6e 60%,#5b4a3a 60%,#3b2f25);border-radius:18px;overflow:hidden}
+  .scene svg{display:block;width:100%;height:auto}
+  .shake{animation:shake .5s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-.4deg)}40%{transform:translateX(5px) rotate(.4deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+  .placard{margin-top:12px;border-radius:16px;padding:12px 14px;color:#111;font-weight:900;display:flex;justify-content:space-between;align-items:center;border:4px solid rgba(0,0,0,.25)}
+  .placard small{display:block;font-weight:700;font-size:.8rem;opacity:.8}
+  .bar{margin:8px 0} .bar .l{display:flex;justify-content:space-between;font-size:.88rem} .bar .t{height:10px;border-radius:99px;background:#2e2722;overflow:hidden;margin-top:4px} .bar i{display:block;height:100%;transition:width .25s}
+  .ilsi{margin-top:12px;background:#241e1a;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.86rem;color:var(--muted)} .ilsi b{color:var(--ink)}
+  .gauge{height:8px;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--y),var(--r));position:relative;margin-top:8px} .gauge i{position:absolute;top:-4px;width:4px;height:16px;background:#fff;border-radius:2px}
+  .load{color:var(--muted);font-size:.9rem;margin-top:8px}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="warn" id="warn"></div>
+  <div class="grid">
+    <div class="card"><h2 id="groundT"></h2><div id="ground"></div><h2 id="bldT" style="margin-top:14px"></h2><div id="bld"></div></div>
+    <div class="card">
+      <div class="scene" id="scene"><svg id="svg" viewBox="0 0 400 300"></svg></div>
+      <div class="placard" id="placard"></div>
+      <div id="bars"></div>
+      <div class="ilsi" id="ilsi"></div>
+      <div class="load" id="load"></div>
+    </div>
+  </div>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const T={
+ en:{lang:"کوردی",h1:"🏚️ SeismicGuard: is this building safe after an earthquake?",sub:"My two-stage hybrid model: a custom KNN index of how hard the ground shook nearby, then a 200-tree Random Forest. It runs live in your browser.",
+  warn:"🎓 A school machine-learning project on a synthetic dataset of 5,000 buildings (≈84% accurate in 5-fold cross-validation). Never use it instead of a real engineer's inspection.",
+  groundT:"🌍 The earthquake at this spot",bldT:"🏢 The building",
+  f:{distance_epicenter:"Distance from epicenter (km)",peak_ground_acceleration:"Peak ground acceleration (g)",soil_liquefaction_index:"Soil liquefaction (0–1)",seismic_wave_frequency:"Wave frequency (Hz)",age_of_building:"Age (years)",number_of_floors:"Floors",construction_material:"Material",foundation_type:"Foundation",structural_irregularity_flag:"Irregular shape?"},
+  mat:{Brick:"Brick",Concrete:"Concrete",Mixed:"Mixed",Steel:"Steel",Wood:"Wood"},fnd:{Pile:"Pile",Raft:"Raft",Shallow:"Shallow",Strip:"Strip"},yn:["No","Yes"],
+  tier:{Green:["🟢 INSPECTED","Safe to enter"],Yellow:["🟡 RESTRICTED USE","Enter only with care, needs a closer check"],Red:["🔴 UNSAFE","Do not enter"]},sure:"{p}% sure",
+  ilsi:"Stage 1 · Local Seismic Impact Index: <b>{v}</b>. The AI looked at the {k} most similar ground conditions out of 5,000 and averaged how hard they shook.",
+  loading:"Loading the forest (3 MB)…",
+  howT:"How it works",how:["Stage 1 (unsupervised): the 4 ground values are standardized, and the {k} nearest neighbours among 5,000 known sites are found. Their shaking (acceleration + liquefaction) is averaged, closer ones counting more. That's the ILSI.","Stage 2: the 9 building and ground values plus the ILSI go into a Random Forest of 200 trees (tuned with GridSearchCV), which votes Green, Yellow or Red.","I validated it with proper out-of-fold cross-validation and checked for data leakage.","All 301,234 tree nodes are packed into a 3 MB file, so everything runs on your device."],
+  foot:'Built and trained by <a href="../../../">Naz Diyari</a> · scikit-learn → JavaScript'},
+ ku:{lang:"English",h1:"🏚️ SeismicGuard: ئەم باڵەخانەیە دوای بوومەلەرزە سەلامەتە؟",sub:"مۆدێلە تێکەڵە دوو قۆناغییەکەم: پێوەرێکی KNNی تایبەت بۆ ئەوەی زەوی لە نزیکەوە چەند بەتوندی لەرزی، پاشان Random Forestێکی ٢٠٠ دار. ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکات.",
+  warn:"🎓 پڕۆژەیەکی خوێندنی فێربوونی ئامێرە لەسەر داتایەکی دەستکردی ٥٬٠٠٠ باڵەخانە (نزیکەی ٨٤% ڕاست لە cross-validationی ٥ بەشی). هەرگیز لە جیاتی پشکنینی ئەندازیارێکی ڕاستەقینە بەکاری مەهێنە.",
+  groundT:"🌍 بوومەلەرزەکە لەم شوێنەدا",bldT:"🏢 باڵەخانەکە",
+  f:{distance_epicenter:"دووری لە ناوەندی بوومەلەرزە (کم)",peak_ground_acceleration:"زۆرترین خێرایی زەوی (g)",soil_liquefaction_index:"شلبوونەوەی خاک (٠–١)",seismic_wave_frequency:"لەرەلەری شەپۆل (Hz)",age_of_building:"تەمەن (ساڵ)",number_of_floors:"نهۆم",construction_material:"کەرەستە",foundation_type:"بناغە",structural_irregularity_flag:"شێوەی نارێک؟"},
+  mat:{Brick:"خشت",Concrete:"کۆنکریت",Mixed:"تێکەڵ",Steel:"ئاسن",Wood:"دار"},fnd:{Pile:"ستوونی",Raft:"تەختە",Shallow:"تەنک",Strip:"هێڵی"},yn:["نەخێر","بەڵێ"],
+  tier:{Green:["🟢 پشکنراو","سەلامەتە بۆ چوونەژوورەوە"],Yellow:["🟡 بەکارهێنانی سنووردار","تەنها بە ئاگاییەوە بچۆ ژوورەوە، پشکنینی وردتری پێویستە"],Red:["🔴 مەترسیدار","مەچۆ ژوورەوە"]},sure:"{p}% دڵنیا",
+  ilsi:"قۆناغی ١ · پێوەری کاریگەری بوومەلەرزەی ناوچەیی: <b>{v}</b>. AIەکە سەیری {k} نزیکترین بارودۆخی زەوی کرد لە ٥٬٠٠٠ و تێکڕای لەرزینەکەیانی وەرگرت.",
+  loading:"بارکردنی دارستانەکە (٣ MB)…",
+  howT:"چۆن کار دەکات",how:["قۆناغی ١ (بێ سەرپەرشتی): ٤ بەهای زەوییەکە ستاندارد دەکرێن و {k} نزیکترین دراوسێ لە ٥٬٠٠٠ شوێنی ناسراو دەدۆزرێنەوە. لەرزینەکەیان (خێرایی + شلبوونەوە) تێکڕا دەکرێت، نزیکترەکان زیاتر حیساب دەکرێن. ئەوە ILSIیە.","قۆناغی ٢: ٩ بەهای باڵەخانە و زەوی لەگەڵ ILSI دەچنە ناو Random Forestێکی ٢٠٠ دار (ڕێکخراو بە GridSearchCV)، کە دەنگ دەدات سەوز، زەرد یان سوور.","بە cross-validationی دروستی out-of-fold پشکنیم و بۆ دزەکردنی داتا پشکنینم کرد.","هەموو ٣٠١٬٢٣٤ گرێی دارەکان لە فایلێکی ٣ MBدا پاکێج کراون، بۆیە هەمووی لەسەر ئامێرەکەت کار دەکات."],
+  foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · scikit-learn ← JavaScript'}
+};
+const COL={Green:"var(--g)",Yellow:"var(--y)",Red:"var(--r)"}, HEX={Green:"#2fbf71",Yellow:"#f2c12e",Red:"#e5484d"};
+const MATC={Brick:"#b5563b",Concrete:"#9aa3ad",Mixed:"#a88f73",Steel:"#6c7f99",Wood:"#b8864f"};
+let lang="en", M=null, F=null, NN=null, SEV=null;
+const B={distance_epicenter:40,peak_ground_acceleration:0.6,soil_liquefaction_index:0.4,seismic_wave_frequency:4,age_of_building:35,construction_material:"Brick",foundation_type:"Shallow",number_of_floors:5,structural_irregularity_flag:0};
+const $=id=>document.getElementById(id), L=()=>T[lang]; const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"):String(s);
+async function load(){ const [meta,fb,ib]=await Promise.all([fetch("meta.json").then(r=>r.json()),fetch("forest.bin").then(r=>r.arrayBuffer()),fetch("ilsi.bin").then(r=>r.arrayBuffer())]); M=meta; const N=M.N;
+  F={thr:new Float32Array(fb.slice(0,N*4)),right:new Int32Array(fb.slice(N*4,N*8)),feat:new Int8Array(fb.slice(N*8,N*9)),leaf:new Uint8Array(fb.slice(N*9))};
+  NN=new Float32Array(ib.slice(0,M.nnN*16)); SEV=new Float32Array(ib.slice(M.nnN*16)); }
+// ---- stage 1: ILSI from the k nearest ground conditions
+function ilsi(b){ const g=["distance_epicenter","peak_ground_acceleration","soil_liquefaction_index","seismic_wave_frequency"].map((c,i)=>(b[c]-M.geoMean[i])/M.geoScale[i]);
+  const k=M.k, best=[]; for(let i=0;i<M.nnN;i++){ let d=0; for(let j=0;j<4;j++){ const v=NN[i*4+j]-g[j]; d+=v*v; } d=Math.sqrt(d);
+    if(best.length<k){ best.push([d,i]); best.sort((a,b)=>a[0]-b[0]); } else if(d<best[k-1][0]){ best[k-1]=[d,i]; best.sort((a,b)=>a[0]-b[0]); } }
+  let ws=0, s=0; for(const [d,i] of best){ const w=1/(d+1e-6); ws+=w; s+=w*SEV[i]; } return s/ws; }
+// ---- stage 2: the Random Forest (left child is always the next node)
+function proba(b){ const x=M.feat.map(c=>c==="construction_material"?M.materials.indexOf(b[c]):c==="foundation_type"?M.foundations.indexOf(b[c]):+b[c]); const il=ilsi(b); x.push(il);
+  const K=3, p=[0,0,0]; for(const r of M.roots){ let n=r; while(F.feat[n]!==-1) n= Math.fround(x[F.feat[n]])<=F.thr[n]? n+1 : F.right[n]; const li=F.right[n]*K; let s=F.leaf[li]+F.leaf[li+1]+F.leaf[li+2]; for(let k=0;k<K;k++) p[k]+=F.leaf[li+k]/s; }
+  return {p:p.map(v=>v/M.roots.length),il}; }
+function scene(tier,b){ const floors=b.number_of_floors, h=Math.min(10.5,170/floors), W=110, x0=200-W/2, base=212, mat=MATC[b.construction_material];
+  const tilt= tier==="Red"? (b.structural_irregularity_flag?-4:3) : tier==="Yellow"? 1 : 0;
+  let s=`<rect x="0" y="0" width="400" height="180" fill="url(#sky)"/><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3a52"/><stop offset="1" stop-color="#6d7b8c"/></linearGradient></defs>`;
+  s+=`<rect x="0" y="${base}" width="400" height="90" fill="#4a3a2d"/>`; for(let i=0;i<12;i++) s+=`<rect x="${i*36}" y="${base+6+(i%3)*14}" width="22" height="3" rx="1.5" fill="#5e4a3a"/>`;
+  // ground cracks grow with acceleration and liquefaction
+  const crack=b.peak_ground_acceleration*0.6+b.soil_liquefaction_index*0.6; if(crack>0.45) s+=`<path d="M${120} ${base} l18 14 l-8 10 l20 12 l-6 14" stroke="#1d1510" stroke-width="${1+crack*2}" fill="none"/><path d="M290 ${base} l-14 12 l10 9 l-16 14" stroke="#1d1510" stroke-width="${1+crack*1.5}" fill="none"/>`;
+  s+=`<g transform="rotate(${tilt} 200 ${base})">`;
+  const bh=floors*h, top=base-bh; s+=`<rect x="${x0}" y="${top}" width="${W}" height="${bh}" fill="${mat}" stroke="rgba(0,0,0,.35)"/>`;
+  if(b.structural_irregularity_flag) s+=`<rect x="${x0+W}" y="${base-Math.max(h*2,bh*0.4)}" width="34" height="${Math.max(h*2,bh*0.4)}" fill="${mat}" stroke="rgba(0,0,0,.35)" opacity=".92"/>`;
+  for(let f=0;f<floors;f++){ const y=top+f*h; for(let w=0;w<4;w++) s+=`<rect x="${x0+10+w*25}" y="${y+h*0.22}" width="14" height="${Math.max(2,h*0.5)}" fill="${tier==="Red"&&(f+w)%3===0?"#2a2a2a":"#ffe7a3"}" opacity="${tier==="Red"?.55:.85}"/>`; }
+  if(b.construction_material==="Brick"||b.construction_material==="Mixed") for(let y=top+4;y<base;y+=6) s+=`<line x1="${x0}" y1="${y}" x2="${x0+W}" y2="${y}" stroke="rgba(0,0,0,.12)"/>`;
+  if(tier!=="Green") s+=`<path d="M${x0+W*0.7} ${top+bh*0.15} l-10 ${bh*0.12} l12 ${bh*0.1} l-14 ${bh*0.14}" stroke="#1a1a1a" stroke-width="${tier==="Red"?3:1.6}" fill="none"/>`;
+  if(tier==="Red") s+=`<path d="M${x0+18} ${top+bh*0.5} l14 ${bh*0.1} l-8 ${bh*0.12} l16 ${bh*0.1}" stroke="#1a1a1a" stroke-width="2.5" fill="none"/>`;
+  s+=`</g>`;
+  // foundation
+  s+=`<rect x="${x0-8}" y="${base}" width="${W+16}" height="${b.foundation_type==="Raft"?10:b.foundation_type==="Pile"?6:5}" fill="#777"/>`; if(b.foundation_type==="Pile") for(let i=0;i<5;i++) s+=`<rect x="${x0+i*26}" y="${base+6}" width="5" height="34" fill="#666"/>`;
+  // shaking waves from the epicenter side
+  const near=Math.max(0,1-b.distance_epicenter/150); for(let i=1;i<=3;i++) s+=`<path d="M${20+i*16} ${base-30} q-12 ${30} 0 60" stroke="#ff8a3d" stroke-width="2" fill="none" opacity="${near*(1-i*0.25)}"/>`;
+  $("svg").innerHTML=s; }
+let lastTier=null;
+function update(){ const t=L(); if(!M){ $("load").textContent=t.loading; return; } $("load").textContent="";
+  const {p,il}=proba(B), bi=p.indexOf(Math.max(...p)), tier=M.classes[bi];
+  scene(tier,B); if(lastTier!==null){ const sc=$("scene"); sc.classList.remove("shake"); void sc.offsetWidth; sc.classList.add("shake"); } lastTier=tier;
+  $("placard").style.background=HEX[tier]; $("placard").innerHTML=`<div>${t.tier[tier][0]}<small>${t.tier[tier][1]}</small></div><div>${t.sure.replace("{p}",num(Math.round(p[bi]*100)))}</div>`;
+  $("bars").innerHTML=["Green","Yellow","Red"].map(c=>{ const v=p[M.classes.indexOf(c)]; return `<div class="bar"><div class="l"><span>${t.tier[c][0]}</span><b>${num(Math.round(v*100))}%</b></div><div class="t"><i style="width:${v*100}%;background:${COL[c]}"></i></div></div>`; }).join("");
+  $("ilsi").innerHTML=t.ilsi.replace("{v}",num(il.toFixed(2))).replace("{k}",num(M.k))+`<div class="gauge"><i style="left:calc(${Math.min(100,il/2.2*100)}% - 2px)"></i></div>`; }
+function slider(c,min,max,step){ return `<div class="f"><div class="lbl">${L().f[c]}<b id="v_${c}">${num(B[c])}</b></div><input type="range" min="${min}" max="${max}" step="${step}" value="${B[c]}" oninput="B['${c}']=+this.value;document.getElementById('v_${c}').textContent=num(this.value);clearTimeout(window._u);window._u=setTimeout(update,60)"></div>`; }
+function seg(c,opts,labels){ return `<div class="f"><div class="lbl">${L().f[c]}</div><div class="seg">${opts.map((o,i)=>`<button class="${B[c]===o?"on":""}" onclick="B['${c}']=${typeof o==="number"?o:`'${o}'`};drawForm();update()">${labels[i]}</button>`).join("")}</div></div>`; }
+function drawForm(){ const t=L(); const mats=M?M.materials:Object.keys(t.mat), fnds=M?M.foundations:Object.keys(t.fnd);
+  $("ground").innerHTML=slider("distance_epicenter",5,150,1)+slider("peak_ground_acceleration",0.1,1.2,0.01)+slider("soil_liquefaction_index",0,1,0.01)+slider("seismic_wave_frequency",0.5,10,0.1);
+  $("bld").innerHTML=slider("age_of_building",1,99,1)+slider("number_of_floors",1,20,1)+seg("construction_material",mats,mats.map(m=>t.mat[m]))+seg("foundation_type",fnds,fnds.map(f=>t.fnd[f]))+seg("structural_irregularity_flag",[0,1],t.yn); }
+function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","warn","groundT","bldT","howT"]) $(k).textContent=t[k]; $("langBtn").textContent=t.lang; $("foot").innerHTML=t.foot; $("howL").innerHTML=t.how.map(x=>`<li>${x.replace("{k}",num(M?M.k:15))}</li>`).join(""); drawForm(); update(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+load().then(()=>{ lastTier=null; render(); });
+window.__seis={proba,ilsi,B,get M(){return M;}};
+</script>
+</body>
+</html>
