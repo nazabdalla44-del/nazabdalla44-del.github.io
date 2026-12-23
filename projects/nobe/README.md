@@ -11,6 +11,13 @@ Customers write what they want in plain Kurdish or English, like "nails and lash
 - **Salon dashboard:** a timeline of each staff member's day, appointment list with "Arrived", "Cancel" and a WhatsApp reminder button, daily totals, and settings (salon name, WhatsApp number, sample appointments on/off).
 - Bookings can be sent straight to the salon's WhatsApp.
 
+## When someone doesn't come (no-shows)
+- **No-show button** in the dashboard. The customer's number is then flagged ⚠️ on their future bookings ("missed 1 before").
+- **Confirm before they come:** the WhatsApp reminder asks the customer to reply 1 to confirm or 2 to cancel, and the salon marks them ✅ Confirmed.
+- **Customers cancel themselves:** they send Nobe "cancel" + their booking code, and the time is free again right away.
+- **Waiting list:** when a day is full, customers can join its waiting list. When someone cancels or doesn't come, the dashboard shows who's waiting, with a one-tap WhatsApp "a spot opened" message.
+- **Cancellation policy:** the salon writes it once (for example "cancel 3 hours before, after 2 missed appointments we may ask for a deposit"), and every customer sees it before confirming.
+
 In this demo everything is saved in the browser. A real version would use a small online database. The salon, staff and prices are made up.
 
 ---

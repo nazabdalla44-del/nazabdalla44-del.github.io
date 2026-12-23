@@ -49,6 +49,7 @@
   .tl .hours{display:grid;grid-template-columns:90px 1fr;gap:8px;font-size:.7rem;color:var(--muted)} .tl .hours div:last-child{display:flex;justify-content:space-between}
   .bk{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0} .bk:first-child{border-top:none}
   .bk .t{font-weight:900;color:var(--a)} .bk small{color:var(--muted);display:block;font-size:.8rem}
+  .pill{display:inline-block;font-size:.7rem;border-radius:99px;padding:2px 8px;background:#f1ecee;color:var(--muted);vertical-align:1px} .pill.ok{background:#e3f5ee;color:var(--ok)} .pill.bad{background:#fde8e8;color:#c8463d}
   .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;cursor:pointer;font-size:.8rem;color:var(--ink);text-decoration:none;white-space:nowrap} .mini.wa{background:#25a35a;color:#fff;border-color:#25a35a}
   footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 0 30px} footer a{color:var(--a);font-weight:700}
   @media(max-width:600px){.bk{grid-template-columns:54px 1fr}.bk .acts{grid-column:1/-1}}
@@ -84,7 +85,7 @@ const HOURS=d=>d.getDay()===5?[14*60,20*60]:[10*60,20*60]; // Friday opens later
 const T={
  en:{lang:"کوردی",demo:"Demo by Naz Diyari · a made-up salon. Bookings are saved in this browser only.",hT:"🌸 Gulnar Beauty · Nobe booking",hS:"Book your appointment in a few seconds, any time of day",tabs:["💬 Ask Nobe","📅 Book by hand","🗂️ Salon dashboard"],
   hi:"Hi! 🌸 I'm Nobe. Tell me what you'd like and when, for example “nails and lashes on Thursday after 4” and I'll find the best free times.",ph:"What would you like, and when?",send:"Send",
-  ex:["Haircut tomorrow after 4","Manicure and pedicure on Saturday","Bridal makeup Thursday morning","Brows and lashes today"],
+  ex:["Haircut tomorrow after 4","Manicure and pedicure on Saturday","Bridal makeup Thursday morning","Brows and lashes today","Cancel my booking"],
   got:"Got it: {s}{d}{t}. Here are the best free times:",gotNoDay:"Got it: {s}. Here are the soonest free times:",noSvc:"Which service would you like? You can tap one 👇",noSlot:"Sorry, that day is fully booked for this 😔 Here are the nearest other times:",
   any:"",on:" on {d}",after:" after {h}",before:" before {h}",morning:" in the morning",afternoon:" in the afternoon",evening:" in the evening",with:"with {s}",total:"{m} min · {p}",pick:"Tap a time to book it.",
   pickSvc:"1. Choose services",pickDay:"2. Choose a day",pickTime:"3. Choose a time",free:"Free times",noFree:"No free time this day for all of these. Try another day.",chooseFirst:"Choose at least one service first.",
@@ -92,21 +93,21 @@ const T={
   confT:"Confirm your appointment",name:"Your name",phone:"Phone (WhatsApp)",confirm:"Confirm booking",cancel:"Back",fill:"Please write your name and phone.",
   done:"You're booked! 🎉",yourCode:"Your booking code",sendSalon:"📲 Send to the salon on WhatsApp",noWa:"The salon hasn't added its WhatsApp number yet (dashboard → settings).",ok:"Done",
   waMsg:"🌸 New booking {code}\n👤 {name} ({phone})\n📅 {day} at {time}\n{items}\n💰 {total}",
-  dT:"Appointments",dTl:"Today's timeline",noBk:"No bookings this day yet.",arr:"✅ Arrived",can:"✖ Cancel",undo:"↩ Undo",remind:"💬 Remind",remindMsg:"Hi {name} 🌸 a reminder of your appointment at {salon}: {day} at {time} ({items}). See you soon!",
+  dT:"Appointments",dTl:"Today's timeline",noBk:"No bookings this day yet.",arr:"✅ Arrived",can:"✖ Cancel",undo:"↩ Undo",remind:"💬 Remind",remindMsg:"Hi {name} 🌸 a reminder of your appointment at {salon}: {day} at {time} ({items}).\nPlease reply 1 to confirm, or 2 if you can't come so someone else can take the spot. Thank you!",conf:"✅ Confirmed",confd:"confirmed",noshow:"🚫 No-show",noshowd:"no-show",cancd:"cancelled",byCust:"cancelled by the customer",missed:"⚠️ missed {n} before",waitT:"🔔 Waiting list",waitNone:"Nobody is waiting for this day.",waitMsg:"Hi {name} 🌸 good news: a spot just opened at {salon} on {day} at {time} for {svc}. Reply quickly to take it!",tellWait:"💬 Tell them",remove:"Remove",opened:"🔔 A spot opened at {time}, and {n} on the waiting list want this day. Message them below 👇",joinWait:"🔔 Join the waiting list for {day}",waitTitle:"Join the waiting list",waitP:"If someone cancels on {day}, the salon will message you on WhatsApp right away.",waitDone:"You're on the waiting list 💕 We'll message you if a spot opens.",policyL:"Cancellation policy (customers see it before booking)",policyDef:"Please cancel at least 3 hours before your appointment, so someone else can take the spot. After 2 missed appointments, we may ask for a deposit.",cancelOk:"Your booking {code} is cancelled. Thank you for letting us know 💕 The time is now free for someone else.",cancelNo:"I couldn't find an active booking with that code. Please check the code from your confirmation (it looks like NB-AB12).",cancelAsk:"Sure. Please send me your booking code (it looks like NB-AB12) and I'll cancel it.",cancelNote:"To cancel later, just send Nobe “cancel” and your code.",
   setT:"Settings",salonName:"Salon name",salonWa:"WhatsApp number for bookings",save:"Save",saved:"Saved ✅",sample:"Show sample appointments (for demos)",clear:"🗑️ Delete all bookings",clearQ:"Delete all bookings in this browser? This can't be undone.",
-  stats:["bookings","guests","income"],foot:'Designed & built by <a href="../../">Naz Diyari</a> 💖 · Kurdish + English'},
+  stats:["bookings","no-shows","income"],foot:'Designed & built by <a href="../../">Naz Diyari</a> 💖 · Kurdish + English'},
  ku:{lang:"English",demo:"نموونەیەکە لەلایەن ناز دیاری · ساڵۆنێکی خەیاڵی. نۆبەکان تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێن.",hT:"🌸 گوڵنار بیوتی · نۆبە",hS:"لە چەند چرکەیەکدا نۆبە بگرە، لە هەر کاتێکی ڕۆژدا",tabs:["💬 لە نۆبە بپرسە","📅 بە دەست نۆبە بگرە","🗂️ داشبۆردی ساڵۆن"],
   hi:"سڵاو! 🌸 من نۆبەم. پێم بڵێ چیت دەوێت و کەی، بۆ نموونە «نینۆک و برژانگ پێنجشەممە دوای ٤» و باشترین کاتە بەتاڵەکانت بۆ دەدۆزمەوە.",ph:"چیت دەوێت، و کەی؟",send:"بنێرە",
-  ex:["بڕینی قژ سبەی دوای ٤","مانیکیۆر و پێدیکیۆر شەممە","مکیاجی بووک پێنجشەممە بەیانی","برۆ و برژانگ ئەمڕۆ"],
+  ex:["بڕینی قژ سبەی دوای ٤","مانیکیۆر و پێدیکیۆر شەممە","مکیاجی بووک پێنجشەممە بەیانی","برۆ و برژانگ ئەمڕۆ","نۆبەکەم هەڵبوەشێنەوە"],
   got:"تێگەیشتم: {s}{d}{t}. ئەمانە باشترین کاتە بەتاڵەکانن:",gotNoDay:"تێگەیشتم: {s}. ئەمانە نزیکترین کاتە بەتاڵەکانن:",noSvc:"کام خزمەتگوزاریت دەوێت؟ دەتوانیت یەکێک هەڵبژێریت 👇",noSlot:"ببورە، ئەو ڕۆژە بۆ ئەمە پڕە 😔 ئەمانە نزیکترین کاتەکانی ترن:",
   any:"",on:" ڕۆژی {d}",after:" دوای {h}",before:" پێش {h}",morning:" بەیانی",afternoon:" دوای نیوەڕۆ",evening:" ئێوارە",with:"لەگەڵ {s}",total:"{m} خولەک · {p}",pick:"دەست لە کاتێک بدە بۆ گرتنی.",
   pickSvc:"١. خزمەتگوزاری هەڵبژێرە",pickDay:"٢. ڕۆژێک هەڵبژێرە",pickTime:"٣. کاتێک هەڵبژێرە",free:"کاتە بەتاڵەکان",noFree:"ئەم ڕۆژە کاتی بەتاڵ نییە بۆ هەموو ئەمانە. ڕۆژێکی تر تاقی بکەرەوە.",chooseFirst:"سەرەتا لانیکەم یەک خزمەتگوزاری هەڵبژێرە.",
   today:"ئەمڕۆ",tomorrow:"سبەی",days:["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"],months:["کانوونی دووەم","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەمموز","ئاب","ئەیلوول","تشرینی یەکەم","تشرینی دووەم","کانوونی یەکەم"],
   confT:"نۆبەکەت جێگیر بکە",name:"ناوت",phone:"ژمارەی مۆبایل (واتسئاپ)",confirm:"جێگیرکردن",cancel:"گەڕانەوە",fill:"تکایە ناو و ژمارەکەت بنووسە.",
   done:"نۆبەکەت گیرا! 🎉",yourCode:"کۆدی نۆبەکەت",sendSalon:"📲 ناردن بۆ ساڵۆن بە واتسئاپ",noWa:"ساڵۆنەکە هێشتا ژمارەی واتسئاپی دانەناوە (داشبۆرد ← ڕێکخستن).",ok:"باشە",
-  dT:"نۆبەکان",dTl:"خشتەی ئەمڕۆ",noBk:"هێشتا هیچ نۆبەیەک بۆ ئەم ڕۆژە نییە.",arr:"✅ گەیشت",can:"✖ هەڵوەشاندنەوە",undo:"↩ گەڕاندنەوە",remind:"💬 بیرخستنەوە",remindMsg:"سڵاو {name} 🌸 بیرخستنەوەی نۆبەکەت لە {salon}: {day} کاتژمێر {time} ({items}). بەخێربێیت!",
+  dT:"نۆبەکان",dTl:"خشتەی ئەمڕۆ",noBk:"هێشتا هیچ نۆبەیەک بۆ ئەم ڕۆژە نییە.",arr:"✅ گەیشت",can:"✖ هەڵوەشاندنەوە",undo:"↩ گەڕاندنەوە",remind:"💬 بیرخستنەوە",remindMsg:"سڵاو {name} 🌸 بیرخستنەوەی نۆبەکەت لە {salon}: {day} کاتژمێر {time} ({items}). بەخێربێیت!\nتکایە ١ بنێرە بۆ جێگیرکردن، یان ٢ ئەگەر ناتوانیت بێیت بۆ ئەوەی کەسێکی تر جێگاکە بگرێت. سوپاس!",conf:"✅ جێگیرکرا",confd:"جێگیرکراوە",noshow:"🚫 نەهات",noshowd:"نەهات",cancd:"هەڵوەشێنرایەوە",byCust:"کڕیار هەڵیوەشاندەوە",missed:"⚠️ پێشتر {n} جار نەهاتووە",waitT:"🔔 لیستی چاوەڕوانی",waitNone:"کەس بۆ ئەم ڕۆژە چاوەڕێ ناکات.",waitMsg:"سڵاو {name} 🌸 هەواڵی خۆش: جێگایەک لە {salon} ڕۆژی {day} کاتژمێر {time} بۆ {svc} بەتاڵ بوو. زوو وەڵام بدەرەوە بۆ گرتنی!",tellWait:"💬 پێیان بڵێ",remove:"لابردن",opened:"🔔 جێگایەک لە {time} بەتاڵ بوو، و {n} کەس لە لیستی چاوەڕوانیدا ئەم ڕۆژەیان دەوێت. لە خوارەوە نامەیان بۆ بنێرە 👇",joinWait:"🔔 بچۆ ناو لیستی چاوەڕوانی بۆ {day}",waitTitle:"چوونە ناو لیستی چاوەڕوانی",waitP:"ئەگەر کەسێک ڕۆژی {day} هەڵیبوەشێنێتەوە، ساڵۆنەکە یەکسەر بە واتسئاپ نامەت بۆ دەنێرێت.",waitDone:"تۆ لە لیستی چاوەڕوانیدایت 💕 ئەگەر جێگایەک بەتاڵ بوو نامەت بۆ دەنێرین.",policyL:"یاسای هەڵوەشاندنەوە (کڕیاران پێش نۆبەگرتن دەیبینن)",policyDef:"تکایە لانیکەم ٣ کاتژمێر پێش نۆبەکەت هەڵیبوەشێنەوە، بۆ ئەوەی کەسێکی تر جێگاکە بگرێت. دوای ٢ جار نەهاتن، لەوانەیە داوای پێشەکی بکەین.",cancelOk:"نۆبەی {code} هەڵوەشێنرایەوە. سوپاس کە پێت ڕاگەیاندین 💕 ئێستا کاتەکە بۆ کەسێکی تر بەتاڵە.",cancelNo:"نۆبەیەکی چالاکم بەو کۆدە نەدۆزییەوە. تکایە کۆدەکەی ناو پەیامی جێگیرکردنەکە بپشکنە (وەک NB-AB12).",cancelAsk:"باشە. تکایە کۆدی نۆبەکەتم بۆ بنێرە (وەک NB-AB12) و هەڵیدەوەشێنمەوە.",cancelNote:"بۆ هەڵوەشاندنەوە دواتر، تەنها «هەڵوەشاندنەوە» و کۆدەکەت بۆ نۆبە بنێرە.",
   setT:"ڕێکخستنەکان",salonName:"ناوی ساڵۆن",salonWa:"ژمارەی واتسئاپ بۆ نۆبە",save:"پاشەکەوت",saved:"پاشەکەوت کرا ✅",sample:"پیشاندانی نۆبەی نموونە (بۆ پیشاندان)",clear:"🗑️ سڕینەوەی هەموو نۆبەکان",clearQ:"هەموو نۆبەکان لەم وێبگەڕەدا بسڕدرێنەوە؟ ناگەڕێتەوە.",
-  stats:["نۆبە","میوان","داهات"],foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · کوردی + ئینگلیزی'}
+  stats:["نۆبە","نەهاتن","داهات"],foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · کوردی + ئینگلیزی'}
 };
 let lang="en", tab=0, pickDay=0, picked=[], pending=null, chatLog=[];
 const $=id=>document.getElementById(id), L=()=>T[lang];
@@ -120,12 +121,15 @@ function dayName(i){ const c=L(), d=dayD(i); return i===0?c.today:i===1?c.tomorr
 const svcName=s=>lang==="ku"?s.ku:s.en, staffName=k=>lang==="ku"?STAFF[k].k:STAFF[k].n;
 // ---------------- storage
 const KEY="nobe_v1";
-function db(){ let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} d.bk=d.bk||[]; d.set=Object.assign({name:"",wa:"",sample:true},d.set||{}); return d; }
+function db(){ let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} d.bk=d.bk||[]; d.wait=d.wait||[]; d.set=Object.assign({name:"",wa:"",sample:true,policy:""},d.set||{}); return d; }
+const phoneKey=p=>waNum(p)||String(p||"").replace(/\D/g,"");
+function missedCount(d,phone,except){ const k=phoneKey(phone); return d.bk.filter(x=>x.code!==except&&x.status==="noshow"&&phoneKey(x.phone)===k).length; }
+const policyText=d=>d.set.policy||L().policyDef;
 function save(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
 function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0); }
 // sample appointments so the calendar looks like a real, busy salon
 function sampleBusy(date){ const out=[], [o,end]=HOURS(new Date(date+"T12:00:00")); for(const k of Object.keys(STAFF)){ let t=o; while(t<end-30){ const h=hash(date+k+t)%100; if(h<38){ const len=Math.min([30,45,60,90][h%4],end-t); out.push({st:k,s:t,e:t+len,sample:true}); t+=len; } else t+=30; } } return out; }
-function busyList(date){ const d=db(), b=d.bk.filter(x=>x.date===date&&x.status!=="cancelled").flatMap(x=>x.items.map(i=>({st:i.st,s:i.s,e:i.e,code:x.code})));
+function busyList(date){ const d=db(), b=d.bk.filter(x=>x.date===date&&x.status!=="cancelled"&&x.status!=="noshow").flatMap(x=>x.items.map(i=>({st:i.st,s:i.s,e:i.e,code:x.code})));
   return d.set.sample? b.concat(sampleBusy(date)) : b; }
 const free=(busy,st,s,e)=>!busy.some(b=>b.st===st&&s<b.e&&e>b.s);
 // ---------------- the scheduler: services back to back, each with a staff member who can do it
@@ -158,6 +162,13 @@ function bubble(text,who,extra){ chatLog.push({text,who,extra}); drawChat(); }
 function drawChat(){ const box=$("chat"); if(!box) return; box.innerHTML=chatLog.map(m=>`<div class="b ${m.who}">${m.text}</div>${m.extra||""}`).join(""); box.scrollTop=box.scrollHeight; }
 function optCards(opts){ const c=L(); window._opts=opts; return `<div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="openBook(window._opts[${i}])"><b>${dayName(o.dayIdx)} · ${tm(o.start)}–${tm(o.end)}</b><small>${o.items.map(it=>`${SVC.find(s=>s.id===it.id).e} ${c.with.replace("{s}",staffName(it.st))}`).join(" · ")}</small><br><small>${c.total.replace("{m}",num(o.end-o.start)).replace("{p}",money(o.price))}</small></button>`).join("")}</div>`; }
 function ask(text){ text=(text||$("q").value).trim(); if(!text) return; const c=L(); $("q").value=""; bubble(esc(text),"me");
+  // customers can cancel themselves with their booking code, so the time is free for someone else
+  const code=(text.toUpperCase().match(/NB-?[0-9A-Z]{4}/)||[])[0];
+  if(/cancel|can'?t come|هەڵوەشاندنەوە|هەڵبوەشێنەوە|هەڵیبوەشێنەوە|نایەم|ناتوانم بێم/i.test(text)||code){
+    if(!code){ bubble(c.cancelAsk,"bot"); return; }
+    const d=db(), b=d.bk.find(x=>x.code.replace("-","")===code.replace("-","")&&x.status==="booked");
+    if(!b){ bubble(c.cancelNo,"bot"); return; }
+    b.status="cancelled"; b.cancelBy="customer"; save(d); bubble(c.cancelOk.replace("{code}",b.code),"bot"); return; }
   const u=understand(text);
   if(!u.svc.length){ bubble(c.noSvc,"bot",`<div class="chips">${SVC.map(s=>`<button class="chip" onclick="ask('${svcName(s).replace(/'/g,"")}')">${s.e} ${svcName(s)}</button>`).join("")}</div>`); return; }
   let opts=[]; const days= u.day!==null? [u.day] : [0,1,2,3,4,5,6];
@@ -165,7 +176,7 @@ function ask(text){ text=(text||$("q").value).trim(); if(!text) return; const c=
   if(u.at!==undefined) opts.sort((a,b)=>Math.abs(a.start-u.at)-Math.abs(b.start-u.at));
   const sNames=u.svc.map(id=>{ const s=SVC.find(x=>x.id===id); return `${s.e} ${svcName(s)}`; }).join(" + ");
   const tPart= u.part? c[u.part] : u.from&&!u.at? c.after.replace("{h}",tm(u.from)) : u.to&&!u.at? c.before.replace("{h}",tm(u.to)) : u.at? " "+tm(u.at) : "";
-  if(!opts.length){ let alt=[]; for(let d=(u.day??0)+1;d<(u.day??0)+8&&alt.length<3;d++) alt=alt.concat(plan(u.svc,d%14,u.from,u.to)); bubble(c.noSlot,"bot",optCards(spread(alt,3))); return; }
+  if(!opts.length){ let alt=[]; for(let d=(u.day??0)+1;d<(u.day??0)+8&&alt.length<3;d++) alt=alt.concat(plan(u.svc,d%14,u.from,u.to)); bubble(c.noSlot,"bot",optCards(spread(alt,3))+`<div class="chips"><button class="chip" onclick='openWait(${u.day??0},${JSON.stringify(u.svc)})'>${c.joinWait.replace("{day}",dayName(u.day??0))}</button></div>`); return; }
   const pick= u.at!==undefined? opts.slice(0,3) : spread(opts.slice(0,u.day!==null?opts.length:8),3);
   pick.sort((a,b)=>a.dayIdx-b.dayIdx||a.start-b.start);
   bubble((u.day!==null?c.got.replace("{d}",u.day<2?" "+dayName(u.day).toLowerCase():c.on.replace("{d}",dayName(u.day))):c.gotNoDay).replace("{s}",sNames).replace("{t}",tPart)+"\n"+c.pick,"bot",optCards(pick)); }
@@ -173,6 +184,7 @@ function ask(text){ text=(text||$("q").value).trim(); if(!text) return; const c=
 function openBook(o){ const c=L(); pending=o;
   $("sheet").innerHTML=`<h3>${c.confT}</h3><div class="sum"><div><b>${dayName(o.dayIdx)} · ${tm(o.start)}–${tm(o.end)}</b><br><span class="note">${o.items.map(it=>`${SVC.find(s=>s.id===it.id).e} ${svcName(SVC.find(s=>s.id===it.id))} ${tm(it.s)} · ${staffName(it.st)}`).join("<br>")}</span></div><b>${money(o.price)}</b></div>
    <label for="fN">${c.name}</label><input type="text" id="fN" dir="auto" autocomplete="name"><label for="fP">${c.phone}</label><input type="tel" id="fP" dir="ltr" autocomplete="tel" placeholder="0750 123 4567"><div class="note" id="fErr"></div>
+   <div class="note" style="margin-top:10px">📋 ${esc(policyText(db()))}</div>
    <button class="btn" onclick="confirmB()">${c.confirm}</button><button class="ghost" onclick="closeM()">${c.cancel}</button>`; $("modal").classList.add("on"); }
 function waNum(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
 function confirmB(){ const c=L(), name=$("fN").value.trim(), phone=$("fP").value.trim(); if(!name||!phone){ $("fErr").textContent=c.fill; return; }
@@ -182,8 +194,16 @@ function confirmB(){ const c=L(), name=$("fN").value.trim(), phone=$("fP").value
   const msg=T.en.waMsg.replace("{code}",code).replace("{name}",name).replace("{phone}",phone).replace("{day}",o.date).replace("{time}",hm(o.start)).replace("{items}",items).replace("{total}",o.price.toLocaleString("en-US")+" IQD");
   const wa=waNum(d.set.wa);
   $("sheet").innerHTML=`<h3>${c.done}</h3><div class="note">${c.yourCode}</div><div class="code" dir="ltr">${code}</div><div class="sum"><div><b>${dayName(o.dayIdx)} · ${tm(o.start)}</b></div><b>${money(o.price)}</b></div>
-   ${wa?`<a class="btn" style="background:#25a35a" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.sendSalon}</a>`:`<div class="note" style="margin-top:10px">📲 ${c.noWa}</div>`}<button class="ghost" onclick="closeM();draw()">${c.ok}</button>`; }
+   ${wa?`<a class="btn" style="background:#25a35a" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.sendSalon}</a>`:`<div class="note" style="margin-top:10px">📲 ${c.noWa}</div>`}<div class="note" style="margin-top:8px">${c.cancelNote}</div><button class="ghost" onclick="closeM();draw()">${c.ok}</button>`; }
 function closeM(){ $("modal").classList.remove("on"); }
+function openWait(dayIdx,svc){ const c=L(); pending={dayIdx,svc};
+  $("sheet").innerHTML=`<h3>${c.waitTitle}</h3><div class="note">${c.waitP.replace("{day}",dayName(dayIdx))}</div><div class="sum"><span>${svc.map(id=>SVC.find(s=>s.id===id).e+" "+svcName(SVC.find(s=>s.id===id))).join(" + ")}</span><b>${dayName(dayIdx)}</b></div>
+   <label for="wN">${c.name}</label><input type="text" id="wN" dir="auto"><label for="wP">${c.phone}</label><input type="tel" id="wP" dir="ltr" placeholder="0750 123 4567"><div class="note" id="wErr"></div>
+   <button class="btn" onclick="joinWait()">${c.waitTitle}</button><button class="ghost" onclick="closeM()">${c.cancel}</button>`; $("modal").classList.add("on"); }
+function joinWait(){ const c=L(), name=$("wN").value.trim(), phone=$("wP").value.trim(); if(!name||!phone){ $("wErr").textContent=c.fill; return; }
+  const d=db(); d.wait.push({id:"W"+Date.now(),date:ymd(dayD(pending.dayIdx)),svc:pending.svc,name,phone,created:Date.now()}); save(d);
+  $("sheet").innerHTML=`<h3>🔔</h3><p>${c.waitDone}</p><button class="btn" onclick="closeM();draw()">${c.ok}</button>`; }
+function delWait(id){ const d=db(); d.wait=d.wait.filter(w=>w.id!==id); save(d); draw(); }
 // ---------------- views
 function viewChat(){ const c=L(); if(!chatLog.length) chatLog.push({text:c.hi,who:"bot"});
   return `<div class="card"><div class="chat" id="chat"></div><div class="chips">${c.ex.map(x=>`<button class="chip" onclick="ask('${x}')">${x}</button>`).join("")}</div>
@@ -191,24 +211,33 @@ function viewChat(){ const c=L(); if(!chatLog.length) chatLog.push({text:c.hi,wh
 function viewHand(){ const c=L(); const opts= picked.length? plan(picked,pickDay) : [];
   return `<div class="card"><h2>${c.pickSvc}</h2><div class="svcs">${SVC.map(s=>`<button class="svc ${picked.includes(s.id)?"on":""}" onclick="toggleSvc('${s.id}')"><span class="e">${s.e}</span><span><b>${svcName(s)}</b><small>${num(s.min)} min · ${money(s.p)}</small></span></button>`).join("")}</div></div>
    <div class="card"><h2>${c.pickDay}</h2><div class="days">${[...Array(10).keys()].map(i=>`<button class="chip ${i===pickDay?"on":""}" onclick="pickDay=${i};draw()">${dayName(i)}</button>`).join("")}</div>
-   <h2 style="margin-top:14px">${c.pickTime}</h2>${!picked.length?`<div class="note">${c.chooseFirst}</div>`: opts.length? `<div class="slots">${(window._hand=opts).map((o,i)=>`<button class="slot" onclick="openBook(window._hand[${i}])">${tm(o.start)}</button>`).join("")}</div><div class="sum"><span>${picked.map(id=>SVC.find(s=>s.id===id).e).join(" ")} ${c.total.replace("{m}",num(opts[0].end-opts[0].start)).replace("{p}",money(opts[0].price))}</span></div>` : `<div class="note">${c.noFree}</div>`}</div>`; }
+   <h2 style="margin-top:14px">${c.pickTime}</h2>${!picked.length?`<div class="note">${c.chooseFirst}</div>`: opts.length? `<div class="slots">${(window._hand=opts).map((o,i)=>`<button class="slot" onclick="openBook(window._hand[${i}])">${tm(o.start)}</button>`).join("")}</div><div class="sum"><span>${picked.map(id=>SVC.find(s=>s.id===id).e).join(" ")} ${c.total.replace("{m}",num(opts[0].end-opts[0].start)).replace("{p}",money(opts[0].price))}</span></div>` : `<div class="note">${c.noFree}</div><div class="chips"><button class="chip" onclick='openWait(${pickDay},${JSON.stringify(picked)})'>${c.joinWait.replace("{day}",dayName(pickDay))}</button></div>`}</div>`; }
 function toggleSvc(id){ picked=picked.includes(id)?picked.filter(x=>x!==id):picked.concat(id); draw(); }
 let dashDay=0;
-function viewDash(){ const c=L(), d=db(), date=ymd(dayD(dashDay)), [o,cl]=HOURS(dayD(dashDay)); const list=d.bk.filter(b=>b.date===date).sort((a,b)=>a.start-b.start), live=list.filter(b=>b.status!=="cancelled");
+function viewDash(){ const c=L(), d=db(), date=ymd(dayD(dashDay)), [o,cl]=HOURS(dayD(dashDay)); const list=d.bk.filter(b=>b.date===date).sort((a,b)=>a.start-b.start), live=list.filter(b=>b.status!=="cancelled"&&b.status!=="noshow"), shows=list.filter(b=>b.status==="noshow").length;
+  const waits=d.wait.filter(w=>w.date===date), freed=list.filter(b=>b.status==="cancelled"||b.status==="noshow");
   const span=cl-o, pos=m=>((m-o)/span*100);
   const lanes=Object.keys(STAFF).map(k=>{ const blocks=busyList(date).filter(b=>b.st===k); return `<div class="row"><b style="font-size:.85rem">${staffName(k)}<br><span class="note">${STAFF[k].r[lang]}</span></b><div class="lane">${blocks.map(b=>`<div class="blk" style="left:${pos(b.s)}%;width:${(b.e-b.s)/span*100}%;background:${b.sample?"#d9ccd2":STAFF[k].c}">${b.code?num(hm(b.s)):""}</div>`).join("")}</div></div>`; }).join("");
   const hrs=[]; for(let m=o;m<=cl;m+=120) hrs.push(`<span>${tm(m)}</span>`);
   return `<div class="card"><div class="days">${[...Array(7).keys()].map(i=>`<button class="chip ${i===dashDay?"on":""}" onclick="dashDay=${i};draw()">${dayName(i)}</button>`).join("")}</div>
-   <div class="sum" style="margin-top:12px">${[[num(live.length),c.stats[0]],[num(live.length),c.stats[1]],[money(live.reduce((a,b)=>a+b.price,0)),c.stats[2]]].map(([v,k])=>`<div><b>${v}</b><br><span class="note">${k}</span></div>`).join("")}</div>
+   <div class="sum" style="margin-top:12px">${[[num(live.length),c.stats[0]],[num(shows),c.stats[1]],[money(live.reduce((a,b)=>a+b.price,0)),c.stats[2]]].map(([v,k])=>`<div><b>${v}</b><br><span class="note">${k}</span></div>`).join("")}</div>
    <div class="tl"><div class="hours"><div></div><div>${hrs.join("")}</div></div>${lanes}</div></div>
    <div class="card"><h2>${c.dT}</h2>${list.length? list.map(b=>{ const items=b.items.map(i=>`${SVC.find(s=>s.id===i.id).e} ${svcName(SVC.find(s=>s.id===i.id))} · ${staffName(i.st)}`).join(", ");
      const rm=c.remindMsg.replace("{name}",b.name).replace("{salon}",d.set.name||c.hT.replace(/^🌸 /,"").split(" · ")[0]).replace("{day}",dayName(dashDay)).replace("{time}",tm(b.start)).replace("{items}",b.items.map(i=>svcName(SVC.find(s=>s.id===i.id))).join(", "));
-     const w=waNum(b.phone); return `<div class="bk" style="${b.status==="cancelled"?"opacity:.45;text-decoration:line-through":b.status==="arrived"?"opacity:.6":""}"><div class="t">${tm(b.start)}</div><div><b dir="auto">${esc(b.name)}</b><small>${items}<br><span dir="ltr">${esc(b.phone)}</span> · ${b.code} · ${money(b.price)}</small></div>
-       <div class="acts">${b.status==="booked"?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(rm)}">${c.remind}</a>`:""} <button class="mini" onclick="setSt('${b.code}','arrived')">${c.arr}</button> <button class="mini" onclick="setSt('${b.code}','cancelled')">${c.can}</button>`:`<button class="mini" onclick="setSt('${b.code}','booked')">${c.undo}</button>`}</div></div>`; }).join("") : `<div class="note">${c.noBk}</div>`}</div>
+     const w=waNum(b.phone), miss=missedCount(d,b.phone,b.code);
+     const pill= b.status==="noshow"? `<span class="pill bad">${c.noshowd}</span>` : b.status==="cancelled"? `<span class="pill">${b.cancelBy==="customer"?c.byCust:c.cancd}</span>` : b.status==="arrived"? `<span class="pill">✅</span>` : b.conf? `<span class="pill ok">${c.confd}</span>` : "";
+     return `<div class="bk" style="${b.status==="cancelled"||b.status==="noshow"?"opacity:.5":b.status==="arrived"?"opacity:.6":""}"><div class="t">${tm(b.start)}</div><div><b dir="auto">${esc(b.name)}</b> ${pill} ${miss?`<span class="pill bad">${c.missed.replace("{n}",num(miss))}</span>`:""}<small>${items}<br><span dir="ltr">${esc(b.phone)}</span> · ${b.code} · ${money(b.price)}</small></div>
+       <div class="acts">${b.status==="booked"?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(rm)}">${c.remind}</a>`:""} <button class="mini" onclick="toggleConf('${b.code}')">${b.conf?"↩ ":""}${c.conf}</button> <button class="mini" onclick="setSt('${b.code}','arrived')">${c.arr}</button> <button class="mini" onclick="setSt('${b.code}','noshow')">${c.noshow}</button> <button class="mini" onclick="setSt('${b.code}','cancelled')">${c.can}</button>`:`<button class="mini" onclick="setSt('${b.code}','booked')">${c.undo}</button>`}</div></div>`; }).join("") : `<div class="note">${c.noBk}</div>`}</div>
+   <div class="card"><h2>${c.waitT} (${num(waits.length)})</h2>${freed.length&&waits.length?`<div class="sum" style="margin:0 0 8px">${c.opened.replace("{time}",tm(freed[freed.length-1].start)).replace("{n}",num(waits.length))}</div>`:""}
+   ${waits.length? waits.map(x=>{ const ww=waNum(x.phone), sv=x.svc.map(id=>svcName(SVC.find(s=>s.id===id))).join(" + "); const slot=freed.length?tm(freed[freed.length-1].start):"…";
+     const msg=c.waitMsg.replace("{name}",x.name).replace("{salon}",d.set.name||"Gulnar Beauty").replace("{day}",dayName(dashDay)).replace("{time}",slot).replace("{svc}",sv);
+     return `<div class="bk"><div class="t">🔔</div><div><b dir="auto">${esc(x.name)}</b><small>${x.svc.map(id=>SVC.find(s=>s.id===id).e).join(" ")} ${sv}<br><span dir="ltr">${esc(x.phone)}</span></small></div><div class="acts">${ww?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${ww}?text=${encodeURIComponent(msg)}">${c.tellWait}</a>`:""} <button class="mini" onclick="delWait('${x.id}')">${c.remove}</button></div></div>`; }).join("") : `<div class="note">${c.waitNone}</div>`}</div>
    <div class="card"><h2>${c.setT}</h2><label for="sN">${c.salonName}</label><input type="text" id="sN" dir="auto" value="${esc(d.set.name)}" placeholder="Gulnar Beauty"><label for="sW">${c.salonWa}</label><input type="tel" id="sW" dir="ltr" value="${esc(d.set.wa)}" placeholder="0770 123 4567">
+   <label for="sPol">${c.policyL}</label><textarea id="sPol" dir="auto" rows="3" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit">${esc(d.set.policy||c.policyDef)}</textarea>
    <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sS" ${d.set.sample?"checked":""}> ${c.sample}</label><button class="btn" onclick="saveSet()">${c.save}</button><button class="ghost" style="color:#c8463d" onclick="clearAll()">${c.clear}</button></div>`; }
 function setSt(code,s){ const d=db(); const b=d.bk.find(x=>x.code===code); if(b){ b.status=s; save(d); } draw(); }
-function saveSet(){ const d=db(); d.set.name=$("sN").value.trim(); d.set.wa=$("sW").value.trim(); d.set.sample=$("sS").checked; save(d); render(); }
+function saveSet(){ const d=db(); d.set.name=$("sN").value.trim(); d.set.wa=$("sW").value.trim(); d.set.sample=$("sS").checked; const pol=$("sPol").value.trim(); d.set.policy= pol===L().policyDef? "" : pol; save(d); render(); }
+function toggleConf(code){ const d=db(); const b=d.bk.find(x=>x.code===code); if(b){ b.conf=!b.conf; save(d); } draw(); }
 function clearAll(){ if(!confirm(L().clearQ)) return; const d=db(); d.bk=[]; save(d); draw(); }
 function draw(){ const c=L(); $("tabs").innerHTML=c.tabs.map((x,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};draw()">${x}</button>`).join("");
   $("view").innerHTML=[viewChat,viewHand,viewDash][tab](); if(tab===0) drawChat(); }
@@ -216,7 +245,7 @@ function render(){ const c=L(), d=db(); document.documentElement.lang=lang==="ku
   $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hT").textContent=d.set.name?`🌸 ${d.set.name} · ${lang==="ku"?"نۆبە":"Nobe"}`:c.hT; $("hS").textContent=c.hS; $("foot").innerHTML=c.foot; draw(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; chatLog=[]; render(); }
 render();
-window.__nobe={understand,plan,ask};
+window.__nobe={understand,plan,ask,db};
 </script>
 </body>
 </html>
