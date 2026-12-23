@@ -46,6 +46,31 @@
   .look{margin-top:16px} .look h3{font-size:1rem;margin:0 0 8px} .look .row{display:flex;gap:8px;overflow-x:auto} .look .mini{flex:none;width:120px;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#fff} .look .mini .pic svg{width:70%;height:70%} .look .mini div.t{padding:6px 8px;font-size:.75rem}
   .owner{margin-top:24px} .owner summary{cursor:pointer;font-weight:800}
   .owner input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;margin-top:6px}
+  .top{flex-wrap:wrap} .hbtns{display:flex;gap:6px}
+  .fav{position:absolute;top:8px;inset-inline-end:8px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.92);color:#cfc5ca;font-size:1.1rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);line-height:1}
+  .fav.on{color:#e0446f} .det .fav{width:42px;height:42px;font-size:1.35rem}
+  .st{color:#e8a22b;letter-spacing:1px} .rt{color:var(--ink);font-weight:700;text-decoration:none;font-size:.86rem;display:inline-block;margin:2px 0}
+  .adv{background:#fff6e8;border:1px solid #f4dfb6;border-radius:12px;padding:8px 10px;font-size:.84rem;margin:6px 0}
+  .okmsg{background:#eaf7ef;border-radius:12px;padding:8px 10px;font-size:.85rem;color:#1d7a45;margin-top:6px}
+  .ntf input,.rvf input,.rvf textarea,.osec input[type=text],#ownWa{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;margin-top:6px;background:#fff}
+  .sizes button.out{opacity:.45;text-decoration:line-through} .sizes button.out.on{opacity:1;background:#8e8790;color:#fff}
+  .rvs{margin-top:18px} .rvs h3{font-size:1rem;margin:0 0 8px}
+  .fitbar div{display:grid;grid-template-columns:105px 1fr 24px;gap:8px;align-items:center;font-size:.8rem;margin:3px 0;color:var(--muted)} .fitbar i{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:block} .fitbar em{display:block;height:100%;background:var(--ink)}
+  .rv{border-top:1px solid var(--line);padding:10px 0} .rvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap} .rvh small{color:var(--muted);margin-inline-start:auto;font-size:.76rem} .rv p{margin:4px 0;font-size:.9rem}
+  .pill{font-style:normal;font-size:.68rem;background:var(--soft);color:var(--muted);border-radius:99px;padding:1px 7px;font-weight:600}
+  .stars{display:flex;gap:2px} .stars button{border:none;background:none;font-size:2rem;color:#e4dcd6;cursor:pointer;padding:0 2px;line-height:1} .stars button.on{color:#e8a22b}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0} .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font:inherit;font-size:.82rem;cursor:pointer;color:var(--ink)} .chip.on{background:var(--ink);color:#fff}
+  .rvf{background:#faf8f6;border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0} .rvf label{display:block;font-weight:700;font-size:.85rem;margin-top:10px}
+  .ostats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0} .ostats div{background:var(--soft);border-radius:14px;padding:10px;text-align:center} .ostats b{display:block;font-size:1.25rem} .ostats span{font-size:.74rem;color:var(--muted)}
+  .osec{border-top:1px solid var(--line);padding:12px 0} .osec h3{margin:0 0 4px;font-size:1rem}
+  .orow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)} .orow small{color:var(--muted)} .oacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+  .sbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 9px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block}
+  .sbtn.wa{background:#25a35a;color:#fff;border-color:#25a35a}
+  .szq{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 7px;font:inherit;font-size:.74rem;cursor:pointer;color:var(--ink)} .szq.z{background:#fde8ee;border-color:#f4b6c8;color:#b02a54} .szq.o{background:#fff6e8;border-color:#f4dfb6}
+  .ok{color:#1d7a45;font-weight:700;font-size:.8rem} .warnp{background:#fde8ee;color:#b02a54;border-radius:99px;padding:2px 8px;font-size:.76rem;font-weight:700}
+  .tog{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:.88rem}
+  .pillwa{background:#25a35a;color:#fff;border-radius:99px;padding:5px 11px;text-decoration:none;font-weight:700;font-size:.82rem}
+  @media(max-width:520px){.ostats{grid-template-columns:repeat(2,1fr)} .logo{font-size:1.4rem}}
   footer{text-align:center;color:var(--muted);font-size:.82rem;padding:22px 0 30px} footer a{color:var(--accent);font-weight:700}
   @media(max-width:640px){.det{grid-template-columns:1fr}}
 </style>
@@ -53,7 +78,7 @@
 <body>
 <div class="demo" id="demoBar"></div>
 <header><div class="wrap">
-  <div class="top"><div><div class="logo">JIL <span>·</span> <span id="shopName"></span></div><p id="hS"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></div>
+  <div class="top"><div><div class="logo">JIL <span>·</span> <span id="shopName"></span></div><p id="hS"></p></div><div class="hbtns"><button class="lang" id="favBtn" onclick="showSaved(true)"></button><button class="lang" id="ownBtn" onclick="openOwner()" aria-label="Shop dashboard">🏪</button><button class="lang" id="langBtn" onclick="toggleLang()"></button></div></div>
   <div class="search"><input id="q" dir="auto" onkeydown="if(event.key==='Enter')go()"><button onclick="go()" id="goBtn"></button></div>
   <div class="ex" id="ex"></div>
   <div class="ai" id="aiStat"></div>
@@ -62,7 +87,7 @@
   <div class="got" id="got"></div>
   <div class="grid" id="grid"></div>
   <div class="cats" id="cats"></div>
-  <details class="owner"><summary id="ownT"></summary><p class="note" id="ownP" style="color:var(--muted);font-size:.85rem"></p><input id="ownWa" dir="ltr" placeholder="0770 123 4567" onchange="saveWa(this.value)"></details>
+  <button class="ghost owner" id="ownOpen" onclick="openOwner()"></button>
 </main>
 <footer id="foot"></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
@@ -121,7 +146,8 @@ const M=[ // type, en, ku, gender, base price, colors, occasions, styles, season
  ["scarf","Chiffon hijab scarf","لەچکی شیفۆن","w",9000,["black","beige","pink","navy","white","olive"],["work","university","eid","casual"],["modest"],"all","One size"]
 ];
 function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
-const ITEMS=[]; M.forEach((m,mi)=>m[5].forEach((col,ci)=>{ const sizes=m[9].split(" "), stock={}; sizes.forEach(z=>stock[z]=hash(mi+col+z)%7===0?0:1+hash(z+col+mi)%5);
+const sizesOf=m=>m[9]==="One size"?["One size"]:m[9].split(" ");
+const ITEMS=[]; M.forEach((m,mi)=>m[5].forEach((col,ci)=>{ const sizes=sizesOf(m), stock={}; sizes.forEach(z=>stock[z]=hash(mi+col+z)%7===0?0:1+hash(z+col+mi)%5);
   ITEMS.push({id:`i${mi}_${ci}`,type:m[0],en:m[1],ku:m[2],g:m[3],price:m[4]+((hash(col+mi)%5)-2)*1000,col,occ:m[6],sty:m[7],season:m[8],stock,isNew:hash("n"+mi+col)%5===0}); }));
 // ---------------- understanding a request
 const KW={type:{dress:["dress","کراس"],gown:["gown","evening dress","ball","کراسی ئێوارە","فستان"],blouse:["blouse","top","بلووز"],tshirt:["t-shirt","tshirt","tee","تیشێرت","تیشرت"],shirt:["shirt","button","قەمیس"],jeans:["jeans","denim","جینز"],trousers:["trousers","pants","chinos","پانتۆڵ","پانتۆل"],skirt:["skirt","تەنوور","تەنووره"],jacket:["jacket","چاکەت"],coat:["coat","پاڵتۆ","پالتو","مانتۆ"],hoodie:["hoodie","sweatshirt","هودی"],abaya:["abaya","عەبا","عبایە"],kurdW:["kurdish dress","kras","kawa","کەوا","کراس و کەوا","جلی کوردی ئافرەت"],kurdM:["rank","chogha","kurdish suit","ڕانک","چۆغە","شەروال"],suit:["suit","قات"],sneakers:["sneakers","trainers","shoes","پێڵاوی وەرزشی","پێڵاو"],heels:["heels","heel","پاژنە"],bag:["bag","handbag","purse","جانتا"],scarf:["scarf","hijab","headscarf","لەچک","حیجاب"]},
@@ -169,6 +195,16 @@ const T={
   newT:"NEW",inStock:"{n} left in size {s}",lowStock:"Only {n} left in size {s}!",outStock:"Size {s} is sold out",pickSize:"Pick your size",
   ask:"📲 Ask the shop on WhatsApp",askMsg:"Hi! Is the {item} ({color}, size {size}, {price}) available? I saw it on your website.",noWa:"The shop hasn't added its WhatsApp number yet (bottom of the page).",
   mirror:"🪞 Try this color on me in the AI mirror",lookT:"✨ Complete the look",close:"Close",
+  fav:"❤️ Saved",favT:"❤️ Your saved items",favNone:"Tap the ❤️ on anything you like and it will be saved here.",favAsk:"📲 Ask the shop about all my saved items",favMsg:"Hi! I saved these on your website. Are they available?",
+  rate:"{n} reviews",noRv:"No reviews yet. Be the first!",rvT:"⭐ Reviews",rvWrite:"✍️ Write a review",rvName:"Your name",rvSize:"Size you bought",rvFitQ:"How did it fit?",fit:{small:"Runs small",true:"True to size",large:"Runs large"},rvText:"Your review (optional)",rvSend:"Post review",rvThanks:"Thank you! Your review is up 💕",rvNeed:"Please pick the stars ⭐",bought:"bought {s}",sample:"sample",rvMore:"See {n} more reviews",anon:"Customer",cancel:"Cancel",
+  fitSmall:"📏 Most customers say it runs small. Take one size up{x}.",fitLarge:"📏 Most customers say it runs large. Take one size down{x}.",fitTrue:"📏 Most customers say it's true to size. Take your usual size.",fitX:" ({a} instead of {b})",
+  ntfBtn:"🔔 Tell me when it's back",ntfT:"We'll message you on WhatsApp when size {s} is back.",ntfName:"Your name",ntfPhone:"WhatsApp number",ntfSave:"Notify me",ntfDone:"✅ Done! We'll tell you when size {s} is back.",ntfBad:"Please write your name and a phone number.",
+  own:"🏪 Shop dashboard",ownNote:"Everything here is saved in this browser only.",st:{rv:"reviews",avg:"average rating",ntf:"waiting for stock",miss:"searches with no result"},
+  ntfList:"🔔 Waiting for items to come back",ntfNone:"No one is waiting right now.",restock:"+3 restock",backNow:"✅ Back in stock",tell:"📲 Tell them",clear:"✔ Remove",
+  ntfMsg:"Hi {name}! Good news 💕 the {item} ({color}) is back in size {size} at {shop}. Want us to keep one for you?",
+  missT:"🔍 Customers searched for this but found nothing",missTip:"Ideas for what to stock next.",missNone:"No empty searches yet.",times:"×{n}",
+  lowT:"📦 Running low",lowTip:"Tap a size to add 3 more.",fitT:"📏 Fit feedback",fitTip:"Worth adding a note on the size label.",fitRow:"{p}% say it {k}",fitK:{small:"runs small",large:"runs large"},fitNone:"No fit problems reported 🎉",
+  rvList:"⭐ Latest reviews",hideRv:"Hide",lowRv:"⚠️ unhappy",waT:"📲 Shop WhatsApp number",sampleT:"Show sample data (for demos)",reset:"🗑️ Clear all saved data",resetQ:"Delete all reviews, requests and saved items in this browser?",
   ownT:"🏪 For the shop owner",ownP:"Type your WhatsApp number and customers can ask about any item straight away.",foot:'Designed & built by <a href="../../">Naz Diyari</a> 💖 · works with the Reng AI mirror'},
  ku:{lang:"English",demo:"نموونەیەکە لەلایەن ناز دیاری · دوکانێکی خەیاڵی. نرخەکان بە دیناری عێراقین.",shop:"جوان ستایل",hS:"پێمان بڵێ چیت پێویستە. جل دەیدۆزێتەوە، قەبارەکەت دەپشکنێت و جلێکی تەواوت بۆ ڕێک دەخات.",ph:"بۆ نموونە کراسێکی ڕەش بۆ زەماوەند بە ٦٠ هەزار",go:"بدۆزەرەوە",
   ex:["کراسی ڕەش بۆ زەماوەند کەمتر لە ١٠٠ هەزار","شتێکی گەرم بۆ زانکۆ","کراس و کەوا بۆ نەورۆز","قاتی پیاوانە بۆ زەماوەند","جلی داپۆشراو بۆ کار","پێڵاوی وەرزشی سپی قەبارە ٣٩"],
@@ -180,21 +216,32 @@ const T={
   newT:"نوێ",inStock:"{n} دانە ماوە لە قەبارە {s}",lowStock:"تەنها {n} دانە ماوە لە قەبارە {s}!",outStock:"قەبارە {s} نەماوە",pickSize:"قەبارەکەت هەڵبژێرە",
   ask:"📲 لە دوکانەکە بپرسە بە واتسئاپ",askMsg:"Hi! Is the {item} ({color}, size {size}, {price}) available? I saw it on your website.",noWa:"دوکانەکە هێشتا ژمارەی واتسئاپی دانەناوە (خوارەوەی پەڕەکە).",
   mirror:"🪞 ئەم ڕەنگە لە ئاوێنەی AIدا لەسەر خۆم تاقی بکەرەوە",lookT:"✨ جلەکەت تەواو بکە",close:"داخستن",
+  fav:"❤️ پاشەکەوت",favT:"❤️ ئەوانەی پاشەکەوتت کردوون",favNone:"دڵی ❤️ سەر هەر شتێک دابگرە کە بەدڵتە و لێرە پاشەکەوت دەبێت.",favAsk:"📲 دەربارەی هەموو پاشەکەوتکراوەکانم لە دوکانەکە بپرسە",favMsg:"Hi! I saved these on your website. Are they available?",
+  rate:"{n} هەڵسەنگاندن",noRv:"هێشتا هیچ هەڵسەنگاندنێک نییە. یەکەم کەس بە!",rvT:"⭐ هەڵسەنگاندنەکان",rvWrite:"✍️ هەڵسەنگاندنێک بنووسە",rvName:"ناوت",rvSize:"ئەو قەبارەیەی کڕیت",rvFitQ:"قەبارەکەی چۆن بوو؟",fit:{small:"بچووکە",true:"قەبارەی ڕاستە",large:"گەورەیە"},rvText:"ڕاکەت (ئارەزوومەندانە)",rvSend:"بڵاوکردنەوە",rvThanks:"سوپاس! هەڵسەنگاندنەکەت بڵاوکرایەوە 💕",rvNeed:"تکایە ئەستێرەکان هەڵبژێرە ⭐",bought:"قەبارە: {s}",sample:"نموونە",rvMore:"{n} هەڵسەنگاندنی تر ببینە",anon:"کڕیار",cancel:"پاشگەزبوونەوە",
+  fitSmall:"📏 زۆربەی کڕیاران دەڵێن بچووکە. قەبارەیەک گەورەتر بکڕە{x}.",fitLarge:"📏 زۆربەی کڕیاران دەڵێن گەورەیە. قەبارەیەک بچووکتر بکڕە{x}.",fitTrue:"📏 زۆربەی کڕیاران دەڵێن قەبارەکەی ڕاستە. قەبارەی ئاسایی خۆت بکڕە.",fitX:" ({a} لە جیاتی {b})",
+  ntfBtn:"🔔 کاتێک گەڕایەوە ئاگادارم بکەرەوە",ntfT:"کاتێک قەبارە {s} گەڕایەوە بە واتسئاپ نامەت بۆ دەنێرین.",ntfName:"ناوت",ntfPhone:"ژمارەی واتسئاپ",ntfSave:"ئاگادارم بکەرەوە",ntfDone:"✅ تەواو! کاتێک قەبارە {s} گەڕایەوە پێت دەڵێین.",ntfBad:"تکایە ناو و ژمارەی مۆبایل بنووسە.",
+  own:"🏪 داشبۆردی دوکان",ownNote:"هەموو ئەمانە تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێن.",st:{rv:"هەڵسەنگاندن",avg:"تێکڕای ئەستێرە",ntf:"چاوەڕێی کاڵا",miss:"گەڕانی بێ ئەنجام"},
+  ntfList:"🔔 چاوەڕێی گەڕانەوەی کاڵان",ntfNone:"ئێستا کەس چاوەڕێ ناکات.",restock:"+٣ زیادکردن",backNow:"✅ گەڕایەوە",tell:"📲 پێیان بڵێ",clear:"✔ لابردن",
+  ntfMsg:"سڵاو {name}! هەواڵێکی خۆش 💕 {item} ({color}) بە قەبارەی {size} گەڕایەوە بۆ {shop}. دەتەوێت یەکێکت بۆ هەڵبگرین؟",
+  missT:"🔍 کڕیاران بەدوای ئەمانەدا گەڕان بەڵام هیچیان نەدۆزییەوە",missTip:"بیرۆکە بۆ ئەوەی دواتر چی بهێنیت.",missNone:"هێشتا هیچ گەڕانێکی بێ ئەنجام نییە.",times:"×{n}",
+  lowT:"📦 خەریکە تەواو دەبن",lowTip:"دەست لە قەبارەیەک بدە بۆ زیادکردنی ٣ دانەی تر.",fitT:"📏 ڕای کڕیاران لەسەر قەبارە",fitTip:"باشە تێبینییەک لەسەر لەیبڵی قەبارەکە دابنێیت.",fitRow:"{p}% دەڵێن {k}",fitK:{small:"بچووکە",large:"گەورەیە"},fitNone:"هیچ کێشەیەکی قەبارە نییە 🎉",
+  rvList:"⭐ دوایین هەڵسەنگاندنەکان",hideRv:"شاردنەوە",lowRv:"⚠️ ناڕازی",waT:"📲 ژمارەی واتسئاپی دوکان",sampleT:"پیشاندانی داتای نموونە (بۆ پیشاندان)",reset:"🗑️ سڕینەوەی هەموو داتاکان",resetQ:"هەموو هەڵسەنگاندن، داواکاری و پاشەکەوتکراوەکان لەم وێبگەڕەدا بسڕدرێنەوە؟",
   ownT:"🏪 بۆ خاوەنی دوکان",ownP:"ژمارەی واتسئاپەکەت بنووسە و کڕیاران دەتوانن ڕاستەوخۆ دەربارەی هەر کاڵایەک بپرسن.",foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · لەگەڵ ئاوێنەی AIی ڕەنگ کار دەکات'}
 };
-const $=id=>document.getElementById(id), L=()=>T[lang]; const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>lang==="ku"?ku(s):String(s);
+const $=id=>document.getElementById(id), L=()=>T[lang]; const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>s==="One size"?(lang==="ku"?"یەک قەبارە":s):lang==="ku"?ku(s):String(s);
 const money=v=>lang==="ku"?ku(v.toLocaleString("en-US"))+" دینار":v.toLocaleString("en-US")+" IQD";
 const nameOf=it=>lang==="ku"?it.ku:it.en, colName=k=>lang==="ku"?C[k][2]:C[k][1];
 const accentFor=col=>["gold","yellow","beige","white"].includes(col)?"#8a6a2a":"#c9a14a";
-function card(it){ const c=L(); return `<div class="item" onclick="openItem('${it.id}')"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}${it.isNew?`<span class="tagx">${c.newT}</span>`:""}</div>
-  <div class="body"><h3>${nameOf(it)}</h3><small>${colName(it.col)} · ${it.occ.map(o=>c.occ[o].split(" ")[0]).join(" ")}</small><div class="sz">${Object.entries(it.stock).map(([z,n])=>`<i class="${n?"":"out"}">${num(z)}</i>`).join("")}</div><div class="pr">${money(it.price)}</div></div></div>`; }
+function card(it){ const c=L(); return `<div class="item" onclick="openItem('${it.id}')"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}${it.isNew?`<span class="tagx">${c.newT}</span>`:""}<button class="fav ${isFav(it.id)?"on":""}" data-fav="${it.id}" onclick="toggleFav('${it.id}',event)" aria-label="save">♥</button></div>
+  <div class="body"><h3>${nameOf(it)}</h3>${(R=>R.length?`<small class="rt"><span class="st">★</span> ${num(rating(R).toFixed(1))} <span style="color:var(--muted);font-weight:400">(${num(R.length)})</span></small>`:"")(reviewsFor(mkey(it)))}<small>${colName(it.col)} · ${it.occ.map(o=>c.occ[o].split(" ")[0]).join(" ")}</small><div class="sz">${Object.entries(it.stock).map(([z,n])=>`<i class="${n?"":"out"}">${num(z)}</i>`).join("")}</div><div class="pr">${money(it.price)}</div></div></div>`; }
 function chips(u){ const c=L(), out=[]; u.types.forEach(t=>out.push(c.t[t])); if(u.g) out.push(c.g[u.g]); u.colors.forEach(k=>out.push(`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${C[k][0]};border:1px solid #0002"></i> ${colName(k)}`)); u.occ.forEach(o=>out.push(c.occ[o])); u.sty.forEach(s=>out.push(c.sty[s])); if(u.season) out.push(c.season[u.season]); if(u.cap) out.push(c.under.replace("{v}",money(u.cap))); if(u.size) out.push(c.size.replace("{s}",num(u.size))); return out; }
-async function go(text){ const c=L(); text=(text??$("q").value).trim(); $("q").value=text; lastQ=text; if(!text){ showAll(); return; }
+async function go(text,silent){ const c=L(); showingSaved=false; text=(text??$("q").value).trim(); $("q").value=text; lastQ=text; if(!text){ showAll(); return; } lastView=()=>go(text,true);
   const sim= (window.MeaningAI&&MeaningAI.ready&&!/[\u0600-\u06FF]/.test(text))? await MeaningAI.score(text).catch(()=>null) : null; sims=sim;
-  const r=search(text,sim); wantSize=r.u.size; const ch=chips(r.u).concat(sim?["🧠 AI"]:[]);
+  const r=search(text,sim); wantSize=r.u.size;
+  if(!r.list.length&&!silent){ const d=jdb(); d.miss.push({q:text,t:Date.now()}); d.miss=d.miss.slice(-80); jsave(d); } const ch=chips(r.u).concat(sim?["🧠 AI"]:[]);
   $("got").innerHTML=`${c.got} ${ch.map(x=>`<span>${x}</span>`).join("")} · ${c.found.replace("{n}",num(r.list.length))}`;
   $("grid").innerHTML=r.list.length? r.list.map(x=>card(x.it)).join("") : `<div class="empty">${c.none}</div>`; }
-function showAll(type){ const c=L(); wantSize=null; const list= type? ITEMS.filter(i=>i.type===type) : ITEMS.filter(i=>i.isNew).concat(ITEMS.filter(i=>!i.isNew)).slice(0,12);
+function showAll(type){ const c=L(); wantSize=null; showingSaved=false; lastView=()=>showAll(type); if(!type) lastQ=""; const list= type? ITEMS.filter(i=>i.type===type) : ITEMS.filter(i=>i.isNew).concat(ITEMS.filter(i=>!i.isNew)).slice(0,12);
   $("got").innerHTML= type? `<span>${c.t[type]}</span> · ${c.found.replace("{n}",num(list.length))}` : ""; $("grid").innerHTML=list.map(card).join(""); }
 let curItem=null, curSize=null;
 function lookFor(it){ // matching pieces: a top + bottom + shoes + bag, in colors that go together
@@ -202,32 +249,121 @@ function lookFor(it){ // matching pieces: a top + bottom + shoes + bag, in color
   const want= ["dress","gown","kurdW","abaya"].includes(it.type)? ["heels","bag","scarf","coat"] : ["blouse","tshirt","shirt","hoodie"].includes(it.type)? ["jeans","trousers","skirt","sneakers"] : ["jeans","trousers","skirt"].includes(it.type)? ["blouse","tshirt","shirt","jacket","sneakers"] : it.type==="suit"||it.type==="kurdM"? ["shirt","coat","sneakers"] : ["tshirt","jeans","jacket","bag"];
   const out=[]; for(const t of want){ const c=ITEMS.filter(x=>x.type===t&&x.id!==it.id&&ok(x.col)&&(x.g===it.g||x.g==="u"||it.g==="u")&&x.occ.some(o=>it.occ.includes(o))); if(c.length) out.push(c[hash(it.id+t)%c.length]); }
   return out.slice(0,4); }
-function openItem(id){ const c=L(), it=ITEMS.find(x=>x.id===id); curItem=it; curSize=(wantSize&&it.stock[wantSize]>0)?wantSize:(Object.keys(it.stock).find(z=>it.stock[z]>0)||null); drawItem(); $("modal").classList.add("on"); $("sheet").scrollTop=0; }
-function drawItem(){ const c=L(), it=curItem, n=curSize?it.stock[curSize]:0, wa=waNum(getWa());
+function openItem(id){ const c=L(), it=ITEMS.find(x=>x.id===id); curItem=it; ntfOpen=false; rvOpen=false; rvAll=false; rvJust=false; curSize=(wantSize&&it.stock[wantSize]>0)?wantSize:(Object.keys(it.stock).find(z=>it.stock[z]>0)||null); $("sheet").innerHTML=""; drawItem(); $("modal").classList.add("on"); $("sheet").scrollTop=0; }
+let ntfOpen=false, rvOpen=false, rvDraft=null, rvAll=false, rvJust=false;
+function drawItem(){ const c=L(), it=curItem, n=curSize?it.stock[curSize]:0, wa=waNum(getWa()), d=jdb(), R=reviewsFor(mkey(it),d), fi=fitInfo(R), sizes=Object.keys(it.stock), one=sizes.length===1, keep=$("sheet").scrollTop, avg=rating(R);
   const msg=c.askMsg.replace("{item}",it.en).replace("{color}",C[it.col][1]).replace("{size}",curSize||"-").replace("{price}",it.price.toLocaleString("en-US")+" IQD");
   const tops=["dress","gown","blouse","tshirt","shirt","jacket","coat","hoodie","abaya","kurdW","kurdM","suit"].includes(it.type);
-  $("sheet").innerHTML=`<div class="det"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}</div><div><h2>${nameOf(it)}</h2><div class="stock">${colName(it.col)} · ${it.occ.map(o=>c.occ[o]).join(" · ")}</div><div class="pr">${money(it.price)}</div>
-   <div class="stock">${c.pickSize}</div><div class="sizes">${Object.entries(it.stock).map(([z,q])=>`<button class="${z===curSize?"on":""}" ${q?"":"disabled"} onclick="curSize='${z}';drawItem()">${num(z)}</button>`).join("")}</div>
-   <div class="stock">${curSize? (n<=2?`<b class="low">${c.lowStock.replace("{n}",num(n)).replace("{s}",num(curSize))}</b>`:c.inStock.replace("{n}",num(n)).replace("{s}",num(curSize))) : ""}</div>
-   ${wa?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.ask}</a>`:`<div class="stock" style="margin-top:8px">📲 ${c.noWa}</div>`}
+  let adv=""; if(fi&&!one){ const k=sizes.indexOf(curSize), to=fi.k==="small"?sizes[k+1]:fi.k==="large"&&k>0?sizes[k-1]:null;
+    adv= fi.k==="true"? c.fitTrue : (fi.k==="small"?c.fitSmall:c.fitLarge).replace("{x}",(k>=0&&to)?c.fitX.replace("{a}",num(to)).replace("{b}",num(curSize)):""); }
+  const waiting=curSize&&d.ntf.some(x=>x.item===it.id&&x.size===curSize&&!x.done);
+  const stockLine= !curSize? "" : n===0? `<b class="low">${c.outStock.replace("{s}",num(curSize))}</b>${waiting?`<div class="okmsg">${c.ntfDone.replace("{s}",num(curSize))}</div>`
+      : ntfOpen?`<div class="ntf"><div class="stock">${c.ntfT.replace("{s}",num(curSize))}</div><input id="nN" dir="auto" placeholder="${c.ntfName}"><input id="nP" dir="ltr" inputmode="tel" placeholder="${c.ntfPhone}"><div class="stock" id="nE"></div><button class="btn" onclick="saveNtf()">${c.ntfSave}</button></div>`
+      : `<button class="ghost" onclick="ntfOpen=true;drawItem()">${c.ntfBtn}</button>`}`
+    : n<=2?`<b class="low">${c.lowStock.replace("{n}",num(n)).replace("{s}",num(curSize))}</b>`:c.inStock.replace("{n}",num(n)).replace("{s}",num(curSize));
+  $("sheet").innerHTML=`<div class="det"><div class="pic">${garment(it.type,C[it.col][0],accentFor(it.col))}<button class="fav ${d.fav.includes(it.id)?"on":""}" data-fav="${it.id}" onclick="toggleFav('${it.id}',event)" aria-label="save">♥</button></div><div><h2>${nameOf(it)}</h2>
+   ${R.length?`<a class="rt" href="#rvs" onclick="event.preventDefault();$('rvs').scrollIntoView({behavior:'smooth'})"><span class="st">${starStr(avg)}</span> ${num(avg.toFixed(1))} · ${c.rate.replace("{n}",num(R.length))}</a>`:""}
+   <div class="stock">${colName(it.col)} · ${it.occ.map(o=>c.occ[o]).join(" · ")}</div><div class="pr">${money(it.price)}</div>
+   <div class="stock">${c.pickSize}</div><div class="sizes">${Object.entries(it.stock).map(([z,q])=>`<button class="${z===curSize?"on":""} ${q?"":"out"}" onclick="curSize='${z}';ntfOpen=false;drawItem()">${num(z)}</button>`).join("")}</div>
+   ${adv?`<div class="adv">${adv}</div>`:""}<div class="stock">${stockLine}</div>
+   ${n>0||!curSize?(wa?`<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.ask}</a>`:`<div class="stock" style="margin-top:8px">📲 ${c.noWa}</div>`):""}
    ${tops?`<a class="btn mirror" href="../reng/?color=${C[it.col][0].slice(1)}" target="_blank" rel="noopener">${c.mirror}</a>`:""}<button class="ghost" onclick="closeM()">${c.close}</button></div></div>
-   <div class="look"><h3>${c.lookT}</h3><div class="row">${lookFor(it).map(x=>`<div class="mini" onclick="openItem('${x.id}')"><div class="pic">${garment(x.type,C[x.col][0],accentFor(x.col))}</div><div class="t">${nameOf(x)}<br><b>${money(x.price)}</b></div></div>`).join("")}</div></div>`; }
-function closeM(){ $("modal").classList.remove("on"); }
+   <div class="look"><h3>${c.lookT}</h3><div class="row">${lookFor(it).map(x=>`<div class="mini" onclick="openItem('${x.id}')"><div class="pic">${garment(x.type,C[x.col][0],accentFor(x.col))}</div><div class="t">${nameOf(x)}<br><b>${money(x.price)}</b></div></div>`).join("")}</div></div>
+   <div class="rvs" id="rvs"><h3>${c.rvT}${R.length?` · <span class="st">★</span> ${num(avg.toFixed(1))}`:""}</h3>
+    ${fi&&!one?`<div class="fitbar">${["small","true","large"].map(k=>`<div><span>${c.fit[k]}</span><i><em style="width:${fi.f[k]/fi.tot*100}%"></em></i><b>${num(fi.f[k])}</b></div>`).join("")}</div>`:""}
+    ${rvJust?`<div class="okmsg">${c.rvThanks}</div>`:""}
+    ${rvOpen? rvFormHtml(sizes,one) : `<button class="ghost" onclick="rvOpen=true;rvJust=false;rvDraft={stars:0,fit:null,size:${one?"null":"curSize"},name:'',text:''};drawItem();setTimeout(()=>$('rvf').scrollIntoView({behavior:'smooth',block:'center'}),60)">${c.rvWrite}</button>`}
+    ${R.length? R.slice(0,rvAll?99:4).map(rvHtml).join("")+(R.length>4&&!rvAll?`<button class="ghost" onclick="rvAll=true;drawItem()">${c.rvMore.replace("{n}",num(R.length-4))}</button>`:"") : `<div class="stock">${c.noRv}</div>`}</div>`;
+  $("sheet").scrollTop=keep; }
+function rvHtml(r){ const c=L(); return `<div class="rv"><div class="rvh"><b dir="auto">${esc(r.name)}</b> <span class="st">${starStr(r.stars)}</span>${r.sample?` <span class="pill">${c.sample}</span>`:""}<small>${r.size?c.bought.replace("{s}",num(r.size)):""}${r.fit?" · "+c.fit[r.fit]:""}</small></div>${r.text?`<p dir="auto">${esc(r.text)}</p>`:""}</div>`; }
+function rvFormHtml(sizes,one){ const c=L(), f=rvDraft; return `<div class="rvf" id="rvf"><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=f.stars?"on":""}" onclick="rvKeep();rvDraft.stars=${n};drawItem()" aria-label="${n}">★</button>`).join("")}</div>
+  ${one?"":`<label>${c.rvFitQ}</label><div class="chips">${["small","true","large"].map(k=>`<button class="chip ${f.fit===k?"on":""}" onclick="rvKeep();rvDraft.fit='${k}';drawItem()">${c.fit[k]}</button>`).join("")}</div>
+  <label>${c.rvSize}</label><div class="chips">${sizes.map(z=>`<button class="chip ${f.size===z?"on":""}" onclick="rvKeep();rvDraft.size='${z}';drawItem()">${num(z)}</button>`).join("")}</div>`}
+  <input id="rvN" dir="auto" placeholder="${c.rvName}" value="${esc(f.name)}"><textarea id="rvX" dir="auto" rows="3" placeholder="${c.rvText}">${esc(f.text)}</textarea><div class="stock" id="rvE"></div>
+  <button class="btn" onclick="postReview()">${c.rvSend}</button><button class="ghost" onclick="rvOpen=false;drawItem()">${c.cancel}</button></div>`; }
+function rvKeep(){ if($("rvN")){ rvDraft.name=$("rvN").value; rvDraft.text=$("rvX").value; } }
+function postReview(){ const c=L(); rvKeep(); const f=rvDraft; if(!f.stars){ $("rvE").textContent=c.rvNeed; return; }
+  const d=jdb(); d.rev.push({id:"R"+Date.now(),model:mkey(curItem),item:curItem.id,name:f.name.trim()||c.anon,stars:f.stars,fit:f.fit,size:f.size,text:f.text.trim(),created:Date.now()}); jsave(d); rvOpen=false; rvJust=true; drawItem(); }
+function saveNtf(){ const c=L(), name=$("nN").value.trim(), phone=$("nP").value.trim(); if(!name||phone.replace(/\D/g,"").length<7){ $("nE").textContent=c.ntfBad; return; }
+  const d=jdb(); d.ntf.push({id:"N"+Date.now(),item:curItem.id,size:curSize,name,phone,created:Date.now(),done:false}); jsave(d); ntfOpen=false; drawItem(); }
+function closeM(){ $("modal").classList.remove("on"); refreshView(); }
 function getWa(){ try{ return localStorage.getItem("jil_wa")||""; }catch(e){ return ""; } }
 function saveWa(v){ try{ localStorage.setItem("jil_wa",v.trim()); }catch(e){} }
 function waNum(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
+// ---------------- reviews, saved items, back-in-stock requests (kept in this browser)
+const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function jdb(){ let d; try{ d=JSON.parse(localStorage.getItem("jil_v1")||"{}")||{}; }catch(e){ d={}; } d.fav=d.fav||[]; d.rev=d.rev||[]; d.ntf=d.ntf||[]; d.miss=d.miss||[]; d.add=d.add||{}; d.hide=d.hide||[]; if(d.sample===undefined) d.sample=true; return d; }
+function jsave(d){ try{ localStorage.setItem("jil_v1",JSON.stringify(d)); }catch(e){} }
+ITEMS.forEach(it=>it.base={...it.stock});
+function applyStock(){ const d=jdb(); ITEMS.forEach(it=>{ for(const z in it.base) it.stock[z]=it.base[z]+((d.add[it.id]||{})[z]||0); }); }
+applyStock();
+const mkey=it=>it.id.split("_")[0];
+// sample reviews so the made-up shop doesn't look empty (always labelled "sample")
+const NM={w:["Sara","Hana","ڕۆژان","Avin","Lana","شیلان","Zhino","Darya"],m:["Aram","Karwan","ڕێبین","Hawre","Soran","شڤان"]}; NM.u=NM.w.concat(NM.m);
+const RV_TX={small:["Beautiful, but it runs small. I took one size up and it's perfect now.","زۆر جوانە بەڵام کەمێک بچووکە، قەبارەیەکی گەورەتر بکڕن","Love the color! A little tight, so size up."],
+ true:["Fits perfectly, true to size 💕","Exactly like the picture and the size is right.","قەبارەکەی ڕێک بوو و قوماشەکەی زۆر باشە","Really good quality for the price.","زۆر جوانە، هەموو کەس پرسیاری کرد لە کوێم کڕیوە 😍"],
+ large:["Nice quality but a bit roomy. I'd take one size down.","کەمێک گەورەیە، قەبارەیەکی بچووکتر باشترە","Comfortable but loose, size down if you like a fitted look."],
+ one:["Great quality, looks more expensive than it is ✨","ڕەنگەکەی زۆر جوانە و کوالیتییەکەی باشە","Exactly like the photo, I use it every day."]};
+const _srv={};
+function sampleReviews(mi){ if(_srv[mi]) return _srv[mi]; const m=M[mi], sizes=sizesOf(m), one=sizes.length===1, lean=["true","true","small","true","large"][hash("fit"+mi)%5], n=2+hash("n"+mi)%4, names=NM[m[3]], out=[];
+  for(let k=0;k<n;k++){ const h=hash(mi+"r"+k), fit=one?null:(k===2?"true":lean), tx=RV_TX[fit||"one"];
+    out.push({id:`S${mi}_${k}`,model:"i"+mi,name:names[(h>>5)%names.length],stars:h%7===0?3:h%3===0?4:5,fit,size:one?null:sizes[(h>>3)%sizes.length],text:tx[(hash("t"+mi)+k)%tx.length],created:Date.now()-(3+h%80)*864e5-k*36e5,sample:true}); }
+  return _srv[mi]=out; }
+function reviewsFor(model,d){ d=d||jdb(); return d.rev.filter(r=>r.model===model).concat(d.sample?sampleReviews(+model.slice(1)):[]).filter(r=>!d.hide.includes(r.id)).sort((a,b)=>b.created-a.created); }
+const rating=list=>list.length? list.reduce((a,r)=>a+r.stars,0)/list.length : 0;
+function fitInfo(list){ const f={small:0,true:0,large:0}; list.forEach(r=>{ if(r.fit) f[r.fit]++; }); const tot=f.small+f.true+f.large; if(tot<2) return null;
+  const k= f.small/tot>=.5?"small": f.large/tot>=.5?"large":"true"; return {f,tot,k,p:Math.round(f[k]/tot*100)}; }
+const starStr=n=>"★".repeat(Math.round(n))+"☆".repeat(5-Math.round(n));
+let showingSaved=false, lastView=null;
+const isFav=id=>jdb().fav.includes(id);
+function toggleFav(id,ev){ if(ev) ev.stopPropagation(); const d=jdb(); d.fav=d.fav.includes(id)?d.fav.filter(x=>x!==id):d.fav.concat(id); jsave(d); drawFavBtn();
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>b.classList.toggle("on",d.fav.includes(id))); if(showingSaved&&!$("modal").classList.contains("on")) showSaved(); }
+function drawFavBtn(){ const n=jdb().fav.length; $("favBtn").textContent=L().fav+(n?" · "+num(n):""); }
+function showSaved(scroll){ const c=L(), d=jdb(), list=d.fav.map(id=>ITEMS.find(i=>i.id===id)).filter(Boolean), wa=waNum(getWa()); showingSaved=true; lastView=()=>showSaved();
+  const msg=c.favMsg+"\n"+list.map(it=>`- ${it.en} (${C[it.col][1]}) ${it.price.toLocaleString("en-US")} IQD`).join("\n");
+  $("got").innerHTML=`<span>${c.favT}</span> · ${c.found.replace("{n}",num(list.length))} ${list.length&&wa?`<a class="pillwa" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.favAsk}</a>`:""}`;
+  $("grid").innerHTML=list.length? list.map(card).join("") : `<div class="empty">${c.favNone}</div>`; if(scroll) $("got").scrollIntoView({behavior:"smooth",block:"start"}); }
+function refreshView(){ drawFavBtn(); if(lastView) lastView(); }
+// ---------------- the shop owner's dashboard
+const SAMPLE_MISS=[["kids dress",7],["پێڵاوی منداڵان",6],["linen shirt for men",5],["plus size abaya XXL",4],["red heels size 41",3],["عەبای سپی",3],["swimsuit",2],["جلی وەرزشی ئافرەتان",2]];
+function openOwner(){ $("sheet").innerHTML=""; drawOwner(); $("modal").classList.add("on"); $("sheet").scrollTop=0; }
+function drawOwner(){ const c=L(), d=jdb(), keep=$("sheet").scrollTop, mName=mi=>lang==="ku"?M[mi][2]:M[mi][1];
+  const allR=[]; M.forEach((m,mi)=>reviewsFor("i"+mi,d).forEach(r=>allR.push(r))); allR.sort((a,b)=>b.created-a.created);
+  const open=d.ntf.filter(x=>!x.done);
+  const mm={}; d.miss.forEach(x=>{ const k=x.q.trim().toLowerCase(); (mm[k]=mm[k]||{q:x.q,n:0}).n++; });
+  const miss=Object.values(mm).sort((a,b)=>b.n-a.n).concat(d.sample?SAMPLE_MISS.map(([q,n])=>({q,n,sample:true})):[]);
+  const low=ITEMS.map(it=>{ const v=Object.values(it.stock); return {it,out:v.filter(q=>q===0).length,one:v.filter(q=>q===1).length}; }).filter(x=>x.out||x.one).sort((a,b)=>(b.out*2+b.one)-(a.out*2+a.one)).slice(0,8);
+  const fits=M.map((m,mi)=>({mi,fi:fitInfo(reviewsFor("i"+mi,d))})).filter(x=>x.fi&&x.fi.k!=="true");
+  const ntfRow=x=>{ const it=ITEMS.find(i=>i.id===x.item); if(!it) return ""; const back=it.stock[x.size]>0, w=waNum(x.phone),
+      m=c.ntfMsg.replace("{name}",x.name).replace("{item}",nameOf(it)).replace("{color}",colName(it.col)).replace("{size}",x.size).replace("{shop}",c.shop);
+    return `<div class="orow"><div><b dir="auto">${esc(x.name)}</b> <small dir="ltr">${esc(x.phone)}</small><br><small>${nameOf(it)} · ${colName(it.col)} · ${num(x.size)}</small></div><div class="oacts">${back?`<span class="ok">${c.backNow}</span>${w?` <a class="sbtn wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(m)}" onclick="setTimeout(()=>ntfDoneX('${x.id}'),400)">${c.tell}</a>`:""}`:`<button class="sbtn" onclick="restock('${it.id}','${x.size}')">${c.restock}</button>`} <button class="sbtn" onclick="ntfDoneX('${x.id}')">${c.clear}</button></div></div>`; };
+  $("sheet").innerHTML=`<h2 style="margin:0">${c.own}</h2><div class="stock">${c.ownNote}</div>
+   <div class="ostats">${[[num(allR.length),c.st.rv],["★ "+num(rating(allR).toFixed(1)),c.st.avg],[num(open.length),c.st.ntf],[num(miss.reduce((a,x)=>a+x.n,0)),c.st.miss]].map(([v,k])=>`<div><b>${v}</b><span>${k}</span></div>`).join("")}</div>
+   <div class="osec"><h3>${c.ntfList}</h3>${open.length?open.map(ntfRow).join(""):`<div class="stock">${c.ntfNone}</div>`}</div>
+   <div class="osec"><h3>${c.missT}</h3><div class="stock">${c.missTip}</div><div class="chips">${miss.length?miss.slice(0,12).map(x=>`<span class="chip" dir="auto">${esc(x.q)} <b>${c.times.replace("{n}",num(x.n))}</b>${x.sample?` <i class="pill">${c.sample}</i>`:""}</span>`).join(""):`<span class="stock">${c.missNone}</span>`}</div></div>
+   <div class="osec"><h3>${c.lowT}</h3><div class="stock">${c.lowTip}</div>${low.map(x=>`<div class="orow"><div><b>${nameOf(x.it)}</b><br><small>${colName(x.it.col)}</small></div><div class="oacts">${Object.entries(x.it.stock).map(([z,q])=>`<button class="szq ${q===0?"z":q===1?"o":""}" onclick="restock('${x.it.id}','${z}')">${num(z)} · ${num(q)}</button>`).join("")}</div></div>`).join("")}</div>
+   <div class="osec"><h3>${c.fitT}</h3><div class="stock">${c.fitTip}</div>${fits.length?fits.map(x=>`<div class="orow"><b>${mName(x.mi)}</b><span class="warnp">${c.fitRow.replace("{p}",num(x.fi.p)).replace("{k}",c.fitK[x.fi.k])}</span></div>`).join(""):`<div class="stock">${c.fitNone}</div>`}</div>
+   <div class="osec"><h3>${c.rvList}</h3>${allR.slice(0,8).map(r=>`<div class="rv"><div class="rvh"><b dir="auto">${esc(r.name)}</b> <span class="st">${starStr(r.stars)}</span>${r.sample?` <span class="pill">${c.sample}</span>`:""}${r.stars<=3?` <span class="warnp">${c.lowRv}</span>`:""}<small>${mName(+r.model.slice(1))}</small></div>${r.text?`<p dir="auto">${esc(r.text)}</p>`:""}<button class="sbtn" onclick="hideRv('${r.id}')">${c.hideRv}</button></div>`).join("")}</div>
+   <div class="osec"><h3>${c.waT}</h3><div class="stock">${c.ownP}</div><input id="ownWa" dir="ltr" placeholder="0770 123 4567" value="${esc(getWa())}" onchange="saveWa(this.value)">
+    <label class="tog"><input type="checkbox" ${d.sample?"checked":""} onchange="setSample(this.checked)"> ${c.sampleT}</label><button class="ghost" onclick="resetJil()">${c.reset}</button><button class="btn" onclick="closeM()">${c.close}</button></div>`;
+  $("sheet").scrollTop=keep; }
+function restock(id,z){ const d=jdb(); d.add[id]=d.add[id]||{}; d.add[id][z]=(d.add[id][z]||0)+3; jsave(d); applyStock(); drawOwner(); }
+function ntfDoneX(id){ const d=jdb(), x=d.ntf.find(n=>n.id===id); if(x){ x.done=true; jsave(d); } drawOwner(); }
+function hideRv(id){ const d=jdb(); d.hide.push(id); jsave(d); drawOwner(); }
+function setSample(v){ const d=jdb(); d.sample=v; jsave(d); drawOwner(); }
+function resetJil(){ if(!confirm(L().resetQ)) return; try{ localStorage.removeItem("jil_v1"); }catch(e){} applyStock(); drawOwner(); }
 // ---------------- AI meaning search (same in-browser language model as Birsima)
 const AI_TEXTS=ITEMS.map(it=>`${C[it.col][1]} ${it.en} for ${it.g==="w"?"women":it.g==="m"?"men":"anyone"}. Good for ${it.occ.join(", ")}. Style: ${it.sty.join(", ")}. ${it.season==="winter"?"Warm, for cold winter days.":it.season==="summer"?"Light, for hot summer days.":""}`);
 function drawAi(st,p){ const c=L(), el=$("aiStat"); el.textContent= st==="download"? c.aiDl.replace("{p}",num(p||0)) : st==="learn"? c.aiLearn.replace("{p}",num(p||0)) : st==="ready"? c.aiReady : ""; }
 function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
-  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("shopName").textContent=c.shop; $("hS").textContent=c.hS; $("q").placeholder=c.ph; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot; $("ownT").textContent=c.ownT; $("ownP").textContent=c.ownP; $("ownWa").value=getWa();
+  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("shopName").textContent=c.shop; $("hS").textContent=c.hS; $("q").placeholder=c.ph; $("goBtn").textContent=c.go; $("foot").innerHTML=c.foot; $("ownOpen").textContent=c.own; $("ownBtn").title=c.own; drawFavBtn();
   $("ex").innerHTML=c.ex.map(x=>`<button onclick="go('${x}')">${x}</button>`).join("");
   $("cats").innerHTML=`<span style="align-self:center;color:var(--muted);font-size:.85rem;flex:none">${c.all}:</span>`+Object.keys(c.t).map(k=>`<button class="cat" onclick="$('q').value='';showAll('${k}')">${c.t[k]}</button>`).join("");
-  if(window.MeaningAI) drawAi(MeaningAI.state); if(lastQ) go(lastQ); else showAll(); }
+  if(window.MeaningAI) drawAi(MeaningAI.state); if(lastView) lastView(); else showAll(); if($("modal").classList.contains("on")) (curItem&&!$("sheet").querySelector(".ostats")?drawItem:drawOwner)(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
 render();
 setTimeout(()=>{ if(window.MeaningAI&&MeaningAI.state==="idle") MeaningAI.init({texts:AI_TEXTS,key:"jil",onStatus:drawAi}); },1500);
-window.__jil={understand,search,ITEMS};
+window.__jil={understand,search,ITEMS,jdb,reviewsFor,fitInfo};
 </script>
 </body>
 </html>
