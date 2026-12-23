@@ -90,7 +90,10 @@ function garment(type,col,acc){ const c=col, d="rgba(0,0,0,.12)", l="rgba(255,25
    heels:`<path d="M40 130q30-6 60-40 10 30 60 40v10H128l-6 30h-8l2-30H40z" fill="${c}"/><path d="M40 130h120" stroke="${l}" stroke-width="3"/>`,
    bag:`<path d="M70 70q0-34 30-34t30 34" fill="none" stroke="${c}" stroke-width="8"/><rect x="44" y="70" width="112" height="90" rx="16" fill="${c}"/><rect x="88" y="92" width="24" height="12" rx="3" fill="${a}"/><path d="M44 104h112" stroke="${d}" stroke-width="3"/>`,
    scarf:`<path d="M70 30q30-14 60 0l-6 40q-24 12-48 0z" fill="${c}"/><path d="M78 66l-14 110h24l12-104M122 66l10 96h-22l-6-92" fill="${c}"/><path d="M64 176h24M110 162h22" stroke="${a}" stroke-width="4" stroke-dasharray="3 3"/>`
-  }; return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="60" ry="7" fill="rgba(0,0,0,.07)"/>${G[type]||G.tshirt}</svg>`; }
+  };
+  // light colors (white, beige…) get a soft outline so they don't disappear on the light background
+  const rgb=c.match(/\w\w/g).map(h=>parseInt(h,16)), light=(0.299*rgb[0]+0.587*rgb[1]+0.114*rgb[2])>200;
+  return `<svg viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="60" ry="7" fill="rgba(0,0,0,.07)"/><g ${light?'stroke="rgba(60,50,60,.35)" stroke-width="2" stroke-linejoin="round"':''}>${G[type]||G.tshirt}</g></svg>`; }
 // ---------------- the (made-up) shop's catalog
 const C={black:["#1f1b24","Black","ڕەش"],white:["#f4f1ea","White","سپی"],red:["#c8323c","Red","سوور"],pink:["#ef8fb0","Pink","پەمەیی"],blue:["#3c6fd1","Blue","شین"],navy:["#23305a","Navy","شینی تۆخ"],green:["#3e8a5a","Green","سەوز"],olive:["#6f7442","Olive","زەیتوونی"],beige:["#d8c3a2","Beige","بێژ"],brown:["#7a4f33","Brown","قاوەیی"],gray:["#8e9097","Gray","خۆڵەمێشی"],gold:["#c9a14a","Gold","ئاڵتوونی"],purple:["#7b4fb0","Purple","مۆر"],yellow:["#e8bd3a","Yellow","زەرد"],burgundy:["#7a1f35","Burgundy","سووری تۆخ"]};
 const M=[ // type, en, ku, gender, base price, colors, occasions, styles, season, sizes
