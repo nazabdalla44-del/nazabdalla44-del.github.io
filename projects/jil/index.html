@@ -202,7 +202,7 @@ function lookFor(it){ // matching pieces: a top + bottom + shoes + bag, in color
   const want= ["dress","gown","kurdW","abaya"].includes(it.type)? ["heels","bag","scarf","coat"] : ["blouse","tshirt","shirt","hoodie"].includes(it.type)? ["jeans","trousers","skirt","sneakers"] : ["jeans","trousers","skirt"].includes(it.type)? ["blouse","tshirt","shirt","jacket","sneakers"] : it.type==="suit"||it.type==="kurdM"? ["shirt","coat","sneakers"] : ["tshirt","jeans","jacket","bag"];
   const out=[]; for(const t of want){ const c=ITEMS.filter(x=>x.type===t&&x.id!==it.id&&ok(x.col)&&(x.g===it.g||x.g==="u"||it.g==="u")&&x.occ.some(o=>it.occ.includes(o))); if(c.length) out.push(c[hash(it.id+t)%c.length]); }
   return out.slice(0,4); }
-function openItem(id){ const c=L(), it=ITEMS.find(x=>x.id===id); curItem=it; curSize=(wantSize&&it.stock[wantSize]>0)?wantSize:(Object.keys(it.stock).find(z=>it.stock[z]>0)||null); drawItem(); $("modal").classList.add("on"); }
+function openItem(id){ const c=L(), it=ITEMS.find(x=>x.id===id); curItem=it; curSize=(wantSize&&it.stock[wantSize]>0)?wantSize:(Object.keys(it.stock).find(z=>it.stock[z]>0)||null); drawItem(); $("sheet").scrollTop=0; $("modal").classList.add("on"); }
 function drawItem(){ const c=L(), it=curItem, n=curSize?it.stock[curSize]:0, wa=waNum(getWa());
   const msg=c.askMsg.replace("{item}",it.en).replace("{color}",C[it.col][1]).replace("{size}",curSize||"-").replace("{price}",it.price.toLocaleString("en-US")+" IQD");
   const tops=["dress","gown","blouse","tshirt","shirt","jacket","coat","hoodie","abaya","kurdW","kurdM","suit"].includes(it.type);
