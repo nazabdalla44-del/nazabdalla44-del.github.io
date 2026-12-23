@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobe · smart booking for salons and clinics | Demo by Naz Diyari</title>
+<style>
+  :root{--bg:#fbf6f4;--card:#fff;--ink:#2d2230;--muted:#857784;--a:#c2417a;--a2:#e8739f;--soft:#fbeef3;--line:#efe3e6;--ok:#2a9d74;--busy:#e9e1e4}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  .demo{background:var(--ink);color:#f6e8ef;text-align:center;font-size:.82rem;padding:8px 14px}
+  header{background:linear-gradient(135deg,#8e2a58,var(--a) 60%,var(--a2));color:#fff;padding:18px 0 22px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header h1{margin:0;font-size:1.4rem} header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+  .lang{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:12px;padding:7px 12px;cursor:pointer;font-weight:700}
+  .tabs{display:flex;gap:8px;margin:14px 0;overflow-x:auto} .tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 14px;cursor:pointer;font-weight:800;color:var(--ink)} .tab.on{background:var(--a);color:#fff;border-color:var(--a)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:1.02rem}
+  .chat{display:flex;flex-direction:column;gap:8px;max-height:380px;overflow-y:auto;padding:4px}
+  .b{max-width:86%;padding:9px 12px;border-radius:16px;font-size:.92rem;white-space:pre-line}
+  .b.bot{background:var(--soft);align-self:flex-start;border-bottom-left-radius:4px} .b.me{background:var(--a);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  body[dir=rtl] .b.bot{border-bottom-left-radius:16px;border-bottom-right-radius:4px} body[dir=rtl] .b.me{border-bottom-right-radius:16px;border-bottom-left-radius:4px}
+  .ask{display:flex;gap:8px;margin-top:10px} .ask input{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit} .ask button{border:none;border-radius:14px;padding:0 16px;background:var(--a);color:#fff;font-weight:800;cursor:pointer}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;font-size:.82rem;cursor:pointer;color:var(--ink)} .chip.on{background:var(--a);color:#fff;border-color:var(--a)}
+  .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:6px;align-self:stretch}
+  .opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px;cursor:pointer;text-align:start;font:inherit;color:var(--ink)} .opt:hover{border-color:var(--a)}
+  .opt b{display:block;font-size:1.05rem;color:var(--a)} .opt small{color:var(--muted)}
+  .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .svc{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;background:#fff;font:inherit;color:var(--ink);text-align:start} .svc.on{border-color:var(--a);background:var(--soft)}
+  .svc .e{font-size:1.6rem} .svc small{display:block;color:var(--muted);font-size:.78rem}
+  .days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;margin-top:10px}
+  .slot{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)} .slot:hover{border-color:var(--a);color:var(--a)}
+  .sum{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:.9rem}
+  .note{font-size:.82rem;color:var(--muted)}
+  .modal{position:fixed;inset:0;background:rgba(40,20,30,.45);display:none;align-items:flex-end;justify-content:center;z-index:9} .modal.on{display:flex}
+  .sheet{background:#fff;border-radius:22px 22px 0 0;max-width:500px;width:100%;padding:18px;max-height:92vh;overflow:auto}
+  @media(min-width:600px){.modal{align-items:center}.sheet{border-radius:22px}}
+  label{display:block;font-size:.85rem;font-weight:700;margin:10px 0 4px} input[type=text],input[type=tel]{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font:inherit}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:13px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-weight:800;cursor:pointer;margin-top:12px;font:inherit;font-weight:800;text-align:center;text-decoration:none}
+  .ghost{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:11px;background:#fff;cursor:pointer;margin-top:8px;font:inherit;font-weight:700;color:var(--ink)}
+  .code{font-size:1.5rem;font-weight:900;color:var(--a);letter-spacing:.05em}
+  .tl{position:relative;margin-top:10px;direction:ltr}
+  .tl .row>b{direction:rtl;text-align:start} body[dir=ltr] .tl .row>b{direction:ltr} .tl .row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;margin:8px 0}
+  .tl .lane{position:relative;overflow:hidden;height:40px;background:#faf5f7;border-radius:10px;border:1px solid var(--line)}
+  .tl .blk{position:absolute;top:3px;bottom:3px;border-radius:8px;font-size:.7rem;color:#fff;padding:2px 5px;overflow:hidden;white-space:nowrap}
+  .tl .hours{display:grid;grid-template-columns:90px 1fr;gap:8px;font-size:.7rem;color:var(--muted)} .tl .hours div:last-child{display:flex;justify-content:space-between}
+  .bk{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0} .bk:first-child{border-top:none}
+  .bk .t{font-weight:900;color:var(--a)} .bk small{color:var(--muted);display:block;font-size:.8rem}
+  .mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 9px;cursor:pointer;font-size:.8rem;color:var(--ink);text-decoration:none;white-space:nowrap} .mini.wa{background:#25a35a;color:#fff;border-color:#25a35a}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:10px 0 30px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:600px){.bk{grid-template-columns:54px 1fr}.bk .acts{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"></div>
+<header><div class="wrap"><div class="top"><div><h1 id="hT"></h1><p id="hS"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></div></div></header>
+<main class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+</main>
+<footer id="foot"></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet" id="sheet"></div></div>
+<script>
+// ---------------- the (fictional) salon
+const SVC=[
+ {id:"cut",e:"✂️",min:45,p:15000,st:["shno","lana"],en:"Haircut & style",ku:"بڕینی قژ و شێوەدان",kw:["haircut","cut","trim","بڕین","قژبڕین","کورت"]},
+ {id:"blow",e:"💨",min:30,p:10000,st:["shno","lana"],en:"Blow-dry",ku:"سیشوار",kw:["blow","blowdry","blow-dry","straighten","سیشوار","ڕاستکردنەوە"]},
+ {id:"color",e:"🎨",min:120,p:45000,st:["shno"],en:"Hair color",ku:"ڕەنگکردنی قژ",kw:["color","colour","dye","ڕەنگ","سبغ","صبغ"]},
+ {id:"high",e:"✨",min:150,p:60000,st:["shno"],en:"Highlights",ku:"هایلایت",kw:["highlight","highlights","balayage","هایلایت","بالیاژ"]},
+ {id:"mani",e:"💅",min:45,p:12000,st:["rozhin"],en:"Manicure",ku:"مانیکیۆر",kw:["manicure","mani","nails","nail","مانیکیۆر","نینۆک","نینۆکی دەست"]},
+ {id:"pedi",e:"🦶",min:60,p:15000,st:["rozhin"],en:"Pedicure",ku:"پێدیکیۆر",kw:["pedicure","pedi","feet","toe","پێدیکیۆر","نینۆکی پێ","قاچ"]},
+ {id:"gel",e:"💖",min:75,p:20000,st:["rozhin"],en:"Gel nails",ku:"نینۆکی جێل",kw:["gel","acrylic","extension","جێل","ئەکرێلیک"]},
+ {id:"makeup",e:"💄",min:60,p:30000,st:["dilan","lana"],en:"Makeup",ku:"مکیاج",kw:["makeup","make up","make-up","مکیاج","مەکیاج"]},
+ {id:"bridal",e:"👰",min:150,p:150000,st:["dilan"],en:"Bridal makeup",ku:"مکیاجی بووک",kw:["bridal","bride","wedding","بووک","زەماوەند","ئاهەنگ"]},
+ {id:"brows",e:"〰️",min:20,p:5000,st:["dilan"],en:"Eyebrows",ku:"برۆ",kw:["brow","brows","eyebrow","eyebrows","threading","برۆ","برۆکان"]},
+ {id:"lash",e:"👁️",min:60,p:25000,st:["dilan"],en:"Lash extensions",ku:"درێژکردنی برژانگ",kw:["lash","lashes","eyelash","برژانگ"]},
+ {id:"facial",e:"🧖‍♀️",min:60,p:25000,st:["dilan"],en:"Facial",ku:"خاوێنکردنەوەی پێست",kw:["facial","skin","face","cleaning","پێست","ڕووخسار","فەیشەڵ"]}
+];
+const STAFF={shno:{n:"Shno",k:"شنۆ",c:"#c2417a",r:{en:"Hair",ku:"قژ"}},lana:{n:"Lana",k:"لانە",c:"#7a5bd6",r:{en:"Hair & makeup",ku:"قژ و مکیاج"}},rozhin:{n:"Rozhin",k:"ڕۆژین",c:"#2a9d74",r:{en:"Nails",ku:"نینۆک"}},dilan:{n:"Dilan",k:"دیلان",c:"#d98a2b",r:{en:"Makeup, brows & skin",ku:"مکیاج، برۆ و پێست"}}};
+const HOURS=d=>d.getDay()===5?[14*60,20*60]:[10*60,20*60]; // Friday opens later
+const T={
+ en:{lang:"کوردی",demo:"Demo by Naz Diyari · a made-up salon. Bookings are saved in this browser only.",hT:"🌸 Gulnar Beauty · Nobe booking",hS:"Book your appointment in a few seconds, any time of day",tabs:["💬 Ask Nobe","📅 Book by hand","🗂️ Salon dashboard"],
+  hi:"Hi! 🌸 I'm Nobe. Tell me what you'd like and when, for example “nails and lashes on Thursday after 4” and I'll find the best free times.",ph:"What would you like, and when?",send:"Send",
+  ex:["Haircut tomorrow after 4","Manicure and pedicure on Saturday","Bridal makeup Thursday morning","Brows and lashes today"],
+  got:"Got it: {s}{d}{t}. Here are the best free times:",gotNoDay:"Got it: {s}. Here are the soonest free times:",noSvc:"Which service would you like? You can tap one 👇",noSlot:"Sorry, that day is fully booked for this 😔 Here are the nearest other times:",
+  any:"",on:" on {d}",after:" after {h}",before:" before {h}",morning:" in the morning",afternoon:" in the afternoon",evening:" in the evening",with:"with {s}",total:"{m} min · {p}",pick:"Tap a time to book it.",
+  pickSvc:"1. Choose services",pickDay:"2. Choose a day",pickTime:"3. Choose a time",free:"Free times",noFree:"No free time this day for all of these. Try another day.",chooseFirst:"Choose at least one service first.",
+  today:"Today",tomorrow:"Tomorrow",days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],months:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  confT:"Confirm your appointment",name:"Your name",phone:"Phone (WhatsApp)",confirm:"Confirm booking",cancel:"Back",fill:"Please write your name and phone.",
+  done:"You're booked! 🎉",yourCode:"Your booking code",sendSalon:"📲 Send to the salon on WhatsApp",noWa:"The salon hasn't added its WhatsApp number yet (dashboard → settings).",ok:"Done",
+  waMsg:"🌸 New booking {code}\n👤 {name} ({phone})\n📅 {day} at {time}\n{items}\n💰 {total}",
+  dT:"Appointments",dTl:"Today's timeline",noBk:"No bookings this day yet.",arr:"✅ Arrived",can:"✖ Cancel",undo:"↩ Undo",remind:"💬 Remind",remindMsg:"Hi {name} 🌸 a reminder of your appointment at {salon}: {day} at {time} ({items}). See you soon!",
+  setT:"Settings",salonName:"Salon name",salonWa:"WhatsApp number for bookings",save:"Save",saved:"Saved ✅",sample:"Show sample appointments (for demos)",clear:"🗑️ Delete all bookings",clearQ:"Delete all bookings in this browser? This can't be undone.",
+  stats:["bookings","guests","income"],foot:'Designed & built by <a href="../../">Naz Diyari</a> 💖 · Kurdish + English'},
+ ku:{lang:"English",demo:"نموونەیەکە لەلایەن ناز دیاری · ساڵۆنێکی خەیاڵی. نۆبەکان تەنها لەم وێبگەڕەدا پاشەکەوت دەکرێن.",hT:"🌸 گوڵنار بیوتی · نۆبە",hS:"لە چەند چرکەیەکدا نۆبە بگرە، لە هەر کاتێکی ڕۆژدا",tabs:["💬 لە نۆبە بپرسە","📅 بە دەست نۆبە بگرە","🗂️ داشبۆردی ساڵۆن"],
+  hi:"سڵاو! 🌸 من نۆبەم. پێم بڵێ چیت دەوێت و کەی، بۆ نموونە «نینۆک و برژانگ پێنجشەممە دوای ٤» و باشترین کاتە بەتاڵەکانت بۆ دەدۆزمەوە.",ph:"چیت دەوێت، و کەی؟",send:"بنێرە",
+  ex:["بڕینی قژ سبەی دوای ٤","مانیکیۆر و پێدیکیۆر شەممە","مکیاجی بووک پێنجشەممە بەیانی","برۆ و برژانگ ئەمڕۆ"],
+  got:"تێگەیشتم: {s}{d}{t}. ئەمانە باشترین کاتە بەتاڵەکانن:",gotNoDay:"تێگەیشتم: {s}. ئەمانە نزیکترین کاتە بەتاڵەکانن:",noSvc:"کام خزمەتگوزاریت دەوێت؟ دەتوانیت یەکێک هەڵبژێریت 👇",noSlot:"ببورە، ئەو ڕۆژە بۆ ئەمە پڕە 😔 ئەمانە نزیکترین کاتەکانی ترن:",
+  any:"",on:" ڕۆژی {d}",after:" دوای {h}",before:" پێش {h}",morning:" بەیانی",afternoon:" دوای نیوەڕۆ",evening:" ئێوارە",with:"لەگەڵ {s}",total:"{m} خولەک · {p}",pick:"دەست لە کاتێک بدە بۆ گرتنی.",
+  pickSvc:"١. خزمەتگوزاری هەڵبژێرە",pickDay:"٢. ڕۆژێک هەڵبژێرە",pickTime:"٣. کاتێک هەڵبژێرە",free:"کاتە بەتاڵەکان",noFree:"ئەم ڕۆژە کاتی بەتاڵ نییە بۆ هەموو ئەمانە. ڕۆژێکی تر تاقی بکەرەوە.",chooseFirst:"سەرەتا لانیکەم یەک خزمەتگوزاری هەڵبژێرە.",
+  today:"ئەمڕۆ",tomorrow:"سبەی",days:["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"],months:["کانوونی دووەم","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەمموز","ئاب","ئەیلوول","تشرینی یەکەم","تشرینی دووەم","کانوونی یەکەم"],
+  confT:"نۆبەکەت جێگیر بکە",name:"ناوت",phone:"ژمارەی مۆبایل (واتسئاپ)",confirm:"جێگیرکردن",cancel:"گەڕانەوە",fill:"تکایە ناو و ژمارەکەت بنووسە.",
+  done:"نۆبەکەت گیرا! 🎉",yourCode:"کۆدی نۆبەکەت",sendSalon:"📲 ناردن بۆ ساڵۆن بە واتسئاپ",noWa:"ساڵۆنەکە هێشتا ژمارەی واتسئاپی دانەناوە (داشبۆرد ← ڕێکخستن).",ok:"باشە",
+  dT:"نۆبەکان",dTl:"خشتەی ئەمڕۆ",noBk:"هێشتا هیچ نۆبەیەک بۆ ئەم ڕۆژە نییە.",arr:"✅ گەیشت",can:"✖ هەڵوەشاندنەوە",undo:"↩ گەڕاندنەوە",remind:"💬 بیرخستنەوە",remindMsg:"سڵاو {name} 🌸 بیرخستنەوەی نۆبەکەت لە {salon}: {day} کاتژمێر {time} ({items}). بەخێربێیت!",
+  setT:"ڕێکخستنەکان",salonName:"ناوی ساڵۆن",salonWa:"ژمارەی واتسئاپ بۆ نۆبە",save:"پاشەکەوت",saved:"پاشەکەوت کرا ✅",sample:"پیشاندانی نۆبەی نموونە (بۆ پیشاندان)",clear:"🗑️ سڕینەوەی هەموو نۆبەکان",clearQ:"هەموو نۆبەکان لەم وێبگەڕەدا بسڕدرێنەوە؟ ناگەڕێتەوە.",
+  stats:["نۆبە","میوان","داهات"],foot:'دیزاین و دروستکراو لەلایەن <a href="../../">ناز دیاری</a> 💖 · کوردی + ئینگلیزی'}
+};
+let lang="en", tab=0, pickDay=0, picked=[], pending=null, chatLog=[];
+const $=id=>document.getElementById(id), L=()=>T[lang];
+const ku=s=>String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]); const num=s=>lang==="ku"?ku(s):String(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=v=>lang==="ku"?ku(v.toLocaleString("en-US"))+" دینار":v.toLocaleString("en-US")+" IQD";
+const hm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`; const tm=m=>num(hm(m));
+const dayD=i=>{ const d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i); return d; };
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function dayName(i){ const c=L(), d=dayD(i); return i===0?c.today:i===1?c.tomorrow:`${c.days[d.getDay()]} ${num(d.getDate())} ${c.months[d.getMonth()]}`; }
+const svcName=s=>lang==="ku"?s.ku:s.en, staffName=k=>lang==="ku"?STAFF[k].k:STAFF[k].n;
+// ---------------- storage
+const KEY="nobe_v1";
+function db(){ let d={}; try{ d=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){} d.bk=d.bk||[]; d.set=Object.assign({name:"",wa:"",sample:true},d.set||{}); return d; }
+function save(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0); }
+// sample appointments so the calendar looks like a real, busy salon
+function sampleBusy(date){ const out=[], [o,end]=HOURS(new Date(date+"T12:00:00")); for(const k of Object.keys(STAFF)){ let t=o; while(t<end-30){ const h=hash(date+k+t)%100; if(h<38){ const len=Math.min([30,45,60,90][h%4],end-t); out.push({st:k,s:t,e:t+len,sample:true}); t+=len; } else t+=30; } } return out; }
+function busyList(date){ const d=db(), b=d.bk.filter(x=>x.date===date&&x.status!=="cancelled").flatMap(x=>x.items.map(i=>({st:i.st,s:i.s,e:i.e,code:x.code})));
+  return d.set.sample? b.concat(sampleBusy(date)) : b; }
+const free=(busy,st,s,e)=>!busy.some(b=>b.st===st&&s<b.e&&e>b.s);
+// ---------------- the scheduler: services back to back, each with a staff member who can do it
+function plan(ids,dayIdx,from,to){ const d=dayD(dayIdx), date=ymd(d), [o,c]=HOURS(d), busy=busyList(date), list=ids.map(id=>SVC.find(s=>s.id===id));
+  const now=new Date(), minStart= dayIdx===0? Math.ceil((now.getHours()*60+now.getMinutes()+20)/15)*15 : 0;
+  const lo=Math.max(o,from??o,minStart), hi=Math.min(c,to??c), res=[];
+  for(let t=lo;t<=hi-15;t+=15){ let cur=t, items=[], ok=true;
+    for(const s of list){ const st=s.st.find(k=>free(busy,k,cur,cur+s.min)); if(!st||cur+s.min>c){ ok=false; break; } items.push({id:s.id,st,s:cur,e:cur+s.min}); cur+=s.min; }
+    if(ok) res.push({dayIdx,date,start:t,end:cur,items,price:list.reduce((a,s)=>a+s.p,0)}); }
+  return res; }
+function spread(opts,n){ if(opts.length<=n) return opts; const out=[opts[0]]; const step=(opts.length-1)/(n-1); for(let i=1;i<n;i++) out.push(opts[Math.round(i*step)]); return out.filter((x,i,a)=>a.indexOf(x)===i); }
+// ---------------- understanding a request (English + Sorani Kurdish)
+function norm(s){ return (" "+s+" ").toLowerCase().replace(/[٠-٩]/g,d=>"0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/[۰-۹]/g,d=>"0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(d)]).replace(/ك/g,"ک").replace(/ي/g,"ی").replace(/[،,.!?؟]/g," "); }
+function understand(raw){ const t=norm(raw), c={svc:[],day:null,from:null,to:null,part:null};
+  for(const s of SVC) if(s.kw.some(w=>t.includes(" "+w)||t.includes(w+" ")||(w.length>4&&t.includes(w)))) c.svc.push(s.id);
+  if(c.svc.includes("bridal")) c.svc=c.svc.filter(x=>x!=="makeup"); if(c.svc.includes("pedi")&&/pedi|پێدی/.test(t)&&!/mani|مانی|nails|نینۆکی دەست/.test(t)) c.svc=c.svc.filter(x=>x!=="mani");
+  if(c.svc.includes("gel")) c.svc=c.svc.filter(x=>x!=="mani"); if(c.svc.includes("high")) c.svc=c.svc.filter(x=>x!=="color");
+  if(/today|ئەمڕۆ|ئەمرۆ/.test(t)) c.day=0; else if(/tomorrow|سبەی|سبەینێ/.test(t)) c.day=1;
+  const EN=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"], KUd=["یەکشەممە","دووشەممە","سێشەممە","چوارشەممە","پێنجشەممە","هەینی","شەممە"];
+  // Kurdish weekday names all end in "شەممە", so check the longer names first and Saturday last
+  if(c.day===null) for(const w of [0,1,2,3,4,5,6]){ const kuHit= w===6? (t.includes(" شەممە")&&!KUd.slice(0,5).some(k=>t.includes(k))) : t.includes(KUd[w]);
+    if(t.includes(EN[w])||t.includes(" "+EN[w].slice(0,3)+" ")||kuHit){ const now=new Date().getDay(); c.day=(w-now+7)%7; break; } }
+  const af=t.match(/(?:after|from|دوای|لە دوای)\s*(\d{1,2})(?::(\d\d))?/), bf=t.match(/(?:before|until|پێش|تا)\s*(\d{1,2})(?::(\d\d))?/), at=t.match(/(?:at|کاتژمێر|سەعات)\s*(\d{1,2})(?::(\d\d))?/);
+  const toMin=(h,m)=>{ h=+h; if(h<9) h+=12; return h*60+(+m||0); };
+  if(af) c.from=toMin(af[1],af[2]); if(bf) c.to=toMin(bf[1],bf[2]); if(at&&!af&&!bf){ c.from=toMin(at[1],at[2])-30; c.to=toMin(at[1],at[2])+90; c.at=toMin(at[1],at[2]); }
+  if(/morning|بەیانی/.test(t)){ c.part="morning"; c.to=c.to??12*60; } else if(/afternoon|دوای نیوەڕۆ|نیوەڕۆ/.test(t)){ c.part="afternoon"; c.from=c.from??13*60; c.to=c.to??17*60; } else if(/evening|night|ئێوارە|شەو/.test(t)){ c.part="evening"; c.from=c.from??17*60; }
+  return c; }
+// ---------------- chat
+function bubble(text,who,extra){ chatLog.push({text,who,extra}); drawChat(); }
+function drawChat(){ const box=$("chat"); if(!box) return; box.innerHTML=chatLog.map(m=>`<div class="b ${m.who}">${m.text}</div>${m.extra||""}`).join(""); box.scrollTop=box.scrollHeight; }
+function optCards(opts){ const c=L(); window._opts=opts; return `<div class="opts">${opts.map((o,i)=>`<button class="opt" onclick="openBook(window._opts[${i}])"><b>${dayName(o.dayIdx)} · ${tm(o.start)}–${tm(o.end)}</b><small>${o.items.map(it=>`${SVC.find(s=>s.id===it.id).e} ${c.with.replace("{s}",staffName(it.st))}`).join(" · ")}</small><br><small>${c.total.replace("{m}",num(o.end-o.start)).replace("{p}",money(o.price))}</small></button>`).join("")}</div>`; }
+function ask(text){ text=(text||$("q").value).trim(); if(!text) return; const c=L(); $("q").value=""; bubble(esc(text),"me");
+  const u=understand(text);
+  if(!u.svc.length){ bubble(c.noSvc,"bot",`<div class="chips">${SVC.map(s=>`<button class="chip" onclick="ask('${svcName(s).replace(/'/g,"")}')">${s.e} ${svcName(s)}</button>`).join("")}</div>`); return; }
+  let opts=[]; const days= u.day!==null? [u.day] : [0,1,2,3,4,5,6];
+  for(const d of days){ opts=opts.concat(plan(u.svc,d,u.from,u.to)); if(u.day===null&&opts.length>=6) break; }
+  if(u.at!==undefined) opts.sort((a,b)=>Math.abs(a.start-u.at)-Math.abs(b.start-u.at));
+  const sNames=u.svc.map(id=>{ const s=SVC.find(x=>x.id===id); return `${s.e} ${svcName(s)}`; }).join(" + ");
+  const tPart= u.part? c[u.part] : u.from&&!u.at? c.after.replace("{h}",tm(u.from)) : u.to&&!u.at? c.before.replace("{h}",tm(u.to)) : u.at? " "+tm(u.at) : "";
+  if(!opts.length){ let alt=[]; for(let d=(u.day??0)+1;d<(u.day??0)+8&&alt.length<3;d++) alt=alt.concat(plan(u.svc,d%14,u.from,u.to)); bubble(c.noSlot,"bot",optCards(spread(alt,3))); return; }
+  const pick= u.at!==undefined? opts.slice(0,3) : spread(opts.slice(0,u.day!==null?opts.length:8),3);
+  pick.sort((a,b)=>a.dayIdx-b.dayIdx||a.start-b.start);
+  bubble((u.day!==null?c.got.replace("{d}",u.day<2?" "+dayName(u.day).toLowerCase():c.on.replace("{d}",dayName(u.day))):c.gotNoDay).replace("{s}",sNames).replace("{t}",tPart)+"\n"+c.pick,"bot",optCards(pick)); }
+// ---------------- booking
+function openBook(o){ const c=L(); pending=o;
+  $("sheet").innerHTML=`<h3>${c.confT}</h3><div class="sum"><div><b>${dayName(o.dayIdx)} · ${tm(o.start)}–${tm(o.end)}</b><br><span class="note">${o.items.map(it=>`${SVC.find(s=>s.id===it.id).e} ${svcName(SVC.find(s=>s.id===it.id))} ${tm(it.s)} · ${staffName(it.st)}`).join("<br>")}</span></div><b>${money(o.price)}</b></div>
+   <label for="fN">${c.name}</label><input type="text" id="fN" dir="auto" autocomplete="name"><label for="fP">${c.phone}</label><input type="tel" id="fP" dir="ltr" autocomplete="tel" placeholder="0750 123 4567"><div class="note" id="fErr"></div>
+   <button class="btn" onclick="confirmB()">${c.confirm}</button><button class="ghost" onclick="closeM()">${c.cancel}</button>`; $("modal").classList.add("on"); }
+function waNum(raw){ let d=String(raw||"").replace(/[^\d]/g,""); if(d.startsWith("00")) d=d.slice(2); if(d.startsWith("0")) d="964"+d.slice(1); return d.length>=10?d:""; }
+function confirmB(){ const c=L(), name=$("fN").value.trim(), phone=$("fP").value.trim(); if(!name||!phone){ $("fErr").textContent=c.fill; return; }
+  const o=pending, d=db(); const code="NB-"+(hash(name+phone+o.date+o.start+Date.now())%1679616).toString(36).toUpperCase().padStart(4,"0");
+  d.bk.push({code,date:o.date,start:o.start,end:o.end,items:o.items,price:o.price,name,phone,status:"booked",created:Date.now()}); save(d);
+  const items=o.items.map(it=>`${SVC.find(s=>s.id===it.id).e} ${SVC.find(s=>s.id===it.id).en} ${hm(it.s)} (${STAFF[it.st].n})`).join("\n");
+  const msg=T.en.waMsg.replace("{code}",code).replace("{name}",name).replace("{phone}",phone).replace("{day}",o.date).replace("{time}",hm(o.start)).replace("{items}",items).replace("{total}",o.price.toLocaleString("en-US")+" IQD");
+  const wa=waNum(d.set.wa);
+  $("sheet").innerHTML=`<h3>${c.done}</h3><div class="note">${c.yourCode}</div><div class="code" dir="ltr">${code}</div><div class="sum"><div><b>${dayName(o.dayIdx)} · ${tm(o.start)}</b></div><b>${money(o.price)}</b></div>
+   ${wa?`<a class="btn" style="background:#25a35a" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}">${c.sendSalon}</a>`:`<div class="note" style="margin-top:10px">📲 ${c.noWa}</div>`}<button class="ghost" onclick="closeM();draw()">${c.ok}</button>`; }
+function closeM(){ $("modal").classList.remove("on"); }
+// ---------------- views
+function viewChat(){ const c=L(); if(!chatLog.length) chatLog.push({text:c.hi,who:"bot"});
+  return `<div class="card"><div class="chat" id="chat"></div><div class="chips">${c.ex.map(x=>`<button class="chip" onclick="ask('${x}')">${x}</button>`).join("")}</div>
+   <div class="ask"><input id="q" dir="auto" placeholder="${c.ph}" onkeydown="if(event.key==='Enter')ask()"><button onclick="ask()">${c.send}</button></div></div>`; }
+function viewHand(){ const c=L(); const opts= picked.length? plan(picked,pickDay) : [];
+  return `<div class="card"><h2>${c.pickSvc}</h2><div class="svcs">${SVC.map(s=>`<button class="svc ${picked.includes(s.id)?"on":""}" onclick="toggleSvc('${s.id}')"><span class="e">${s.e}</span><span><b>${svcName(s)}</b><small>${num(s.min)} min · ${money(s.p)}</small></span></button>`).join("")}</div></div>
+   <div class="card"><h2>${c.pickDay}</h2><div class="days">${[...Array(10).keys()].map(i=>`<button class="chip ${i===pickDay?"on":""}" onclick="pickDay=${i};draw()">${dayName(i)}</button>`).join("")}</div>
+   <h2 style="margin-top:14px">${c.pickTime}</h2>${!picked.length?`<div class="note">${c.chooseFirst}</div>`: opts.length? `<div class="slots">${(window._hand=opts).map((o,i)=>`<button class="slot" onclick="openBook(window._hand[${i}])">${tm(o.start)}</button>`).join("")}</div><div class="sum"><span>${picked.map(id=>SVC.find(s=>s.id===id).e).join(" ")} ${c.total.replace("{m}",num(opts[0].end-opts[0].start)).replace("{p}",money(opts[0].price))}</span></div>` : `<div class="note">${c.noFree}</div>`}</div>`; }
+function toggleSvc(id){ picked=picked.includes(id)?picked.filter(x=>x!==id):picked.concat(id); draw(); }
+let dashDay=0;
+function viewDash(){ const c=L(), d=db(), date=ymd(dayD(dashDay)), [o,cl]=HOURS(dayD(dashDay)); const list=d.bk.filter(b=>b.date===date).sort((a,b)=>a.start-b.start), live=list.filter(b=>b.status!=="cancelled");
+  const span=cl-o, pos=m=>((m-o)/span*100);
+  const lanes=Object.keys(STAFF).map(k=>{ const blocks=busyList(date).filter(b=>b.st===k); return `<div class="row"><b style="font-size:.85rem">${staffName(k)}<br><span class="note">${STAFF[k].r[lang]}</span></b><div class="lane">${blocks.map(b=>`<div class="blk" style="left:${pos(b.s)}%;width:${(b.e-b.s)/span*100}%;background:${b.sample?"#d9ccd2":STAFF[k].c}">${b.code?num(hm(b.s)):""}</div>`).join("")}</div></div>`; }).join("");
+  const hrs=[]; for(let m=o;m<=cl;m+=120) hrs.push(`<span>${tm(m)}</span>`);
+  return `<div class="card"><div class="days">${[...Array(7).keys()].map(i=>`<button class="chip ${i===dashDay?"on":""}" onclick="dashDay=${i};draw()">${dayName(i)}</button>`).join("")}</div>
+   <div class="sum" style="margin-top:12px">${[[num(live.length),c.stats[0]],[num(live.length),c.stats[1]],[money(live.reduce((a,b)=>a+b.price,0)),c.stats[2]]].map(([v,k])=>`<div><b>${v}</b><br><span class="note">${k}</span></div>`).join("")}</div>
+   <div class="tl"><div class="hours"><div></div><div>${hrs.join("")}</div></div>${lanes}</div></div>
+   <div class="card"><h2>${c.dT}</h2>${list.length? list.map(b=>{ const items=b.items.map(i=>`${SVC.find(s=>s.id===i.id).e} ${svcName(SVC.find(s=>s.id===i.id))} · ${staffName(i.st)}`).join(", ");
+     const rm=c.remindMsg.replace("{name}",b.name).replace("{salon}",d.set.name||c.hT.replace(/^🌸 /,"").split(" · ")[0]).replace("{day}",dayName(dashDay)).replace("{time}",tm(b.start)).replace("{items}",b.items.map(i=>svcName(SVC.find(s=>s.id===i.id))).join(", "));
+     const w=waNum(b.phone); return `<div class="bk" style="${b.status==="cancelled"?"opacity:.45;text-decoration:line-through":b.status==="arrived"?"opacity:.6":""}"><div class="t">${tm(b.start)}</div><div><b dir="auto">${esc(b.name)}</b><small>${items}<br><span dir="ltr">${esc(b.phone)}</span> · ${b.code} · ${money(b.price)}</small></div>
+       <div class="acts">${b.status==="booked"?`${w?`<a class="mini wa" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent(rm)}">${c.remind}</a>`:""} <button class="mini" onclick="setSt('${b.code}','arrived')">${c.arr}</button> <button class="mini" onclick="setSt('${b.code}','cancelled')">${c.can}</button>`:`<button class="mini" onclick="setSt('${b.code}','booked')">${c.undo}</button>`}</div></div>`; }).join("") : `<div class="note">${c.noBk}</div>`}</div>
+   <div class="card"><h2>${c.setT}</h2><label for="sN">${c.salonName}</label><input type="text" id="sN" dir="auto" value="${esc(d.set.name)}" placeholder="Gulnar Beauty"><label for="sW">${c.salonWa}</label><input type="tel" id="sW" dir="ltr" value="${esc(d.set.wa)}" placeholder="0770 123 4567">
+   <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="sS" ${d.set.sample?"checked":""}> ${c.sample}</label><button class="btn" onclick="saveSet()">${c.save}</button><button class="ghost" style="color:#c8463d" onclick="clearAll()">${c.clear}</button></div>`; }
+function setSt(code,s){ const d=db(); const b=d.bk.find(x=>x.code===code); if(b){ b.status=s; save(d); } draw(); }
+function saveSet(){ const d=db(); d.set.name=$("sN").value.trim(); d.set.wa=$("sW").value.trim(); d.set.sample=$("sS").checked; save(d); render(); }
+function clearAll(){ if(!confirm(L().clearQ)) return; const d=db(); d.bk=[]; save(d); draw(); }
+function draw(){ const c=L(); $("tabs").innerHTML=c.tabs.map((x,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};draw()">${x}</button>`).join("");
+  $("view").innerHTML=[viewChat,viewHand,viewDash][tab](); if(tab===0) drawChat(); }
+function render(){ const c=L(), d=db(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hT").textContent=d.set.name?`🌸 ${d.set.name} · ${lang==="ku"?"نۆبە":"Nobe"}`:c.hT; $("hS").textContent=c.hS; $("foot").innerHTML=c.foot; draw(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; chatLog=[]; render(); }
+render();
+window.__nobe={understand,plan,ask};
+</script>
+</body>
+</html>
