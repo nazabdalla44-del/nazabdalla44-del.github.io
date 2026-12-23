@@ -18,14 +18,16 @@
   nav{position:sticky;top:0;z-index:5;background:rgba(255,248,251,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
   nav b{font-size:1.1rem}
-  nav .links a{margin-left:20px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem}
+  nav .links a{margin-inline-start:20px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem}
   nav .links a:hover{color:var(--pink)}
   header{padding:80px 0 60px;background:radial-gradient(1200px 400px at 80% -10%,#ffd1e6 0,transparent 60%),radial-gradient(800px 300px at 0% 0%,#ffe9f3 0,transparent 60%)}
   .hello{display:inline-block;background:var(--soft);color:var(--pink);font-weight:700;padding:6px 14px;border-radius:99px;font-size:.85rem}
   h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:18px 0 14px}
   h1 span{background:linear-gradient(90deg,var(--pink),var(--pink2));-webkit-background-clip:text;background-clip:text;color:transparent}
   header p{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 0 26px}
-  .btn{display:inline-block;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;margin:0 10px 10px 0}
+  .btn{display:inline-block;padding:12px 22px;border-radius:14px;font-weight:700;text-decoration:none;margin:0 0 10px;margin-inline-end:10px}
+  .langB{border:1.5px solid var(--pink);background:#fff;color:var(--pink);border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer;margin-inline-start:18px}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif} body[dir=rtl] .card .body,body[dir=rtl] #grid{direction:ltr;text-align:left}
   .btn.main{background:var(--pink);color:#fff;box-shadow:0 8px 20px rgba(224,67,140,.28)}
   .btn.ghost{border:2px solid var(--pink);color:var(--pink)}
   .stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px}
@@ -76,17 +78,17 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#featured">Featured</a><a href="#live">Live AI</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b data-k="brand">Naz Diyari</b><div style="display:flex;align-items:center"><div class="links" data-k="nav"><a href="#about">About</a><a href="#featured">Featured</a><a href="#live">Live AI</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div><button class="langB" id="langB" onclick="toggleLang()">کوردی</button></div></div></nav>
 
 <header><div class="wrap">
-  <span class="hello">👋 Hi, I'm Naz</span>
-  <h1>I build <span>AI that understands</span><br>images, voices & people.</h1>
-  <p>17-year-old AI developer and 3rd-year Computer Science student from Sulaymaniyah, Kurdistan, with a Diploma Certificate in AI. I train deep-learning models, then turn them into real apps people can actually use — web apps, chatbots, desktop tools and a talking virtual host.</p>
-  <a class="btn main" href="#projects">See my projects ✨</a>
-  <a class="btn ghost" href="#hire">Hire me 💼</a>
-  <a class="btn ghost" href="Naz-Diyari-CV.pdf" download>Download my CV 📄</a>
-  <a class="btn ghost" id="gh-link" href="https://github.com">My GitHub</a>
-  <div class="stats">
+  <span class="hello" data-k="hello">👋 Hi, I'm Naz</span>
+  <h1 data-k="h1">I build <span>AI that understands</span><br>images, voices & people.</h1>
+  <p data-k="intro">17-year-old AI developer and 3rd-year Computer Science student from Sulaymaniyah, Kurdistan, with a Diploma Certificate in AI. I train deep-learning models, then turn them into real apps people can actually use — web apps, chatbots, desktop tools and a talking virtual host.</p>
+  <a class="btn main" href="#projects" data-k="b1">See my projects ✨</a>
+  <a class="btn ghost" href="#hire" data-k="b2">Hire me 💼</a>
+  <a class="btn ghost" href="Naz-Diyari-CV.pdf" download data-k="cv">Download my CV 📄</a>
+  <a class="btn ghost" id="gh-link" href="https://github.com" data-k="gh">My GitHub</a>
+  <div class="stats" data-k="stats">
     <div><b>15+</b>AI projects</div>
     <div><b>5</b>deep learning models</div>
     <div><b>94.75%</b>best CNN accuracy</div>
@@ -95,16 +97,16 @@
 </div></header>
 
 <section id="featured"><div class="wrap">
-  <h2>Ready-to-use tools for businesses <span class="badge-new">NEW</span></h2>
-  <p class="sub">Seven apps I built for local shops, salons, cafés and restaurants. They all work in Kurdish and English. Tap a video to watch, or try the live demo.</p>
+  <h2 data-k="fh">Ready-to-use tools for businesses <span class="badge-new">NEW</span></h2>
+  <p class="sub" data-k="fs">Seven apps I built for local shops, salons, cafés and restaurants. They all work in Kurdish and English. Tap a video to watch, or try the live demo.</p>
   <div class="feat" id="feat"></div>
-  <p style="margin-top:18px"><a class="btn main" href="#hire">Want one for your business? 💼</a></p>
+  <p style="margin-top:18px" data-k="fb"><a class="btn main" href="#hire">Want one for your business? 💼</a></p>
 </div></section>
 
 <section id="live"><div class="wrap">
-  <h2>🧪 Try my AI models live</h2>
-  <p class="sub">My trained models, running right in your browser. No install, nothing leaves your device.</p>
-  <div class="hub">
+  <h2 data-k="lh">🧪 Try my AI models live</h2>
+  <p class="sub" data-k="ls">My trained models, running right in your browser. No install, nothing leaves your device.</p>
+  <div class="hub" data-k="hub">
     <a href="projects/mnist-digit-recognizer/live/"><span>✍️</span><b>Draw a digit</b><small>Neural network · watch the neurons</small></a>
     <a href="projects/brain-tumor-cnn/live/"><span>🧠</span><b>Brain MRI classifier</b><small>CNN · heatmap of where it looked</small></a>
     <a href="projects/object-detection-yolo/live/"><span>📷</span><b>Object detection</b><small>YOLOv8 · camera or photo</small></a>
@@ -122,33 +124,33 @@
 
 <section id="about"><div class="wrap about">
   <div class="box">
-    <h2>About me</h2>
-    <p>I'm a third-year Computer Science student at the Vocational Institute of Sulaymani (VIS), and I hold a Diploma Certificate in Artificial Intelligence from CIS. I love the full journey of a project: making or finding the data, training and testing models, fixing what breaks, and shipping something with a friendly interface.</p>
-    <p>I've worked on medical imaging, voice recognition, recommendation systems, safety prediction and computer vision. I care about building AI for <b>our</b> region — tools that work for Kurdish speakers and local needs.</p>
+    <h2 data-k="ah">About me</h2>
+    <p data-k="a1">I'm a third-year Computer Science student at the Vocational Institute of Sulaymani (VIS), and I hold a Diploma Certificate in Artificial Intelligence from CIS. I love the full journey of a project: making or finding the data, training and testing models, fixing what breaks, and shipping something with a friendly interface.</p>
+    <p data-k="a2">I've worked on medical imaging, voice recognition, recommendation systems, safety prediction and computer vision. I care about building AI for <b>our</b> region — tools that work for Kurdish speakers and local needs.</p>
   </div>
   <div class="box">
-    <h3 style="margin-top:0">Skills</h3>
+    <h3 style="margin-top:0" data-k="sk">Skills</h3>
     <div class="chips">
       <span class="chip">Python</span><span class="chip">TensorFlow / Keras</span><span class="chip">CNNs</span><span class="chip">ANNs</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SVM · KNN · RF</span><span class="chip">Hybrid / ensemble models</span><span class="chip">librosa (audio)</span><span class="chip">MFCC features</span><span class="chip">YOLOv8 · OpenCV</span><span class="chip">Flask</span><span class="chip">Streamlit</span><span class="chip">tkinter</span><span class="chip">Google Colab</span><span class="chip">Flutter</span>
     </div>
-    <h3>Languages</h3>
-    <div class="chips"><span class="chip">Kurdish (Sorani)</span><span class="chip">English</span></div>
+    <h3 data-k="lg">Languages</h3>
+    <div class="chips" data-k="lgc"><span class="chip">Kurdish (Sorani)</span><span class="chip">English</span></div>
   </div>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>Projects 🌸</h2>
-  <p class="sub">Every project here was tested and runs. Click "View code" to see the code, models and results.</p>
+  <h2 data-k="ph">Projects 🌸</h2>
+  <p class="sub" data-k="ps">Every project here was tested and runs. Click "View code" to see the code, models and results.</p>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section id="voice"><div class="wrap"><div class="voice">
+<section id="voice"><div class="wrap"><div class="voice" data-k="voice">
   <h2>🎙️ Why voice AI</h2>
   <p>I built Naz Gull, a virtual host who speaks Kurdish and English with her own AI voice and lip-synced video. Another favourite is my voice classifier: it turns raw audio into 34 acoustic features (pitch, MFCCs, spectral shape) and gets 99.9% cross-validated accuracy. Working with audio showed me how few AI tools really understand Kurdish. I want to help change that — collecting and cleaning Kurdish speech data, testing voices with native-speaker ears, and building models for Sorani and Iraqi Arabic.</p>
 </div></div></section>
 
 <section id="hire"><div class="wrap">
-  <h2>Hire me 💼</h2>
+  <h2 data-k="hire">Hire me 💼</h2>
   <p class="sub">Need something built, designed or written? I work with shops, small businesses, students and creators, in Sulaymaniyah or online.</p>
   <div class="hire">
     <div class="pkg">
@@ -195,14 +197,14 @@
 </div></section>
 
 <section id="contact"><div class="wrap" style="text-align:center">
-  <h2>Let's work together 💌</h2>
-  <p class="sub">Open to freelance projects, internships, part-time work and collaborations, especially in AI and voice and language AI.</p>
-  <a class="btn main" href="mailto:naz.abdalla44@gmail.com">Email me 💌</a>
-  <a class="btn ghost" href="Naz-Diyari-CV.pdf" download>Download my CV 📄</a>
-  <a class="btn ghost" id="gh-link2" href="https://github.com">Find me on GitHub</a>
+  <h2 data-k="ch">Let's work together 💌</h2>
+  <p class="sub" data-k="cs">Open to freelance projects, internships, part-time work and collaborations, especially in AI and voice and language AI.</p>
+  <a class="btn main" href="mailto:naz.abdalla44@gmail.com" data-k="c1">Email me 💌</a>
+  <a class="btn ghost" href="Naz-Diyari-CV.pdf" download data-k="cv">Download my CV 📄</a>
+  <a class="btn ghost" id="gh-link2" href="https://github.com" data-k="gh2">Find me on GitHub</a>
 </div></section>
 
-<footer>Made with 💖 by Naz Diyari · Sulaymaniyah, Kurdistan</footer>
+<footer data-k="foot">Made with 💖 by Naz Diyari · Sulaymaniyah, Kurdistan</footer>
 
 <script>
   // Work out the GitHub user + repo from the Pages address (username.github.io)
@@ -211,18 +213,19 @@
   if (user) { document.getElementById("gh-link").href = document.getElementById("gh-link2").href = `https://github.com/${user}`; }
 
   const FEATURED = [
-    {slug:"reng", vid:"reng", t:"Reng 🪞", f:"Clothing stores & malls", d:"An AI mirror. Two deep-learning models find your skin, hair and eyes, tell you your color season, and recolor your outfit live."},
-    {slug:"mez", vid:"mez", t:"Mez 🪑", f:"Restaurants & lounges", d:"Guests pick their exact table on real floor plans: sofa or chairs, inside or outside, with a view. Comes with a restaurant dashboard."},
-    {slug:"birsima", vid:"birsima", t:"Birsima 🍽️", f:"Food apps & delivery", d:"Describe what you're craving and an AI language model understands what you mean, then finds dishes across 40 places."},
-    {slug:"demo-cafe-menu", vid:"ask-gul", t:"Ask Gul ☕", f:"Cafés & bakeries", d:"A café menu website with an AI chatbot that understands what you mean, recommends drinks and sends the order on WhatsApp."},
-    {slug:"wishe", vid:"wishe", t:"Wishe ✍️", f:"Any shop on Instagram", d:"Three ready-to-post captions with hashtags in seconds, including Newroz, Eid and Ramadan posts."},
-    {slug:"nobe", vid:"nobe", t:"Nobe 📅", f:"Salons & clinics", d:"Customers write what they want and when, and it books the best free time with the right staff, handles no-shows and collects customer reviews."},
-    {slug:"jil", vid:"jil", t:"Jil 🛍️", f:"Clothing stores", d:"Describe the outfit you need. It finds it, checks your size, builds the look and gives size advice from real reviews."},
+    {slug:"reng", vid:"reng", t:"Reng 🪞", f:"Clothing stores & malls", d:"An AI mirror. Two deep-learning models find your skin, hair and eyes, tell you your color season, and recolor your outfit live.", tk:"ڕەنگ 🪞", fk:"دوکانی جل و مۆڵەکان", dk:"ئاوێنەیەکی AI. دوو مۆدێلی فێربوونی قووڵ پێست، قژ و چاوەکانت دەدۆزنەوە، وەرزی ڕەنگەکەت پێ دەڵێن و ڕەنگی جلەکەت ڕاستەوخۆ دەگۆڕن."},
+    {slug:"mez", vid:"mez", t:"Mez 🪑", f:"Restaurants & lounges", d:"Guests pick their exact table on real floor plans: sofa or chairs, inside or outside, with a view. Comes with a restaurant dashboard.", tk:"مێز 🪑", fk:"چێشتخانە و لاونجەکان", dk:"میوانەکان مێزی خۆیان لەسەر نەخشەی ڕاستەقینە هەڵدەبژێرن: قەنەفە یان کورسی، ناوەوە یان دەرەوە، بە دیمەنەوە. داشبۆردێکی چێشتخانەشی لەگەڵە."},
+    {slug:"birsima", vid:"birsima", t:"Birsima 🍽️", f:"Food apps & delivery", d:"Describe what you're craving and an AI language model understands what you mean, then finds dishes across 40 places.", tk:"برسیمە 🍽️", fk:"ئەپی خواردن و گەیاندن", dk:"بڵێ حەزت لە چییە، مۆدێلێکی زمانی AI لە مەبەستەکەت تێدەگات و لە ٤٠ شوێن خواردنت بۆ دەدۆزێتەوە."},
+    {slug:"demo-cafe-menu", vid:"ask-gul", t:"Ask Gul ☕", f:"Cafés & bakeries", d:"A café menu website with an AI chatbot that understands what you mean, recommends drinks and sends the order on WhatsApp.", tk:"لە گوڵ بپرسە ☕", fk:"کافێ و نانەواخانەکان", dk:"وێبسایتی مینیوی کافێ لەگەڵ چاتبۆتێکی AI کە لە مەبەستەکەت تێدەگات، خواردنەوە پێشنیار دەکات و داواکارییەکە بە واتسئاپ دەنێرێت."},
+    {slug:"wishe", vid:"wishe", t:"Wishe ✍️", f:"Any shop on Instagram", d:"Three ready-to-post captions with hashtags in seconds, including Newroz, Eid and Ramadan posts.", tk:"وشە ✍️", fk:"هەر دوکانێک لە ئینستاگرام", dk:"سێ کاپشنی ئامادە لەگەڵ هاشتاگ لە چەند چرکەیەکدا، بە پۆستی نەورۆز، جەژن و ڕەمەزانیشەوە."},
+    {slug:"nobe", vid:"nobe", t:"Nobe 📅", f:"Salons & clinics", d:"Customers write what they want and when, and it books the best free time with the right staff, handles no-shows and collects customer reviews.", tk:"نۆبە 📅", fk:"ساڵۆن و کلینیکەکان", dk:"کڕیاران دەنووسن چییان دەوێت و کەی، ئەویش باشترین کاتی بەتاڵ لەگەڵ ستافی گونجاو دەگرێت، مامەڵە لەگەڵ نەهاتنەکان دەکات و هەڵسەنگاندنی کڕیاران کۆدەکاتەوە."},
+    {slug:"jil", vid:"jil", t:"Jil 🛍️", f:"Clothing stores", d:"Describe the outfit you need. It finds it, checks your size, builds the look and gives size advice from real reviews.", tk:"جل 🛍️", fk:"دوکانی جل", dk:"بڵێ چ جلێکت پێویستە. دەیدۆزێتەوە، قەبارەکەت دەپشکنێت، جلێکی تەواوت بۆ ڕێک دەخات و لە هەڵسەنگاندنی ڕاستەقینەوە ئامۆژگاریی قەبارەت دەداتێ."},
   ];
-  document.getElementById("feat").innerHTML = FEATURED.map(p => `<div class="fc">
-      ${p.vid? `<div class="vid" onclick="playVid(this)"><video src="pitch/${p.vid}.mp4" poster="pitch/${p.vid}.jpg" preload="none" playsinline muted loop></video><span class="play">▶ Watch</span></div>`
-             : `<a class="vid" href="projects/${p.slug}/"><img src="pitch/${p.slug}.jpg" alt="" loading="lazy"><span class="play">▶ Try it</span></a>`}
-      <div class="b"><h3>${p.t}</h3><div class="for">${p.f}</div><p>${p.d}</p><a href="projects/${p.slug}/">Try the live demo →</a></div></div>`).join("");
+  function drawFeat(){ const ku=lang==="ku"; document.getElementById("feat").innerHTML = FEATURED.map(p => `<div class="fc">
+      ${p.vid? `<div class="vid" onclick="playVid(this)"><video src="pitch/${p.vid}.mp4" poster="pitch/${p.vid}.jpg" preload="none" playsinline muted loop></video><span class="play">${ku?"▶ سەیرکە":"▶ Watch"}</span></div>`
+             : `<a class="vid" href="projects/${p.slug}/"><img src="pitch/${p.slug}.jpg" alt="" loading="lazy"><span class="play">${ku?"▶ تاقی بکەرەوە":"▶ Try it"}</span></a>`}
+      <div class="b"><h3>${ku?p.tk:p.t}</h3><div class="for">${ku?p.fk:p.f}</div><p>${ku?p.dk:p.d}</p><a href="projects/${p.slug}/">${ku?"نموونە ڕاستەوخۆکە تاقی بکەرەوە ←":"Try the live demo →"}</a></div></div>`).join(""); }
+  let lang="en"; drawFeat();
   function playVid(box){ const v=box.querySelector("video"); if(v.paused){ v.play(); box.classList.add("on"); } else { v.pause(); box.classList.remove("on"); } }
   const featuredSlugs = new Set(FEATURED.map(p=>p.slug));
 
@@ -261,6 +264,15 @@
         <div>${p.demo ? `<a class="code" href="${p.demo}" style="margin-right:14px">▶ Live demo</a>` : ""}<a class="code" href="${repoBase}${p.slug}" target="_blank" rel="noopener">View code →</a></div>
       </div>
     </article>`).join("");
+
+  // ---------------- Kurdish / English
+  const KU={"intro":"پەرەپێدەری AI ی ١٧ ساڵانم و خوێندکاری قۆناغی سێیەمی زانستی کۆمپیوتەرم لە سلێمانی، کوردستان، و بڕوانامەی دیپلۆمم لە AI هەیە. مۆدێلی فێربوونی قووڵ ڕادەهێنم و پاشان دەیانکەم بە ئەپی ڕاستەقینە کە خەڵک بەکاریان بهێنێت: وێبسایت، چاتبۆت، بەرنامەی کۆمپیوتەر و پێشکەشکارێکی ڤێرچواڵی قسەکەر.","brand": "ناز دیاری", "nav": "<a href=\"#about\">دەربارە</a><a href=\"#featured\">بۆ بازرگانی</a><a href=\"#live\">AI ی ڕاستەوخۆ</a><a href=\"#projects\">پڕۆژەکان</a><a href=\"#voice\">AI ی دەنگ</a><a href=\"#hire\">کارم پێ بسپێرە</a><a href=\"#contact\">پەیوەندی</a>", "hello": "👋 سڵاو، من نازم", "h1": "من <span>AI</span> دروست دەکەم کە لە<br>وێنە، دەنگ و خەڵک تێدەگات.", "b1": "پڕۆژەکانم ببینە ✨", "b2": "کارم پێ بسپێرە 💼", "cv": "CVەکەم دابگرە 📄", "gh": "GitHubەکەم", "gh2": "لە GitHub بمدۆزەرەوە", "stats": "<div><b>+١٥</b>پڕۆژەی AI</div><div><b>٥</b>مۆدێلی فێربوونی قووڵ</div><div><b>٩٤.٧٥٪</b>باشترین وردیی CNN</div><div><b>📍</b>هەرێمی کوردستان</div>", "fh": "ئامرازی ئامادە بۆ بازرگانییەکان <span class=\"badge-new\">نوێ</span>", "fs": "حەوت ئەپ کە بۆ دوکان، ساڵۆن، کافێ و چێشتخانەکانی ناوخۆ دروستم کردوون. هەموویان بە کوردی و ئینگلیزی کار دەکەن. دەست لە ڤیدیۆیەک بدە بۆ سەیرکردن، یان نموونە ڕاستەوخۆکە تاقی بکەرەوە.", "fb": "<a class=\"btn main\" href=\"#hire\">دەتەوێت یەکێکی وات بۆ بازرگانییەکەت هەبێت؟ 💼</a>", "lh": "🧪 مۆدێلەکانی AI م ڕاستەوخۆ تاقی بکەرەوە", "ls": "ئەو مۆدێلانەی خۆم ڕامهێناون، ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکەن. پێویست بە دابەزاندن نییە و هیچ شتێک لە ئامێرەکەت دەرناچێت.", "ah": "دەربارەی من", "a1": "من خوێندکاری قۆناغی سێیەمی زانستی کۆمپیوتەرم لە پەیمانگای پیشەیی سلێمانی (VIS)، و بڕوانامەی دیپلۆمم لە زیرەکی دەستکرد لە CIS هەیە. حەزم لە هەموو ڕێگای پڕۆژەیەکە: دروستکردن یان دۆزینەوەی داتا، ڕاهێنان و تاقیکردنەوەی مۆدێلەکان، چاککردنی ئەوەی تێک دەچێت، و تەواوکردنی شتێک بە ڕووکارێکی ئاسان و جوان.", "a2": "کارم لەسەر وێنەی پزیشکی، ناسینەوەی دەنگ، سیستەمی پێشنیارکردن، پێشبینیی سەلامەتی و بینینی کۆمپیوتەر کردووە. گرنگی دەدەم بە دروستکردنی AI بۆ ناوچەکەی <b>خۆمان</b>: ئامرازگەلێک کە بۆ کوردزمانان و پێداویستییەکانی ناوخۆ کار بکەن.", "sk": "توانستەکان", "lg": "زمانەکان", "lgc": "<span class=\"chip\">کوردی (سۆرانی)</span><span class=\"chip\">ئینگلیزی</span>", "ph": "پڕۆژەکان 🌸", "ps": "هەموو ئەم پڕۆژانە تاقی کراونەتەوە و کار دەکەن. وردەکارییە تەکنیکییەکان بە ئینگلیزین. «View code» دابگرە بۆ بینینی کۆد، مۆدێل و ئەنجامەکان.", "voice": "<h2>🎙️ بۆچی AI ی دەنگ</h2><p>ناز گوڵم دروست کرد، پێشکەشکارێکی ڤێرچواڵ کە بە کوردی و ئینگلیزی قسە دەکات، بە دەنگی AI ی خۆی و ڤیدیۆیەک کە لێوەکانی لەگەڵ قسەکان دەجووڵێن. یەکێکی تر لە پڕۆژە خۆشەویستەکانم پۆلێنکەری دەنگە: دەنگی خاو دەکات بە ٣٤ تایبەتمەندیی دەنگی (بەرزیی دەنگ، MFCC، شێوەی سپێکترەم) و وردییەکەی ٩٩.٩٪ە. کارکردن لەگەڵ دەنگ پیشانی دام کە چەند کەم ئامرازی AI بە ڕاستی لە کوردی تێدەگەن. دەمەوێت یارمەتی بدەم ئەمە بگۆڕدرێت: بە کۆکردنەوە و پاککردنەوەی داتای قسەی کوردی، تاقیکردنەوەی دەنگەکان بە گوێی کوردزمانان، و دروستکردنی مۆدێل بۆ سۆرانی و عەرەبیی عێراقی.</p>", "hire": "<div class=\"wrap\">\n<h2>کارم پێ بسپێرە 💼</h2>\n<p class=\"sub\">شتێکت پێویستە دروست بکرێت، دیزاین بکرێت یان بنووسرێت؟ لەگەڵ دوکان، بازرگانیی بچووک، خوێندکار و دروستکەرانی ناوەڕۆک کار دەکەم، لە سلێمانی یان ئۆنلاین.</p>\n<div class=\"hire\">\n<div class=\"pkg\"><div class=\"ico\">🌐</div><h3>وێبسایت و ئەپ</h3><p>شوێنێکی پاک و مۆدێرن بۆ بازرگانییەکەت لەسەر ئینتەرنێت یان مۆبایل.</p>\n<ul><li>وێبسایتی بازرگانی و لاپەڕەی ناساندن</li><li>مینیو، کاتالۆگ و لاپەڕەی داواکاریی ئۆنلاین</li><li>ئەپی تایبەتی وێب و مۆبایل</li><li>نوێکردنەوە و چاککردنی وێبسایتێکی هەبوو</li></ul>\n<a class=\"code\" href=\"projects/demo-cafe-menu/\" style=\"font-weight:700;text-decoration:none;margin-bottom:12px\">☕ نموونەی وێبسایتی کافێ ببینە ←</a>\n<a class=\"btn main\" href=\"mailto:naz.abdalla44@gmail.com?subject=Website%20or%20app%20request\">پرسیار دەربارەی وێبسایت یان ئەپ</a></div>\n<div class=\"pkg\"><div class=\"ico\">🤖</div><h3>ئامرازی AI و چاتبۆت</h3><p>ئامرازی زیرەک کە کاتت بۆ دەگەڕێننەوە و وەڵامی کڕیارەکانت دەدەنەوە.</p>\n<ul><li>چاتبۆت کە وەڵامی پرسیارەکان دەربارەی بازرگانییەکەت دەداتەوە</li><li>مۆدێلی AI ی تایبەت کە لەسەر داتاکەی خۆت ڕاهێنراوە</li><li>ئامرازی پێشنیارکردن و پێشبینیکردن</li><li>AI ی وێنە و دەنگ، دەنگی کوردیشەوە</li></ul>\n<a class=\"code\" href=\"projects/birsima/\" style=\"font-weight:700;text-decoration:none;margin-bottom:12px\">🍽️ برسیمە تاقی بکەرەوە، دۆزەرەوەی خواردنی AI ←</a>\n<a class=\"btn main\" href=\"mailto:naz.abdalla44@gmail.com?subject=AI%20tool%20request\">پرسیار دەربارەی ئامرازێکی AI</a></div>\n<div class=\"pkg\"><div class=\"ico\">🎨</div><h3>دیزاین، نووسین و وەرگێڕان</h3><p>وێنە و وشە کە براندەکەت جیا دەکەنەوە.</p>\n<ul><li>پۆستەر، فلایەر و پۆستی سۆشیاڵ میدیا</li><li>بەرگی کتێب و دیزاینی کتێب</li><li>نووسین: پێشنیارنامە، وتار و ناوەڕۆک</li><li>وەرگێڕان: ئینگلیزی ⇄ کوردی (سۆرانی)</li></ul>\n<a class=\"code\" href=\"projects/wishe/\" style=\"font-weight:700;text-decoration:none;margin-bottom:12px\">✍️ وشە تاقی بکەرەوە، دروستکەری کاپشن ←</a>\n<a class=\"btn main\" href=\"mailto:naz.abdalla44@gmail.com?subject=Design%2C%20writing%20or%20translation%20request\">پرسیار دەربارەی دیزاین یان نووسین</a></div>\n</div>\n<div class=\"how\"><span>١ · پێم بڵێ چیت پێویستە 💬</span><span>٢ · نرخێکی بێ بەرامبەر وەربگرە 💌</span><span>٣ · من دروستی دەکەم ✨</span><span>٤ · تۆ سەیری دەکەیت و ڕازی دەبیت ✅</span></div>\n</div>", "ch": "با پێکەوە کار بکەین 💌", "cs": "ئامادەم بۆ پڕۆژەی فریلانس، ڕاهێنانی کار (internship)، کاری پارت تایم و هاوکاری، بەتایبەتی لە AI و AI ی دەنگ و زمان.", "c1": "ئیمەیڵم بۆ بنێرە 💌", "foot": "بە 💖 دروستکراوە لەلایەن ناز دیاری · سلێمانی، کوردستان", "hub": "<a href=\"projects/mnist-digit-recognizer/live/\"><span>✍️</span><b>ژمارەیەک بکێشە</b><small>تۆڕی دەماری · سەیری نیورۆنەکان بکە</small></a><a href=\"projects/brain-tumor-cnn/live/\"><span>🧠</span><b>پۆلێنکەری MRI ی مێشک</b><small>CNN · نەخشەی ئەو شوێنەی سەیری کردووە</small></a><a href=\"projects/object-detection-yolo/live/\"><span>📷</span><b>ناسینەوەی شتەکان</b><small>YOLOv8 · کامێرا یان وێنە</small></a><a href=\"projects/reng/\"><span>🪞</span><b>ئاوێنەی ڕەنگی AI</b><small>ناسینەوەی جەستە و ڕووخسار</small></a><a href=\"projects/seismicguard/live/\"><span>🏚️</span><b>سەلامەتی لە بوومەلەرزە</b><small>KNN + Random Forest</small></a><a href=\"projects/airport-security-ann/live/\"><span>✈️</span><b>ئاسایشی فڕۆکەخانە</b><small>تۆڕی دەماری · ڕوونکردنەوەی «ئەگەر»</small></a><a href=\"projects/perfume-recommender/live/\"><span>🌸</span><b>دۆزەرەوەی بۆن</b><small>٥ مۆدێل پێکەوە</small></a><a href=\"projects/laptop-recommender/live/\"><span>💻</span><b>دۆزەرەوەی لاپتۆپ</b><small>Random Forest ی ٣٠٠ دار</small></a><a href=\"projects/birsima/\"><span>🍽️</span><b>دۆزەرەوەی خواردن</b><small>مۆدێلی زمان لەناو وێبگەڕدا</small></a><a href=\"projects/demo-cafe-menu/\"><span>☕</span><b>چاتبۆتی کافێ</b><small>لە مەبەستەکەت تێدەگات</small></a><a href=\"projects/naz-gull-ai-host/\"><span>🎙️</span><b>ناز گوڵ</b><small>پێشکەشکاری ڤێرچواڵی AI</small></a><a href=\"projects/sorani-tts-listening-test/\"><span>🗣️</span><b>تاقیکردنەوەی دەنگی کوردی</b><small>لێکۆڵینەوەی گوێگرتن لە دەنگی سۆرانی</small></a>"};
+  const EN={}; document.querySelectorAll("[data-k]").forEach(el=>{ const k=el.dataset.k; if(!(k in EN)) EN[k]=el.innerHTML; });
+  function toggleLang(){ setLang(lang==="ku"?"en":"ku"); }
+  function setLang(l){ lang=l; document.documentElement.lang=l==="ku"?"ckb":"en"; document.body.dir=l==="ku"?"rtl":"ltr";
+    document.querySelectorAll("[data-k]").forEach(el=>{ const k=el.dataset.k; el.innerHTML=(l==="ku"&&KU[k]!=null)?KU[k]:EN[k]; });
+    document.getElementById("langB").textContent=l==="ku"?"English":"کوردی"; drawFeat(); try{ localStorage.setItem("naz_lang",l); }catch(e){} }
+  (()=>{ let l=new URLSearchParams(location.search).get("lang"); if(!l){ try{ l=localStorage.getItem("naz_lang"); }catch(e){} } if(l==="ku") setLang("ku"); })();
 </script>
 </body>
 </html>
