@@ -25,3 +25,6 @@ Checked and run in November 2026. Fix: The app now always runs from its own fold
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs this exact trained network in the browser: the Keras weights, label encoders and scaler are exported to `model.json`. On the same 1,000 test passengers the browser version gets the same 84.7% accuracy. Change any field and the decision updates live, with a "what would change the decision" explanation.

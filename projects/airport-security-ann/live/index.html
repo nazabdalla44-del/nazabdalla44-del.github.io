@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airport Security AI · live demo | Naz Diyari</title>
+<style>
+  :root{--bg:#0c1424;--card:#121d33;--line:#24345a;--ink:#eef3ff;--muted:#93a3c8;--a:#ff5fa2;--b:#6c8cff;--n:#33c48d;--s:#f5b742;--h:#ff5d5d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(1100px 600px at 10% -10%,#1d2f63,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h1{margin:0;font-size:1.45rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .warn{margin-top:12px;background:rgba(108,140,255,.1);border:1px solid rgba(108,140,255,.35);color:#cbd6ff;border-radius:14px;padding:10px 12px;font-size:.86rem}
+  .ex{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .ex button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;cursor:pointer;font-size:.85rem}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:14px}
+  .pass{background:linear-gradient(135deg,#fdfcf8,#f1efe6);color:#1d2433;border-radius:24px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+  .pass .top{background:linear-gradient(135deg,#21407e,#3b6fd8);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  .pass .top b{letter-spacing:.12em;font-size:.82rem} .pass .top span{font-size:1.3rem}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:14px 16px 16px}
+  .f label{display:flex;justify-content:space-between;font-size:.72rem;font-weight:800;color:#6b7387;text-transform:uppercase;letter-spacing:.05em}
+  .f label output{color:#1d2433;font-size:.9rem;text-transform:none;letter-spacing:0}
+  .f input[type=range]{width:100%;accent-color:#3b6fd8}
+  .seg{display:flex;background:#e6e3d8;border-radius:10px;padding:3px;margin-top:3px}
+  .seg button{flex:1;border:none;background:none;border-radius:8px;padding:6px 4px;font-size:.8rem;cursor:pointer;color:#4b5263;font-weight:700}
+  .seg button.on{background:#fff;color:#21407e;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .tear{border-top:2px dashed #cfcab9;margin:0 16px}
+  .total{padding:10px 16px 14px;font-size:.85rem;color:#4b5263}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted)}
+  .verdict{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .verdict .ic{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+  .verdict b{font-size:1.35rem;display:block} .verdict small{color:var(--muted)}
+  .bar{margin:8px 0} .bar .l{display:flex;justify-content:space-between;font-size:.86rem} .bar .t{height:10px;border-radius:99px;background:#1c2a4a;overflow:hidden;margin-top:4px} .bar i{display:block;height:100%;transition:width .25s}
+  .why{margin-top:14px} .why div{background:#0f1830;border:1px solid var(--line);border-radius:14px;padding:9px 11px;margin-top:8px;font-size:.88rem}
+  .why b{color:#fff} .up{color:#ff9a9a} .down{color:#7fe3b8}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="warn" id="warn"></div>
+  <div class="ex" id="ex"></div>
+  <div class="grid">
+    <div class="pass"><div class="top"><b id="passT"></b><span>✈️</span></div><div class="fields" id="fields"></div><div class="tear"></div><div class="total" id="total"></div></div>
+    <div class="card">
+      <div class="verdict"><div class="ic" id="vic"></div><div><b id="vtext"></b><small id="vsub"></small></div></div>
+      <div id="bars"></div>
+      <div class="why"><h2 id="whyT" style="margin-top:14px"></h2><div id="why"></div></div>
+    </div>
+  </div>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const T={
+ en:{lang:"کوردی",h1:"✈️ AI Airport Security Assistant",sub:"My neural network (14 inputs → 32 → 16 → 3) suggests the inspection level for a passenger. It runs live in your browser.",
+  warn:"🎓 A school deep-learning project trained on a synthetic dataset of 5,000 passengers. 84.7% accurate on 1,000 test passengers. Not used at any real airport.",
+  passT:"BOARDING PASS · SECURITY CHECK",exT:"Try a passenger from the test set:",classes:{"Normal":"Normal check","Secondary":"Secondary check","High-Risk":"High-risk check"},
+  vsub:"{p}% confident · the model never saw this passenger",truth:"Real label: {t}",
+  f:{age:"Age",gender:"Gender",flight_type:"Flight",num_bags:"Bags",carry_on_weight:"Carry-on (kg)",checked_bag_weight:"Checked bags (kg)",num_electronics:"Electronics",num_liquids:"Liquids",power_bank:"Power bank",previous_travel_history:"Past trips",security_alert:"Security alert",travel_class:"Class",ticket_type:"Ticket"},
+  v:{Female:"Female",Male:"Male",Domestic:"Domestic",International:"International",No:"No",Yes:"Yes",Business:"Business",Economy:"Economy",First:"First","One-way":"One-way","Round-trip":"Round-trip"},
+  total:"Total bag weight: {w} kg (added up for the model)",whyT:"🔍 What would change the decision?",whyLine:"If <b>{f}</b> were <b>{v}</b>, “{c}” would go {dir} from {a}% to {b}%",upW:"up",downW:"down",becomes:"→ it would become <b>{n}</b>",none:"Small changes don't move this decision much, the model is quite sure.",
+  howT:"How it works",how:["The 6 yes/no and category fields are turned into numbers with the same label encoders I trained, then all 14 values are standardized with my training scaler.","They go through 2 hidden layers (32 and 16 neurons, ReLU) and a softmax over the 3 inspection levels.","“What would change the decision” tries other values for each field and shows the ones that move the result the most, a simple explainable-AI trick.","Trained in Keras with dropout and early stopping; the weights are exported to plain JavaScript."],
+  foot:'Built and trained by <a href="../../../">Naz Diyari</a> · Keras → JavaScript'},
+ ku:{lang:"English",h1:"✈️ یاریدەدەری AI بۆ پشکنینی فڕۆکەخانە",sub:"تۆڕی دەمارییەکەم (١٤ تێچوو ← ٣٢ ← ١٦ ← ٣) ئاستی پشکنین بۆ گەشتیارێک پێشنیار دەکات. ڕاستەوخۆ لە وێبگەڕەکەتدا کار دەکات.",
+  warn:"🎓 پڕۆژەیەکی خوێندنی فێربوونی قووڵە، لەسەر داتایەکی دەستکردی ٥٬٠٠٠ گەشتیار ڕاهێنراوە. ٨٤٫٧% ڕاستە لەسەر ١٬٠٠٠ گەشتیاری تاقیکردنەوە. لە هیچ فڕۆکەخانەیەکی ڕاستەقینەدا بەکارنایەت.",
+  passT:"پسوولەی سواربوون · پشکنینی ئاسایش",exT:"گەشتیارێک لە داتای تاقیکردنەوە تاقی بکەرەوە:",classes:{"Normal":"پشکنینی ئاسایی","Secondary":"پشکنینی دووەم","High-Risk":"پشکنینی مەترسیدار"},
+  vsub:"{p}% دڵنیا · مۆدێلەکە ئەم گەشتیارەی نەبینیوە",truth:"ناونیشانی ڕاستەقینە: {t}",
+  f:{age:"تەمەن",gender:"ڕەگەز",flight_type:"گەشت",num_bags:"جانتا",carry_on_weight:"جانتای دەست (کگم)",checked_bag_weight:"جانتای بار (کگم)",num_electronics:"ئەلیکترۆنیات",num_liquids:"شلەمەنی",power_bank:"پاوەر بانک",previous_travel_history:"گەشتی پێشوو",security_alert:"ئاگاداری ئاسایش",travel_class:"پلە",ticket_type:"بلیت"},
+  v:{Female:"مێ",Male:"نێر",Domestic:"ناوخۆ",International:"نێودەوڵەتی",No:"نەخێر",Yes:"بەڵێ",Business:"بیزنس",Economy:"ئابووری",First:"یەکەم","One-way":"یەک ئاراستە","Round-trip":"چوون و هاتنەوە"},
+  total:"کۆی کێشی جانتاکان: {w} کگم (بۆ مۆدێلەکە کۆ دەکرێتەوە)",whyT:"🔍 چی بڕیارەکە دەگۆڕێت؟",whyLine:"ئەگەر <b>{f}</b> <b>{v}</b> بوایە، «{c}» {dir} لە {a}% بۆ {b}%",upW:"بەرز دەبووەوە",downW:"نزم دەبووەوە",becomes:"← دەبووە <b>{n}</b>",none:"گۆڕانی بچووک ئەم بڕیارە زۆر ناگۆڕێت، مۆدێلەکە زۆر دڵنیایە.",
+  howT:"چۆن کار دەکات",how:["٦ خانەی بەڵێ/نەخێر و جۆرەکان بە هەمان encoderەکانی ڕاهێنان دەکرێنە ژمارە، پاشان هەموو ١٤ بەهاکە بە scalerی ڕاهێنان ستاندارد دەکرێن.","بە ٢ چینی شاراوەدا (٣٢ و ١٦ دەمار، ReLU) و softmax بۆ ٣ ئاستی پشکنین تێدەپەڕن.","«چی بڕیارەکە دەگۆڕێت» بەهای تر بۆ هەر خانەیەک تاقی دەکاتەوە و ئەوانە نیشان دەدات کە زیاتر ئەنجامەکە دەجوڵێنن، فێڵێکی سادەی AIی ڕوونکەرەوە.","بە Keras لەگەڵ dropout و early stopping ڕاهێنراوە؛ کێشەکان گوازراونەتەوە بۆ JavaScript."],
+  foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · Keras ← JavaScript'}
+};
+const NUM={age:[1,89,1],num_bags:[0,4,1],carry_on_weight:[0,12,0.1],checked_bag_weight:[0,35,0.1],num_electronics:[0,5,1],num_liquids:[0,3,1],previous_travel_history:[0,49,1]};
+const COLORS={"Normal":"var(--n)","Secondary":"var(--s)","High-Risk":"var(--h)"}, ICONS={"Normal":"✅","Secondary":"🧳","High-Risk":"🚨"};
+let lang="en", M=null, P=null, truth=null; const $=id=>document.getElementById(id), L=()=>T[lang];
+const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"):String(s);
+
+function predict(p){ const x=M.cols.map((c,i)=>{ let v= c==="total_bag_weight"? (+p.carry_on_weight)+(+p.checked_bag_weight) : M.cats[c]? M.cats[c].indexOf(p[c]) : +p[c]; return (v-M.mean[i])/M.scale[i]; });
+  let h=x; M.W.forEach(([W,b],li)=>{ const out=b.map((bb,j)=>{ let s=bb; for(let i=0;i<h.length;i++) s+=h[i]*W[i][j]; return s; }); h= li<M.W.length-1? out.map(v=>Math.max(0,v)) : out; });
+  const m=Math.max(...h), e=h.map(v=>Math.exp(v-m)), s=e.reduce((a,b)=>a+b,0); return e.map(v=>v/s); }
+
+function fieldHTML(c){ const t=L(), lab=t.f[c];
+  if(NUM[c]){ const [a,b,st]=NUM[c]; return `<div class="f"><label>${lab}<output id="o_${c}">${num(P[c])}</output></label><input type="range" min="${a}" max="${b}" step="${st}" value="${P[c]}" oninput="setv('${c}',this.value)"></div>`; }
+  return `<div class="f"><label>${lab}</label><div class="seg">${M.cats[c].map(v=>`<button class="${P[c]===v?"on":""}" onclick="setv('${c}','${v}')">${t.v[v]||v}</button>`).join("")}</div></div>`; }
+function drawFields(){ $("fields").innerHTML=M.cols.filter(c=>c!=="total_bag_weight").map(fieldHTML).join(""); }
+function setv(c,v){ P[c]= NUM[c]? (+v) : v; truth=null; if(NUM[c]) $("o_"+c).textContent=num(P[c]); else drawFields(); update(); }
+
+function update(){ const t=L(), pr=predict(P), best=pr.indexOf(Math.max(...pr)), cls=M.classes[best];
+  $("total").textContent=t.total.replace("{w}",num((P.carry_on_weight+P.checked_bag_weight).toFixed(1)));
+  $("vic").textContent=ICONS[cls]; $("vic").style.background=COLORS[cls]; $("vtext").textContent=t.classes[cls];
+  $("vsub").innerHTML=t.vsub.replace("{p}",num(Math.round(pr[best]*100)))+(truth?` · ${t.truth.replace("{t}",t.classes[truth])} ${truth===cls?"✅":"❌"}`:"");
+  $("bars").innerHTML=["Normal","Secondary","High-Risk"].map(k=>{ const p=pr[M.classes.indexOf(k)]; return `<div class="bar"><div class="l"><span>${ICONS[k]} ${t.classes[k]}</span><b>${num(Math.round(p*100))}%</b></div><div class="t"><i style="width:${p*100}%;background:${COLORS[k]}"></i></div></div>`; }).join("");
+  // what-if: try other values for each field, keep the biggest movers of the current decision
+  const ci=best, base=pr[ci], tries=[];
+  for(const c of M.cols){ if(c==="total_bag_weight") continue; const opts= M.cats[c]? M.cats[c].filter(v=>v!==P[c]) : [NUM[c][0],Math.round((NUM[c][0]+NUM[c][1])/2),NUM[c][1]].filter(v=>Math.abs(v-P[c])>NUM[c][2]*2);
+    for(const v of opts){ const q=predict({...P,[c]:v}); const nb=M.classes[q.indexOf(Math.max(...q))]; tries.push({c,v,p:q[ci],d:q[ci]-base,nb}); } }
+  const top=tries.filter(x=>Math.abs(x.d)>0.08).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).filter((x,i,a)=>a.findIndex(y=>y.c===x.c)===i).slice(0,3);
+  $("why").innerHTML= top.length? top.map(x=>`<div>${t.whyLine.replace("{f}",t.f[x.c]).replace("{v}",M.cats[x.c]?(t.v[x.v]||x.v):num(x.v)).replace("{c}",t.classes[cls]).replace("{dir}",`<span class="${x.d>0?"up":"down"}">${x.d>0?t.upW:t.downW}</span>`).replace("{a}",num(Math.round(base*100))).replace("{b}",num(Math.round(x.p*100)))}${x.nb!==cls?` ${t.becomes.replace("{n}",t.classes[x.nb])}`:""}</div>`).join("") : `<div>${t.none}</div>`; }
+
+function loadEx(i){ const e=M.examples[i]; P={}; for(const c of M.cols) if(c!=="total_bag_weight") P[c]=e[c]; truth=e.truth; drawFields(); update(); }
+function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","warn","passT","whyT","howT"]) $(k).textContent=t[k]; $("langBtn").textContent=t.lang; $("foot").innerHTML=t.foot; $("howL").innerHTML=t.how.map(x=>`<li>${x}</li>`).join("");
+  if(!M) return; $("ex").innerHTML=`<span style="color:var(--muted);font-size:.85rem;align-self:center">${t.exT}</span>`+M.examples.map((e,i)=>`<button onclick="loadEx(${i})">${ICONS[e.truth]} ${t.f.age} ${num(e.age)} · ${t.v[e.flight_type]}</button>`).join("");
+  drawFields(); update(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+fetch("model.json").then(r=>r.json()).then(m=>{ M=m; const e=M.examples.find(x=>x.truth==="Secondary")||M.examples[0]; loadEx(M.examples.indexOf(e)); render(); });
+window.__air={predict, get M(){return M;}};
+</script>
+</body>
+</html>
