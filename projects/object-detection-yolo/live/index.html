@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YOLOv8 object detection · live in your browser | Naz Diyari</title>
+<style>
+  :root{--bg:#0b0f17;--card:#121826;--line:#243049;--ink:#eef2ff;--muted:#95a0bd;--a:#22d3a6;--b:#6c8cff;--r:#ff4d6d}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(1000px 500px at 0% -10%,#13324a,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h1{margin:0;font-size:1.5rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted)}
+  .stage{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+  .stage canvas{max-width:100%;max-height:100%}
+  .alarm{position:absolute;inset:0;border:6px solid var(--r);border-radius:16px;display:none;pointer-events:none;animation:blink .6s infinite}
+  .alarm b{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--r);color:#fff;border-radius:99px;padding:6px 14px;font-size:.95rem;white-space:nowrap}
+  @keyframes blink{50%{opacity:.35}}
+  .hud{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:4px 10px;font-size:.78rem}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .btn,.gh{font:inherit;font-size:.88rem}
+  .btn{border:none;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));color:#06121a}
+  .gh{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;padding:9px 12px;cursor:pointer;font-weight:700} .gh.on{background:var(--r);border-color:var(--r)}
+  label.gh{display:inline-block}
+  .f{margin-top:10px} .lbl{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-weight:700} .lbl b{color:var(--ink)} input[type=range]{width:100%;accent-color:var(--a)}
+  .list{display:flex;flex-direction:column;gap:6px} .it{display:flex;justify-content:space-between;align-items:center;background:#0e1422;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:.9rem} .it i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+  .empty{color:var(--muted);font-size:.9rem}
+  .load{color:var(--muted);font-size:.9rem;margin-top:8px}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="grid">
+    <div class="card">
+      <div class="stage"><canvas id="cv" width="640" height="480"></canvas><div class="alarm" id="alarm"><b id="alarmT"></b></div><div class="hud" id="hud"></div></div>
+      <div class="btns"><button class="btn" id="camBtn" onclick="toggleCam()"></button><label class="gh"><span id="upT"></span><input type="file" accept="image/*" hidden onchange="upload(this)"></label><button class="gh" id="sampleBtn" onclick="sample()"></button><button class="gh" id="phoneBtn" onclick="togglePhone()"></button></div>
+      <div class="f"><div class="lbl"><span id="confT"></span><b id="confV"></b></div><input type="range" min="0.1" max="0.9" step="0.05" value="0.25" oninput="CONF=+this.value;$('confV').textContent=num(Math.round(CONF*100))+'%';if(!stream) redraw()"></div>
+      <div class="load" id="load"></div>
+    </div>
+    <div class="card"><h2 id="foundT"></h2><div class="list" id="list"></div></div>
+  </div>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script>
+const NAMES=["person","bicycle","car","motorcycle","airplane","bus","train","truck","boat","traffic light","fire hydrant","stop sign","parking meter","bench","bird","cat","dog","horse","sheep","cow","elephant","bear","zebra","giraffe","backpack","umbrella","handbag","tie","suitcase","frisbee","skis","snowboard","sports ball","kite","baseball bat","baseball glove","skateboard","surfboard","tennis racket","bottle","wine glass","cup","fork","knife","spoon","bowl","banana","apple","sandwich","orange","broccoli","carrot","hot dog","pizza","donut","cake","chair","couch","potted plant","bed","dining table","toilet","tv","laptop","mouse","remote","keyboard","cell phone","microwave","oven","toaster","sink","refrigerator","book","clock","vase","scissors","teddy bear","hair drier","toothbrush"];
+const KU={person:"مرۆڤ",bicycle:"پاسکیل",car:"ئۆتۆمبێل",motorcycle:"ماتۆڕ",bus:"پاس",truck:"بارهەڵگر",cat:"پشیلە",dog:"سەگ",bird:"باڵندە",backpack:"جانتای پشت",handbag:"جانتای دەست",umbrella:"چەتر",bottle:"بوتڵ",cup:"کوپ",fork:"چەتاڵ",knife:"چەقۆ",spoon:"کەوچک",bowl:"قاپ",banana:"مۆز",apple:"سێو",orange:"پرتەقاڵ",pizza:"پیتزا",cake:"کێک",chair:"کورسی",couch:"قەنەفە","potted plant":"گوڵدان",bed:"جێگا","dining table":"مێز",tv:"تەلەفزیۆن",laptop:"لاپتۆپ",mouse:"ماوس",remote:"ڕیمۆت",keyboard:"کیبۆرد","cell phone":"مۆبایل",book:"کتێب",clock:"کاتژمێر",vase:"گوڵدان",scissors:"مقەست","teddy bear":"بووکەڵە",toothbrush:"فڵچەی ددان",refrigerator:"سەلاجە","traffic light":"گڵۆپی هاتوچۆ"};
+const T={
+ en:{lang:"کوردی",h1:"📷 Real-time object detection",sub:"The same YOLOv8-nano model from my project, running live in your browser with ONNX Runtime. It knows 80 kinds of objects, and nothing leaves your device.",
+  cam:"🎥 Start camera",stop:"⏹ Stop camera",up:"📤 Upload a photo",sample:"🚌 Try a sample photo",phone:"📱 Phone alarm",alarm:"📱 PHONE DETECTED!",conf:"Minimum confidence",found:"What it sees",none:"Nothing found yet. Try the sample photo or the camera.",loading:"Loading YOLOv8 (12 MB, first time only)…",ms:"{ms} ms per frame",camErr:"The camera isn't available here. Try uploading a photo instead.",
+  howT:"How it works",how:["The picture is letterboxed to 416×416 (gray borders keep the shape), scaled to 0–1 and fed to YOLOv8-nano, exported from Ultralytics to ONNX.","The network outputs 3,549 candidate boxes with a score for each of the 80 COCO classes.","Boxes under the confidence you choose are dropped, then non-maximum suppression removes overlapping duplicates (IoU 0.45), just like Ultralytics.","“Phone alarm” is the browser version of my phone_detector.py: it flashes red when a cell phone appears."],
+  foot:'Built by <a href="../../../">Naz Diyari</a> · YOLOv8 by Ultralytics (AGPL-3.0) · ONNX Runtime Web'},
+ ku:{lang:"English",h1:"📷 دۆزینەوەی شتەکان لە کاتی ڕاستەقینەدا",sub:"هەمان مۆدێلی YOLOv8-nanoی پڕۆژەکەم، ڕاستەوخۆ لە وێبگەڕەکەتدا بە ONNX Runtime کار دەکات. ٨٠ جۆر شت دەناسێت و هیچ شتێک لە ئامێرەکەت دەرناچێت.",
+  cam:"🎥 کامێرا دەست پێبکە",stop:"⏹ کامێرا ڕابگرە",up:"📤 وێنەیەک باربکە",sample:"🚌 وێنەیەکی نموونە تاقی بکەرەوە",phone:"📱 ئاگاداری مۆبایل",alarm:"📱 مۆبایل دۆزرایەوە!",conf:"کەمترین دڵنیایی",found:"ئەوەی دەیبینێت",none:"هێشتا هیچ نەدۆزراوەتەوە. وێنە نموونەکە یان کامێرا تاقی بکەرەوە.",loading:"بارکردنی YOLOv8 (١٢ MB، تەنها یەکەم جار)…",ms:"{ms} میلیچرکە بۆ هەر وێنەیەک",camErr:"کامێرا لێرە بەردەست نییە. لە جیاتی ئەوە وێنەیەک باربکە.",
+  howT:"چۆن کار دەکات",how:["وێنەکە دەکرێتە ٤١٦×٤١٦ (لێوارە خۆڵەمێشییەکان شێوەکە دەپارێزن)، دەگۆڕدرێت بۆ ٠–١ و دەدرێتە YOLOv8-nano، کە لە Ultralyticsەوە بۆ ONNX گوازراوەتەوە.","تۆڕەکە ٣٬٥٤٩ چوارگۆشەی پێشنیارکراو دەدات لەگەڵ نمرەیەک بۆ هەر یەکێک لە ٨٠ پۆلی COCO.","چوارگۆشەکانی خوار ئەو دڵنیاییەی هەڵیدەبژێریت لادەبرێن، پاشان non-maximum suppression دووبارەکان لادەبات (IoU 0.45)، هەروەک Ultralytics.","«ئاگاداری مۆبایل» وەشانی وێبگەڕی phone_detector.pyی منە: کاتێک مۆبایلێک دەردەکەوێت سوور دەدرەوشێتەوە."],
+  foot:'دروستکراو لەلایەن <a href="../../../">ناز دیاری</a> · YOLOv8 لەلایەن Ultralytics (AGPL-3.0) · ONNX Runtime Web'}
+};
+const S=416; let lang="en", sess=null, stream=null, video=null, CONF=0.25, phone=false, last=null, src=null, busy=false;
+const $=id=>document.getElementById(id), L=()=>T[lang]; const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]):String(s);
+const nm=n=>lang==="ku"&&KU[n]?KU[n]:n; const color=c=>`hsl(${(c*47)%360} 85% 60%)`;
+const cv=$("cv"), cx=cv.getContext("2d"), lb=document.createElement("canvas"); lb.width=lb.height=S; const lx=lb.getContext("2d",{willReadFrequently:true});
+async function getModel(){ if(sess) return sess; $("load").textContent=L().loading;
+  ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+  let buf=null; try{ const c=await caches.open("yolo-v1"); let r=await c.match("yolov8n.onnx"); if(!r){ r=await fetch("yolov8n.onnx"); await c.put("yolov8n.onnx",r.clone()); } buf=await r.arrayBuffer(); }catch(e){ buf=await (await fetch("yolov8n.onnx")).arrayBuffer(); }
+  sess=await ort.InferenceSession.create(buf,{executionProviders:["wasm"],graphOptimizationLevel:"all"}); $("load").textContent=""; return sess; }
+// ---- letterbox like Ultralytics: keep aspect, pad with gray 114
+function prep(el,w,h){ const r=Math.min(S/w,S/h), nw=Math.round(w*r), nh=Math.round(h*r), px=(S-nw)/2, py=(S-nh)/2;
+  lx.fillStyle="rgb(114,114,114)"; lx.fillRect(0,0,S,S); lx.drawImage(el,0,0,w,h,px,py,nw,nh);
+  const d=lx.getImageData(0,0,S,S).data, a=new Float32Array(3*S*S), A=S*S; for(let i=0;i<A;i++){ a[i]=d[i*4]/255; a[A+i]=d[i*4+1]/255; a[2*A+i]=d[i*4+2]/255; }
+  return {t:new ort.Tensor("float32",a,[1,3,S,S]),r,px,py}; }
+function iou(a,b){ const x1=Math.max(a[0],b[0]),y1=Math.max(a[1],b[1]),x2=Math.min(a[2],b[2]),y2=Math.min(a[3],b[3]); const i=Math.max(0,x2-x1)*Math.max(0,y2-y1); return i/((a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-i); }
+async function detect(el,w,h){ const s=await getModel(), p=prep(el,w,h), t0=performance.now(); const out=await s.run({[s.inputNames[0]]:p.t}); const o=out[s.outputNames[0]], D=o.data, N=o.dims[2];
+  const cand=[]; for(let j=0;j<N;j++){ let best=0,bc=-1; for(let c=0;c<80;c++){ const v=D[(4+c)*N+j]; if(v>best){ best=v; bc=c; } } if(best<0.1) continue;
+    const cxv=D[j],cyv=D[N+j],bw=D[2*N+j],bh=D[3*N+j]; cand.push({c:bc,s:best,b:[(cxv-bw/2-p.px)/p.r,(cyv-bh/2-p.py)/p.r,(cxv+bw/2-p.px)/p.r,(cyv+bh/2-p.py)/p.r]}); }
+  cand.sort((a,b)=>b.s-a.s); const keep=[]; for(const d of cand){ if(keep.length>=100) break; if(keep.every(k=>k.c!==d.c||iou(k.b,d.b)<=0.45)) keep.push(d); }
+  keep.forEach(k=>{ k.b=[Math.max(0,k.b[0]),Math.max(0,k.b[1]),Math.min(w,k.b[2]),Math.min(h,k.b[3])]; });
+  return {dets:keep,ms:Math.round(performance.now()-t0)}; }
+function draw(el,w,h,res){ cv.width=w; cv.height=h; cx.drawImage(el,0,0,w,h); const dets=res.dets.filter(d=>d.s>=CONF), lw=Math.max(2,w/250);
+  cx.font=`bold ${Math.max(14,w/34)}px Segoe UI, sans-serif`; cx.textBaseline="top";
+  for(const d of dets){ const [x1,y1,x2,y2]=d.b, col=color(d.c); cx.strokeStyle=col; cx.lineWidth=lw; cx.strokeRect(x1,y1,x2-x1,y2-y1);
+    const label=`${nm(NAMES[d.c])} ${Math.round(d.s*100)}%`, tw=cx.measureText(label).width+10, th=Math.max(20,w/26); cx.fillStyle=col; cx.fillRect(x1,Math.max(0,y1-th),tw,th); cx.fillStyle="#08121a"; cx.fillText(label,x1+5,Math.max(0,y1-th)+3); }
+  const counts={}; dets.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
+  $("list").innerHTML=Object.keys(counts).length? Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="it"><span><i style="background:${color(+c)}"></i>${nm(NAMES[c])}</span><b>× ${num(n)}</b></div>`).join("") : `<div class="empty">${L().none}</div>`;
+  const ph=phone&&dets.some(d=>NAMES[d.c]==="cell phone"); $("alarm").style.display=ph?"block":"none";
+  $("hud").textContent=L().ms.replace("{ms}",num(res.ms)); }
+function redraw(){ if(last&&src) draw(src.el,src.w,src.h,last); }
+async function runImage(img){ stopCam(); src={el:img,w:img.naturalWidth,h:img.naturalHeight}; last=await detect(img,src.w,src.h); redraw(); }
+async function sample(){ const img=new Image(); img.src="bus.jpg"; await img.decode(); runImage(img); }
+function upload(inp){ const f=inp.files&&inp.files[0]; if(!f) return; const img=new Image(); img.src=URL.createObjectURL(f); img.decode().then(()=>runImage(img)); }
+async function toggleCam(){ if(stream){ stopCam(); return; }
+  try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:{ideal:640},height:{ideal:480}},audio:false}); }catch(e){ $("load").textContent=L().camErr; return; }
+  video=document.createElement("video"); video.srcObject=stream; video.muted=true; video.playsInline=true; await video.play(); labels(); await getModel(); loop(); }
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; labels(); } }
+async function loop(){ if(!stream) return; if(!busy&&video.videoWidth){ busy=true; const w=video.videoWidth,h=video.videoHeight; const res=await detect(video,w,h); src={el:video,w,h}; last=res; if(stream) draw(video,w,h,res); busy=false; } requestAnimationFrame(loop); }
+function togglePhone(){ phone=!phone; labels(); redraw(); }
+function labels(){ const t=L(); $("camBtn").textContent=stream?t.stop:t.cam; $("upT").textContent=t.up; $("sampleBtn").textContent=t.sample; $("phoneBtn").textContent=t.phone; $("phoneBtn").classList.toggle("on",phone); $("alarmT").textContent=t.alarm; }
+function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","howT"]) $(k).textContent=t[k]; $("foundT").textContent=t.found; $("langBtn").textContent=t.lang; $("foot").innerHTML=t.foot; $("howL").innerHTML=t.how.map(x=>`<li>${x}</li>`).join("");
+  $("confT").textContent=t.conf; $("confV").textContent=num(Math.round(CONF*100))+"%"; labels(); if(last) redraw(); else $("list").innerHTML=`<div class="empty">${t.none}</div>`; }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render(); sample();
+window.__yolo={detect,get last(){return last;}};
+</script>
+</body>
+</html>
