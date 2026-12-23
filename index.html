@@ -39,7 +39,8 @@
   .feat{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
   .fc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
   .fc .vid{position:relative;aspect-ratio:9/12;background:#1f1a1d;cursor:pointer}
-  .fc video{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .fc video,.fc .vid img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  a.vid{display:block}
   .fc .play{position:absolute;inset:auto 10px 10px auto;background:rgba(255,255,255,.92);color:#222;border-radius:99px;padding:6px 12px;font-weight:800;font-size:.82rem;pointer-events:none}
   .fc .vid.on .play{display:none}
   .fc .b{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
@@ -47,6 +48,9 @@
   .fc p{margin:0 0 10px;color:var(--muted);font-size:.88rem;flex:1}
   .fc a{font-weight:800;text-decoration:none;color:var(--pink)}
   .badge-new{display:inline-block;background:var(--pink);color:#fff;border-radius:99px;font-size:.7rem;padding:2px 8px;margin-inline-start:6px;vertical-align:2px}
+  .hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .hub a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-decoration:none;color:inherit;transition:transform .15s}
+  .hub a:hover{transform:translateY(-2px);border-color:var(--pink)} .hub span{font-size:1.7rem} .hub b{font-size:.98rem} .hub small{color:var(--muted);font-size:.8rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
   .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(224,67,140,.14)}
@@ -72,7 +76,7 @@
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Naz Diyari</b><div class="links"><a href="#about">About</a><a href="#featured">Featured</a><a href="#live">Live AI</a><a href="#projects">Projects</a><a href="#voice">Voice AI</a><a href="#hire">Hire me</a><a href="#contact">Contact</a></div></div></nav>
 
 <header><div class="wrap">
   <span class="hello">👋 Hi, I'm Naz</span>
@@ -92,9 +96,28 @@
 
 <section id="featured"><div class="wrap">
   <h2>Ready-to-use tools for businesses <span class="badge-new">NEW</span></h2>
-  <p class="sub">Five apps I built for local shops, cafés and restaurants. They all work in Kurdish and English. Tap a video to watch, or try the live demo.</p>
+  <p class="sub">Seven apps I built for local shops, salons, cafés and restaurants. They all work in Kurdish and English. Tap a video to watch, or try the live demo.</p>
   <div class="feat" id="feat"></div>
   <p style="margin-top:18px"><a class="btn main" href="#hire">Want one for your business? 💼</a></p>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <h2>🧪 Try my AI models live</h2>
+  <p class="sub">My trained models, running right in your browser. No install, nothing leaves your device.</p>
+  <div class="hub">
+    <a href="projects/mnist-digit-recognizer/live/"><span>✍️</span><b>Draw a digit</b><small>Neural network · watch the neurons</small></a>
+    <a href="projects/brain-tumor-cnn/live/"><span>🧠</span><b>Brain MRI classifier</b><small>CNN · heatmap of where it looked</small></a>
+    <a href="projects/object-detection-yolo/live/"><span>📷</span><b>Object detection</b><small>YOLOv8 · camera or photo</small></a>
+    <a href="projects/reng/"><span>🪞</span><b>AI color mirror</b><small>Body parsing + face mesh</small></a>
+    <a href="projects/seismicguard/live/"><span>🏚️</span><b>Earthquake safety</b><small>KNN index + Random Forest</small></a>
+    <a href="projects/airport-security-ann/live/"><span>✈️</span><b>Airport security</b><small>Neural network · what-if explanations</small></a>
+    <a href="projects/perfume-recommender/live/"><span>🌸</span><b>Perfume finder</b><small>5 models together</small></a>
+    <a href="projects/laptop-recommender/live/"><span>💻</span><b>Laptop finder</b><small>300-tree Random Forest</small></a>
+    <a href="projects/birsima/"><span>🍽️</span><b>Food finder</b><small>In-browser language model</small></a>
+    <a href="projects/demo-cafe-menu/"><span>☕</span><b>Café chatbot</b><small>Understands what you mean</small></a>
+    <a href="projects/naz-gull-ai-host/"><span>🎙️</span><b>Naz Gull</b><small>Animated AI virtual host</small></a>
+    <a href="projects/sorani-tts-listening-test/"><span>🗣️</span><b>Kurdish voice test</b><small>Sorani text-to-speech listening study</small></a>
+  </div>
 </div></section>
 
 <section id="about"><div class="wrap about">
@@ -192,15 +215,20 @@
     {slug:"mez", vid:"mez", t:"Mez 🪑", f:"Restaurants & lounges", d:"Guests pick their exact table on real floor plans: sofa or chairs, inside or outside, with a view. Comes with a restaurant dashboard."},
     {slug:"birsima", vid:"birsima", t:"Birsima 🍽️", f:"Food apps & delivery", d:"Describe what you're craving and an AI language model understands what you mean, then finds dishes across 40 places."},
     {slug:"demo-cafe-menu", vid:"ask-gul", t:"Ask Gul ☕", f:"Cafés & bakeries", d:"A café menu website with an AI chatbot that understands what you mean, recommends drinks and sends the order on WhatsApp."},
-    {slug:"wishe", vid:"wishe", t:"Wishe ✍️", f:"Any shop on Instagram", d:"Three ready-to-post captions with hashtags in seconds, including Newroz, Eid and Ramadan posts."}
+    {slug:"wishe", vid:"wishe", t:"Wishe ✍️", f:"Any shop on Instagram", d:"Three ready-to-post captions with hashtags in seconds, including Newroz, Eid and Ramadan posts."},
+    {slug:"nobe", vid:null, t:"Nobe 📅", f:"Salons & clinics", d:"Customers write what they want and when, and it books the best free time with the right staff. Comes with a salon dashboard."},
+    {slug:"jil", vid:null, t:"Jil 🛍️", f:"Clothing stores", d:"Describe the outfit you need. It finds it, checks your size, builds the look and sends you to the AI mirror."},
   ];
   document.getElementById("feat").innerHTML = FEATURED.map(p => `<div class="fc">
-      <div class="vid" onclick="playVid(this)"><video src="pitch/${p.vid}.mp4" poster="pitch/${p.vid}.jpg" preload="none" playsinline muted loop></video><span class="play">▶ Watch</span></div>
+      ${p.vid? `<div class="vid" onclick="playVid(this)"><video src="pitch/${p.vid}.mp4" poster="pitch/${p.vid}.jpg" preload="none" playsinline muted loop></video><span class="play">▶ Watch</span></div>`
+             : `<a class="vid" href="projects/${p.slug}/"><img src="pitch/${p.slug}.jpg" alt="" loading="lazy"><span class="play">▶ Try it</span></a>`}
       <div class="b"><h3>${p.t}</h3><div class="for">${p.f}</div><p>${p.d}</p><a href="projects/${p.slug}/">Try the live demo →</a></div></div>`).join("");
   function playVid(box){ const v=box.querySelector("video"); if(v.paused){ v.play(); box.classList.add("on"); } else { v.pause(); box.classList.remove("on"); } }
   const featuredSlugs = new Set(FEATURED.map(p=>p.slug));
 
   const projects = [
+    {slug:"nobe", title:"Nobe: Smart Booking for Salons & Clinics", metric:"Kurdish + English · real scheduling · owner dashboard", desc:"Customers write “nails and lashes on Thursday after 4” and Nobe finds the best free times, booking services back to back with the right staff. Comes with a salon dashboard and WhatsApp reminders.", tags:["NLP","Scheduling","Kurdish","Business tool"], demo:"projects/nobe/"},
+    {slug:"jil", title:"Jil: AI Shopping Assistant for Clothing Stores", metric:"91 items · size check · works with the Reng mirror", desc:"Customers describe what they need, like “a black dress for a wedding under 100k”, and Jil finds it, checks their size, builds the whole look and lets them try the color in the Reng AI mirror.", tags:["Semantic search","Transformers.js","Kurdish NLP","E-commerce"], demo:"projects/jil/"},
     {slug:"reng", title:"Reng: AI Color Mirror", emoji:"🪞", metric:"2 on-device deep-learning models · 12 color seasons", desc:"A magic mirror for clothing stores: MediaPipe segmentation recolors your clothes live, a 478-point face mesh reads your skin, hair and eye color with white balance from the sclera, and Lab color science finds your color season and palette. Kurdish + English.", tags:["Deep learning","Computer vision","MediaPipe","Color science"], demo:"projects/reng/"},
     {slug:"mez", title:"Mez: Pick Your Exact Table", emoji:"🪑", metric:"Live floor plans · restaurant dashboard · Kurdish + English", desc:"Restaurant reservations where guests see each floor\u2019s seating chart, choose inside or outside, sofa or chairs, see the view from each table, and book that exact table on WhatsApp. The restaurant gets a dashboard for bookings, walk-ins and real table photos.", tags:["Reservations","Interactive floor plan","Kurdish","Web app"], demo:"projects/mez/"},
     {slug:"wishe", title:"Wishe: Kurdish + English Caption Maker", emoji:"✍️", metric:"3 captions in seconds · Newroz, Eid & Ramadan ready", desc:"Instagram captions and hashtags for local shops in Kurdish, English or both. Pick the business, tone, occasion and call to action, add a photo, and see a live post preview.", tags:["Content tool","Kurdish","Social media","Web app"], demo:"projects/wishe/"},
@@ -210,14 +238,14 @@
     {slug:"sorani-tts-listening-test", title:"Sorani Kurdish TTS Listening Test", emoji:"🎧", metric:"Gemini 4.0 vs Vekol 2.8 naturalness · 30 blind clips", desc:"A blind listening test I built to compare AI voices speaking Sorani Kurdish: an offline Piper model vs Gemini TTS, on numbers, names, English words and more.", tags:["Voice AI","Kurdish","Evaluation","Piper"], demo:"projects/sorani-tts-listening-test/"},
     {slug:"brain-tumor-cnn", title:"Brain Tumor MRI Classifier", img:"projects/brain-tumor-cnn/training_curves.png", metric:"94.75% accuracy · 100% recall (no tumor)", desc:"A CNN that classifies brain MRI scans as meningioma or no tumor. Try it live: it runs in your browser with TensorFlow.js and shows a heatmap of where it looked.", tags:["CNN","Keras","TensorFlow.js","Explainable AI"], demo:"projects/brain-tumor-cnn/live/"},
     {slug:"gender-voice-classifier", title:"Gender Recognition from Voice", emoji:"🎙️", metric:"99.88% cross-validated accuracy", desc:"34 acoustic features from librosa + an SVM & Random Forest soft-voting ensemble, with a drag-and-drop web app.", tags:["Audio","librosa","SVM","Random Forest"]},
-    {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"projects/airport-security-ann/model_comparison.png", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests a passenger screening level, with explanations, history and PDF reports.", tags:["ANN","Keras","Flask","SQLite"]},
-    {slug:"seismicguard", title:"SeismicGuard", img:"projects/seismicguard/fold_metrics_and_confusion_matrix.png", metric:"≈84% out-of-fold accuracy", desc:"Two-stage hybrid pipeline (custom KNN seismic index + Random Forest) that rates building safety after an earthquake.", tags:["Hybrid ML","Random Forest","Streamlit"]},
-    {slug:"perfume-recommender", title:"Hybrid Perfume Recommender", emoji:"🌸", metric:"5 models working together", desc:"K-Means + KNN + Random Forest + XGBoost + Decision Tree recommend a perfume from a scent quiz.", tags:["XGBoost","KNN","K-Means","Flask"]},
+    {slug:"airport-security-ann", title:"AI Airport Security Assistant", img:"projects/airport-security-ann/model_comparison.png", metric:"84.7% accuracy · 3 risk levels", desc:"A neural network that suggests the security inspection level for a passenger. Try it live: change a passenger and watch the decision update, with an explanation of what would change it.", tags:["ANN","Keras","Flask","SQLite"], demo:"projects/airport-security-ann/live/"},
+    {slug:"seismicguard", title:"SeismicGuard", img:"projects/seismicguard/fold_metrics_and_confusion_matrix.png", metric:"≈84% out-of-fold accuracy", desc:"Two-stage hybrid pipeline (custom KNN seismic index + Random Forest) that rates building safety after an earthquake.", tags:["Hybrid ML","Random Forest","Streamlit"], demo:"projects/seismicguard/live/"},
+    {slug:"perfume-recommender", title:"Hybrid Perfume Recommender", emoji:"🌸", metric:"5 models working together", desc:"A scent quiz where five ML models (KNN, Random Forest, XGBoost, Decision Tree, K-Means) work together to pick your perfume. Try it live, with a radar chart of your taste.", tags:["XGBoost","KNN","K-Means","Flask"], demo:"projects/perfume-recommender/live/"},
     {slug:"mnist-digit-recognizer", title:"Handwritten Digit Recognizer", emoji:"✍️", metric:"Live in the browser · web + desktop apps", desc:"Draw a digit and my neural network guesses it. Try it live: you can watch all 128 hidden neurons light up as you draw.", tags:["Deep learning","Keras","tkinter"], demo:"projects/mnist-digit-recognizer/live/"},
-    {slug:"object-detection-yolo", title:"Real-Time Object Detection", emoji:"📱", metric:"80 object classes, live webcam", desc:"A phone detector with on-screen alerts and a COCO object detector for images or live camera.", tags:["YOLOv8","OpenCV","Computer vision"]},
+    {slug:"object-detection-yolo", title:"Real-Time Object Detection", emoji:"📱", metric:"80 object classes, live webcam", desc:"YOLOv8 object detection with a phone alarm. Try it live in your browser: camera, photo upload or a sample photo, 80 kinds of objects.", tags:["YOLOv8","OpenCV","Computer vision"], demo:"projects/object-detection-yolo/live/"},
     {slug:"mental-health-screening", title:"Wellbeing Screening Chatbot", emoji:"💬", metric:"99% test accuracy (synthetic data)", desc:"A chat-style app using PHQ-9 / GAD-7 questions and an SVM + KNN + Decision Tree ensemble. Educational demo.", tags:["Ensemble","Flask","Chatbot"]},
     {slug:"movie-recommender-chatbot", title:"Movie Recommender Chatbot", emoji:"🎬", metric:"TMDB dataset", desc:"A deep-learning genre model behind a friendly desktop chatbot that recommends movies.", tags:["Deep learning","NLP","tkinter"]},
-    {slug:"laptop-recommender", title:"Laptop Recommender Chatbot", emoji:"💻", metric:"5 laptop categories", desc:"A chatbot that asks 12 questions and matches you to the right kind of laptop with a Random Forest.", tags:["Random Forest","Chatbot"]},
+    {slug:"laptop-recommender", title:"Laptop Recommender Chatbot", emoji:"💻", metric:"5 laptop categories", desc:"A 300-tree Random Forest that judges what each laptop is best for (97.7% on unseen laptops). Try it live: find a laptop for your use and budget, or build one and see the AI's vote.", tags:["Random Forest","Chatbot"], demo:"projects/laptop-recommender/live/"},
     {slug:"used-car-price-svr", title:"AutoSense — Used Car Prices", emoji:"🚗", metric:"Support Vector Regression", desc:"A chat app that estimates a used car's price from age, mileage, engine, brand and fuel.", tags:["SVR","Regression","tkinter"]},
     {slug:"market-basket-knn", title:"Market Basket Classifier", emoji:"🛒", metric:"KNN with K-search", desc:"Classifies shoppers as light, medium or heavy buyers from 51 grocery products.", tags:["KNN","Data analysis"]}
   ];
