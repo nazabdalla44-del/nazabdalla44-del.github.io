@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laptop Finder · Random Forest live | Naz Diyari</title>
+<style>
+  :root{--bg:#f4f6fb;--card:#fff;--line:#e2e7f2;--ink:#1c2436;--muted:#6f7a92;--a:#4f6bff;--b:#9b5cff;--ok:#20b486}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:radial-gradient(900px 500px at 100% -10%,#dfe5ff,transparent),var(--bg);color:var(--ink);line-height:1.45}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+  header{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  h1{margin:0;font-size:1.5rem} header p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+  .lang{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700}
+  .tabs{display:flex;gap:8px;margin:16px 0 12px} .tab{border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;cursor:pointer;font-weight:800;color:var(--ink)} .tab.on{background:var(--a);color:#fff;border-color:var(--a)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(79,107,255,.06)}
+  .card h2{margin:0 0 10px;font-size:1rem;color:var(--muted)}
+  .uses{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .use{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 6px;cursor:pointer;text-align:center;font-weight:800;font-size:.85rem;color:var(--ink)} .use span{display:block;font-size:1.6rem} .use.on{border-color:var(--a);background:#eef1ff}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .lbl{font-size:.76rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;display:flex;justify-content:space-between} .lbl b{color:var(--ink);text-transform:none;letter-spacing:0;font-size:.9rem}
+  input[type=range]{width:100%;accent-color:var(--a)} select{width:100%;padding:9px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;margin-top:4px}
+  .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+  .lap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .lap svg{width:100%;height:auto;border-radius:12px}
+  .lap h3{margin:0;font-size:1rem} .lap .sp{color:var(--muted);font-size:.8rem}
+  .lap .pr{display:flex;justify-content:space-between;align-items:center;margin-top:auto} .lap .pr b{font-size:1.1rem}
+  .badge{background:#eef1ff;color:var(--a);border-radius:99px;padding:3px 9px;font-size:.76rem;font-weight:800}
+  .found{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .f{margin-bottom:10px}
+  .bar{margin:9px 0} .bar .l{display:flex;justify-content:space-between;font-size:.9rem} .bar .t{height:11px;border-radius:99px;background:#eceffa;overflow:hidden;margin-top:4px} .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .25s}
+  .big{font-size:1.3rem;font-weight:900;margin:4px 0 10px}
+  .how ol{margin:6px 0 0;padding-inline-start:20px;color:var(--muted);font-size:.9rem} .how li{margin:4px 0}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px} footer a{color:var(--a);font-weight:700}
+  @media(max-width:820px){.uses{grid-template-columns:repeat(3,1fr)}.row{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1 id="h1"></h1><p id="sub"></p></div><button class="lang" id="langBtn" onclick="toggleLang()"></button></header>
+  <div class="tabs" id="tabs"></div>
+  <section id="view"></section>
+  <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+const UI={"Gaming":"🎮","Creative Professional":"🎨","Business / General":"💼","Ultra-Portable / Student":"🎒","Budget / Basic":"💸"};
+const T={
+ en:{lang:"کوردی",h1:"💻 Laptop Finder AI",sub:"My Random Forest (300 trees, 97.7% accurate on laptops it never saw) judges what each laptop is best for. It runs in your browser.",
+  tabs:["🔎 Find my laptop","🛠️ Build a laptop"],useT:"What will you use it for?",u:{"Gaming":"Gaming","Creative Professional":"Creative work","Business / General":"Business","Ultra-Portable / Student":"Student / travel","Budget / Basic":"Basic use"},
+  budget:"Budget",maxW:"Max weight",os:"Operating system",any:"Any",found:"The AI checked all {n} laptops in the shop and picked the ones it's most sure about for {u} under {b}.",none:"No laptop fits all of that. Try a bigger budget or weight.",
+  sure:"{p}% sure: {u}",ram:"RAM",ssd:"storage",bat:"battery",h:"h",
+  buildT:"Build your laptop",saysT:"The AI says it's best for",f:{Brand:"Brand",Processor_Brand:"CPU brand",Processor_Model:"CPU",RAM_GB:"RAM (GB)",Storage_GB:"Storage (GB)",GPU:"Graphics",Screen_Size_Inches:"Screen (inch)",Resolution:"Resolution",Weight_kg:"Weight (kg)",Battery_Life_Hours:"Battery (hours)",OS:"OS",Price_USD:"Price (USD)"},
+  howT:"How it works",how:["Each laptop's specs (brand, CPU, RAM, storage, GPU, screen, weight, battery, OS, price) are one-hot encoded the same way as in my scikit-learn pipeline.","300 decision trees each vote on the best use, and the Random Forest averages their votes into the percentages you see.","“Find my laptop” runs the forest on all 1,500 laptops in the dataset and ranks them by how sure it is about the use you picked.","All 64,290 tree nodes are packed into a 1 MB file, and the browser gives the same answers as Python."],
+  foot:'Built and trained by <a href="../../../">Naz Diyari</a> · scikit-learn → JavaScript'},
+ ku:{lang:"English",h1:"💻 AIی دۆزینەوەی لاپتۆپ",sub:"Random Forestەکەم (٣٠٠ دار، ٩٧٫٧% ڕاست لەسەر ئەو لاپتۆپانەی نەیبینیون) بڕیار دەدات هەر لاپتۆپێک بۆ چی باشترە. لە وێبگەڕەکەتدا کار دەکات.",
+  tabs:["🔎 لاپتۆپەکەم بدۆزەرەوە","🛠️ لاپتۆپێک دروست بکە"],useT:"بۆ چی بەکاری دەهێنیت؟",u:{"Gaming":"یاری","Creative Professional":"کاری داهێنەرانە","Business / General":"کار","Ultra-Portable / Student":"قوتابی / گەشت","Budget / Basic":"بەکارهێنانی سادە"},
+  budget:"بودجە",maxW:"زۆرترین کێش",os:"سیستەمی کارپێکردن",any:"هەر کامێک",found:"AIەکە هەموو {n} لاپتۆپەکەی دوکانەکەی پشکنی و ئەوانەی هەڵبژارد کە زیاتر دڵنیایە بۆ {u} لە خوار {b}.",none:"هیچ لاپتۆپێک لەگەڵ هەموو ئەوانە ناگونجێت. بودجە یان کێشی زیاتر تاقی بکەرەوە.",
+  sure:"{p}% دڵنیا: {u}",ram:"RAM",ssd:"بیرگە",bat:"باتری",h:"کاتژمێر",
+  buildT:"لاپتۆپەکەت دروست بکە",saysT:"AIەکە دەڵێت باشترە بۆ",f:{Brand:"براند",Processor_Brand:"براندی CPU",Processor_Model:"CPU",RAM_GB:"RAM (GB)",Storage_GB:"بیرگە (GB)",GPU:"کارتی شاشە",Screen_Size_Inches:"شاشە (ئینچ)",Resolution:"ڕوونی",Weight_kg:"کێش (کگم)",Battery_Life_Hours:"باتری (کاتژمێر)",OS:"سیستەم",Price_USD:"نرخ (دۆلار)"},
+  howT:"چۆن کار دەکات",how:["تایبەتمەندییەکانی هەر لاپتۆپێک (براند، CPU، RAM، بیرگە، GPU، شاشە، کێش، باتری، سیستەم، نرخ) بە هەمان شێوەی pipelineی scikit-learnەکەم one-hot دەکرێن.","٣٠٠ داری بڕیار هەریەکە دەنگ بۆ باشترین بەکارهێنان دەدەن و Random Forest تێکڕای دەنگەکان دەکاتە ئەو ڕێژانەی دەیبینیت.","«لاپتۆپەکەم بدۆزەرەوە» دارستانەکە لەسەر هەموو ١٬٥٠٠ لاپتۆپی داتاکە کار پێدەکات و بەپێی دڵنیاییەکەی بۆ بەکارهێنانی هەڵبژێردراو ڕیزیان دەکات.","هەموو ٦٤٬٢٩٠ گرێی دارەکان لە فایلێکی ١ MBدا پاکێج کراون، و وێبگەڕەکە هەمان وەڵامی پایثۆن دەداتەوە."],
+  foot:'دروستکراو و ڕاهێنراو لەلایەن <a href="../../../">ناز دیاری</a> · scikit-learn ← JavaScript'}
+};
+let lang="en", tab=0, M=null, F=null, allP=null;
+const S={use:"Gaming",budget:1800,maxW:3.5,os:"any"};
+let B=null; // the laptop being built
+const $=id=>document.getElementById(id), L=()=>T[lang]; const num=s=>lang==="ku"?String(s).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(".","٫"):String(s);
+const money=v=>"$"+num(Math.round(v).toLocaleString("en-US"));
+// ---- the Random Forest, read from forest.bin
+async function load(){ const [meta,buf]=await Promise.all([fetch("meta.json").then(r=>r.json()),fetch("forest.bin").then(r=>r.arrayBuffer())]); M=meta; const N=M.N; let o=0;
+  const take=(Ctor,n)=>{ const a=new Ctor(buf.slice(o,o+n*Ctor.BYTES_PER_ELEMENT)); o+=n*Ctor.BYTES_PER_ELEMENT; return a; };
+  F={feat:take(Int16Array,N),thr:take(Float32Array,N),left:take(Int32Array,N),right:take(Int32Array,N)}; F.leaf=new Uint8Array(buf.slice(o)); }
+function encode(lap){ // lap: {col:value}
+  return M.names.map(n=>{ const [kind,rest]=n.split("__"); if(kind==="remainder") return +lap[rest]; const col=Object.keys(M.cats).find(c=>rest.startsWith(c+"_")&&M.cats[c].includes(rest.slice(c.length+1))); return String(lap[col])===rest.slice(col.length+1)?1:0; }); }
+function proba(x){ const K=M.classes.length, p=new Float64Array(K);
+  for(const r of M.roots){ let n=r; while(F.feat[n]!==-1) n= Math.fround(x[F.feat[n]])<=F.thr[n]? F.left[n] : F.right[n]; const li=F.left[n]*K; let s=0; for(let k=0;k<K;k++) s+=F.leaf[li+k]; for(let k=0;k<K;k++) p[k]+=F.leaf[li+k]/s; }
+  return Array.from(p,v=>v/M.roots.length); }
+const asObj=row=>Object.fromEntries(M.cols.map((c,i)=>[c,row[i]]));
+function lapSVG(brand,gpu){ const hue={Apple:"#c9ccd6",Dell:"#2d6fd6",HP:"#3a8be8",Lenovo:"#2b2f38",ASUS:"#5b4bd8",Acer:"#2bb673",MSI:"#d63a3a",Razer:"#22c55e",Microsoft:"#6b7280"}[brand]||"#4f6bff";
+  const g=/RTX|RX/.test(gpu); return `<svg viewBox="0 0 230 120"><defs><linearGradient id="s${brand}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hue}" stop-opacity=".9"/><stop offset="1" stop-color="#11162a"/></linearGradient></defs><rect width="230" height="120" fill="#f3f5fb"/><rect x="45" y="12" width="140" height="84" rx="8" fill="#1b2133"/><rect x="51" y="18" width="128" height="72" rx="4" fill="url(#s${brand})"/>${g?`<path d="M60 80l20-22 14 12 22-26 18 16 18-18 16 38z" fill="#fff" opacity=".18"/>`:`<rect x="62" y="30" width="60" height="8" rx="3" fill="#fff" opacity=".35"/><rect x="62" y="44" width="90" height="6" rx="3" fill="#fff" opacity=".2"/>`}<path d="M30 98h170l-10 12H40z" fill="#c7ccd9"/><rect x="100" y="98" width="30" height="4" rx="2" fill="#a9afbf"/></svg>`; }
+
+function viewFind(){ const t=L();
+  const rows=M.laptops.map((r,i)=>({i,o:asObj(r),p:allP[i]})); const ui=M.classes.indexOf(S.use);
+  const fit=rows.filter(x=>x.o.Price_USD<=S.budget&&x.o.Weight_kg<=S.maxW&&(S.os==="any"||x.o.OS===S.os)).sort((a,b)=>b.p[ui]-a.p[ui]||a.o.Price_USD-b.o.Price_USD).slice(0,6);
+  const oss=[...new Set(M.laptops.map(r=>asObj(r).OS))];
+  return `<div class="card"><h2>${t.useT}</h2><div class="uses">${M.classes.map(c=>`<button class="use ${c===S.use?"on":""}" onclick="S.use='${c}';draw()"><span>${UI[c]}</span>${t.u[c]}</button>`).join("")}</div>
+   <div class="row"><div><div class="lbl">${t.budget}<b>${money(S.budget)}</b></div><input type="range" min="300" max="4000" step="50" value="${S.budget}" oninput="S.budget=+this.value;draw()"></div>
+   <div><div class="lbl">${t.maxW}<b>${num(S.maxW)} kg</b></div><input type="range" min="1" max="4" step="0.1" value="${S.maxW}" oninput="S.maxW=+this.value;draw()"></div>
+   <div><div class="lbl">${t.os}</div><select onchange="S.os=this.value;draw()"><option value="any">${t.any}</option>${oss.map(o=>`<option ${o===S.os?"selected":""}>${o}</option>`).join("")}</select></div></div>
+   <div class="found">${fit.length?t.found.replace("{n}",num(M.laptops.length)).replace("{u}",t.u[S.use]).replace("{b}",money(S.budget)):t.none}</div></div>
+   <div class="res">${fit.map(x=>{ const o=x.o, best=x.p.indexOf(Math.max(...x.p)); return `<div class="lap">${lapSVG(o.Brand,o.GPU)}<h3>${o.Brand} · ${o.Processor_Model}</h3>
+     <div class="sp">${num(o.RAM_GB)} GB ${t.ram} · ${num(o.Storage_GB)} GB ${t.ssd} · ${o.GPU}<br>${num(o.Screen_Size_Inches)}" ${o.Resolution} · ${num(o.Weight_kg)} kg · ${t.bat} ${num(o.Battery_Life_Hours)} ${t.h} · ${o.OS}</div>
+     <div class="pr"><b>${money(o.Price_USD)}</b><span class="badge">${UI[M.classes[best]]} ${t.sure.replace("{p}",num(Math.round(x.p[ui]*100))).replace("{u}",t.u[S.use])}</span></div></div>`; }).join("")}</div>`; }
+
+function viewBuild(){ const t=L(); if(!B) B=asObj(M.laptops[0]); const p=proba(encode(B)), best=p.indexOf(Math.max(...p));
+  const NUMS={RAM_GB:[4,64,4],Storage_GB:[128,4096,128],Screen_Size_Inches:[11,18,0.1],Weight_kg:[0.9,4,0.05],Battery_Life_Hours:[2,20,1],Price_USD:[300,4500,50]};
+  const field=c=> M.cats[c]? `<div class="f"><div class="lbl">${t.f[c]}</div><select onchange="B['${c}']=this.value;draw()">${M.cats[c].map(v=>`<option ${String(B[c])===v?"selected":""}>${v}</option>`).join("")}</select></div>`
+    : `<div class="f"><div class="lbl">${t.f[c]}<b>${num(B[c])}</b></div><input type="range" min="${NUMS[c][0]}" max="${NUMS[c][1]}" step="${NUMS[c][2]}" value="${B[c]}" oninput="B['${c}']=+this.value;this.parentNode.querySelector('b').textContent=num(this.value);drawBuild()"></div>`;
+  return `<div class="grid2"><div class="card"><h2>${t.buildT}</h2>${M.cols.map(field).join("")}</div>
+    <div class="card"><div>${lapSVG(B.Brand,B.GPU)}</div><h2 style="margin-top:12px">${t.saysT}</h2><div class="big" id="bBig">${UI[M.classes[best]]} ${t.u[M.classes[best]]}</div><div id="bBars">${bars(p)}</div></div></div>`; }
+function bars(p){ const t=L(); return M.classes.map((c,i)=>`<div class="bar"><div class="l"><span>${UI[c]} ${t.u[c]}</span><b>${num(Math.round(p[i]*100))}%</b></div><div class="t"><i style="width:${p[i]*100}%"></i></div></div>`).join(""); }
+function drawBuild(){ const t=L(), p=proba(encode(B)), best=p.indexOf(Math.max(...p)); $("bBig").textContent=`${UI[M.classes[best]]} ${t.u[M.classes[best]]}`; $("bBars").innerHTML=bars(p); }
+function draw(){ const t=L(); $("tabs").innerHTML=t.tabs.map((x,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};draw()">${x}</button>`).join(""); if(!M) return; $("view").innerHTML=tab===0?viewFind():viewBuild(); }
+function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["h1","sub","howT"]) $(k).textContent=t[k]; $("langBtn").textContent=t.lang; $("foot").innerHTML=t.foot; $("howL").innerHTML=t.how.map(x=>`<li>${x}</li>`).join(""); draw(); }
+function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
+render();
+load().then(()=>{ allP=M.laptops.map(r=>proba(encode(asObj(r)))); draw(); });
+window.__lap={proba,encode,asObj,get M(){return M;},get allP(){return allP;}};
+</script>
+</body>
+</html>

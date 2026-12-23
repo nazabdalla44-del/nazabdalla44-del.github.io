@@ -21,3 +21,6 @@ Checked and run in November 2026.
 
 ---
 Made by **Naz Diyari** 💖 — [back to portfolio](../../README.md)
+
+## Live demo (new)
+`live/` runs the trained Random Forest (all 300 trees, 64,290 nodes packed into `forest.bin`, about 1 MB) in the browser. "Find my laptop" ranks all 1,500 laptops by how sure the forest is about the use you pick, within your budget, weight and OS. "Build a laptop" shows the forest's vote live as you change the specs. The browser picks the same top class as Python for all 1,500 laptops.
