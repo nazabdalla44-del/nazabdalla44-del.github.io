@@ -50,7 +50,7 @@
   <div class="card how" style="margin-top:16px"><h2 id="howT"></h2><ol id="howL"></ol></div>
   <footer id="foot"></footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
 <script>
 const NAMES=["person","bicycle","car","motorcycle","airplane","bus","train","truck","boat","traffic light","fire hydrant","stop sign","parking meter","bench","bird","cat","dog","horse","sheep","cow","elephant","bear","zebra","giraffe","backpack","umbrella","handbag","tie","suitcase","frisbee","skis","snowboard","sports ball","kite","baseball bat","baseball glove","skateboard","surfboard","tennis racket","bottle","wine glass","cup","fork","knife","spoon","bowl","banana","apple","sandwich","orange","broccoli","carrot","hot dog","pizza","donut","cake","chair","couch","potted plant","bed","dining table","toilet","tv","laptop","mouse","remote","keyboard","cell phone","microwave","oven","toaster","sink","refrigerator","book","clock","vase","scissors","teddy bear","hair drier","toothbrush"];
 const KU={person:"مرۆڤ",bicycle:"پاسکیل",car:"ئۆتۆمبێل",motorcycle:"ماتۆڕ",bus:"پاس",truck:"بارهەڵگر",cat:"پشیلە",dog:"سەگ",bird:"باڵندە",backpack:"جانتای پشت",handbag:"جانتای دەست",umbrella:"چەتر",bottle:"بوتڵ",cup:"کوپ",fork:"چەتاڵ",knife:"چەقۆ",spoon:"کەوچک",bowl:"قاپ",banana:"مۆز",apple:"سێو",orange:"پرتەقاڵ",pizza:"پیتزا",cake:"کێک",chair:"کورسی",couch:"قەنەفە","potted plant":"گوڵدان",bed:"جێگا","dining table":"مێز",tv:"تەلەفزیۆن",laptop:"لاپتۆپ",mouse:"ماوس",remote:"ڕیمۆت",keyboard:"کیبۆرد","cell phone":"مۆبایل",book:"کتێب",clock:"کاتژمێر",vase:"گوڵدان",scissors:"مقەست","teddy bear":"بووکەڵە",toothbrush:"فڵچەی ددان",refrigerator:"سەلاجە","traffic light":"گڵۆپی هاتوچۆ"};
@@ -71,7 +71,11 @@ const cv=$("cv"), cx=cv.getContext("2d"), lb=document.createElement("canvas"); l
 async function getModel(){ if(sess) return sess; $("load").textContent=L().loading;
   ort.env.wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
   let buf=null; try{ const c=await caches.open("yolo-v1"); let r=await c.match("yolov8n.onnx"); if(!r){ r=await fetch("yolov8n.onnx"); await c.put("yolov8n.onnx",r.clone()); } buf=await r.arrayBuffer(); }catch(e){ buf=await (await fetch("yolov8n.onnx")).arrayBuffer(); }
-  sess=await ort.InferenceSession.create(buf,{executionProviders:["wasm"],graphOptimizationLevel:"all"}); $("load").textContent=""; return sess; }
+  // use the graphics card (WebGPU) when the browser has it, otherwise the normal CPU engine
+  if(navigator.gpu){ try{ sess=await ort.InferenceSession.create(buf,{executionProviders:["webgpu"],graphOptimizationLevel:"all"}); backend="GPU"; }catch(e){ sess=null; } }
+  if(!sess){ sess=await ort.InferenceSession.create(buf,{executionProviders:["wasm"],graphOptimizationLevel:"all"}); backend="CPU"; }
+  $("load").textContent=""; return sess; }
+let backend="";
 // ---- letterbox like Ultralytics: keep aspect, pad with gray 114
 function prep(el,w,h){ const r=Math.min(S/w,S/h), nw=Math.round(w*r), nh=Math.round(h*r), px=(S-nw)/2, py=(S-nh)/2;
   lx.fillStyle="rgb(114,114,114)"; lx.fillRect(0,0,S,S); lx.drawImage(el,0,0,w,h,px,py,nw,nh);
@@ -91,7 +95,7 @@ function draw(el,w,h,res){ cv.width=w; cv.height=h; cx.drawImage(el,0,0,w,h); co
   const counts={}; dets.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
   $("list").innerHTML=Object.keys(counts).length? Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`<div class="it"><span><i style="background:${color(+c)}"></i>${nm(NAMES[c])}</span><b>× ${num(n)}</b></div>`).join("") : `<div class="empty">${L().none}</div>`;
   const ph=phone&&dets.some(d=>NAMES[d.c]==="cell phone"); $("alarm").style.display=ph?"block":"none";
-  $("hud").textContent=L().ms.replace("{ms}",num(res.ms)); }
+  $("hud").textContent=L().ms.replace("{ms}",num(res.ms))+(backend?` · ${backend}`:""); }
 function redraw(){ if(last&&src) draw(src.el,src.w,src.h,last); }
 async function runImage(img){ stopCam(); src={el:img,w:img.naturalWidth,h:img.naturalHeight}; last=await detect(img,src.w,src.h); redraw(); }
 async function sample(){ const img=new Image(); img.src="bus.jpg"; await img.decode(); runImage(img); }
@@ -108,7 +112,7 @@ function render(){ const t=L(); document.documentElement.lang=lang==="ku"?"ckb":
   $("confT").textContent=t.conf; $("confV").textContent=num(Math.round(CONF*100))+"%"; labels(); if(last) redraw(); else $("list").innerHTML=`<div class="empty">${t.none}</div>`; }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; render(); }
 render(); sample();
-window.__yolo={detect,get last(){return last;}};
+window.__yolo={detect,get last(){return last;},get backend(){return backend;}};
 </script>
 </body>
 </html>
