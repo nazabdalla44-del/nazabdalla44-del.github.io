@@ -18,6 +18,14 @@ Customers write what they want in plain Kurdish or English, like "nails and lash
 - **Waiting list:** when a day is full, customers can join its waiting list. When someone cancels or doesn't come, the dashboard shows who's waiting, with a one-tap WhatsApp "a spot opened" message.
 - **Cancellation policy:** the salon writes it once (for example "cancel 3 hours before, after 2 missed appointments we may ask for a deposit"), and every customer sees it before confirming.
 
+## Customer reviews and feedback
+- **Ask for a review:** after the customer is marked "Arrived", one tap sends them a WhatsApp message with their own review link.
+- **Only real visitors can review:** the review link uses their booking code.
+- **Stars for the visit and for each staff member**, quick tags ("😊 Friendly", "⏳ Waited long"…) and a comment.
+- **Reviews tab:** average rating, star breakdown, what customers mention most, and each staff member's rating. Ratings also show next to the times Nobe offers.
+- **Feedback inbox for the salon:** 3 stars or less is flagged "Needs attention", with a one-tap WhatsApp apology, a "Handled" button and a public reply.
+- Sample reviews are clearly marked "sample" and can be turned off in settings.
+
 In this demo everything is saved in the browser. A real version would use a small online database. The salon, staff and prices are made up.
 
 ---

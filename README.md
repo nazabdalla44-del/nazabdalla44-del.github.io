@@ -13,8 +13,8 @@ All of them work in Kurdish and English and run in the browser.
 |---|---|---|
 | [🪞 Reng](projects/reng) ([try it](https://nazabdalla44-del.github.io/projects/reng/)) | Clothing stores | AI mirror: body parsing + face mesh find your color season and recolor your outfit live |
 | [🪑 Mez](projects/mez) ([try it](https://nazabdalla44-del.github.io/projects/mez/)) | Restaurants | Pick your exact table on real floor plans, plus a restaurant dashboard |
-| [📅 Nobe](projects/nobe) ([try it](https://nazabdalla44-del.github.io/projects/nobe/)) | Salons & clinics | "Nails and lashes Thursday after 4" → the best free times, with a salon dashboard |
-| [🛍️ Jil](projects/jil) ([try it](https://nazabdalla44-del.github.io/projects/jil/)) | Clothing stores | Describe the outfit, it finds it, checks your size and builds the look |
+| [📅 Nobe](projects/nobe) ([try it](https://nazabdalla44-del.github.io/projects/nobe/)) | Salons & clinics | "Nails and lashes Thursday after 4" → the best free times, plus no-shows, reviews and a salon dashboard |
+| [🛍️ Jil](projects/jil) ([try it](https://nazabdalla44-del.github.io/projects/jil/)) | Clothing stores | Describe the outfit, it finds it, checks your size, gives fit advice from reviews and builds the look |
 | [🍽️ Birsima](projects/birsima) ([try it](https://nazabdalla44-del.github.io/projects/birsima/)) | Food apps | In-browser language model finds dishes across 40 places by meaning |
 | [☕ Ask Gul](projects/demo-cafe-menu) ([try it](https://nazabdalla44-del.github.io/projects/demo-cafe-menu/)) | Cafés | Menu website with an AI chatbot and WhatsApp ordering |
 | [✍️ Wishe](projects/wishe) ([try it](https://nazabdalla44-del.github.io/projects/wishe/)) | Any shop | Instagram captions and hashtags in Kurdish, English or both |
