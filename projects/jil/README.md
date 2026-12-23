@@ -11,7 +11,7 @@ Customers describe what they need in Kurdish or English, like "a black dress for
 - **Complete the look:** suggests matching pieces (shoes, bag, coat…) in colors that go together and suit the same occasion.
 - **Try it in the mirror:** tops and dresses open the [Reng AI mirror](../reng/) with that exact color, so customers can see it on themselves.
 - **Ask the shop on WhatsApp:** a ready message with the item, color, size and price.
-- 95 items in 22 styles, including Kurdish traditional clothes (kras u kawa, rank u chogha). All drawn in code, so a real shop would just add its photos.
+- 91 items in 22 styles, including Kurdish traditional clothes (kras u kawa, rank u chogha). All drawn in code, so a real shop would just add its photos.
 
 The shop and its stock are made up.
 
