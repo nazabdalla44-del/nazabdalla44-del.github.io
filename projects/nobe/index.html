@@ -344,7 +344,7 @@ function render(){ const c=L(), d=db(); document.documentElement.lang=lang==="ku
   $("demoBar").textContent=c.demo; $("langBtn").textContent=c.lang; $("hT").textContent=d.set.name?`${SHOP&&SHOP.emoji||"🌸"} ${d.set.name} · ${lang==="ku"?"نۆبە":"Nobe"}`:c.hT; $("hS").textContent=c.hS; $("foot").innerHTML=c.foot; draw(); }
 function toggleLang(){ lang=lang==="en"?"ku":"en"; chatLog=[]; render(); }
 // ---------------- online database (Supabase) for real shops: a shop file with "cloud": true
-const SUPA={url:"",key:""};
+const SUPA={url:"https://rkrmiiwcbiijsdwqhvcn.supabase.co",key:"sb_publishable_12P55mXwWWemDfr2Y3hrPA_76b27gB9"};
 const CLOUD= SHOP&&SHOP.cloud&&SUPA.url? {shop:SHOP.slug} : null;
 const cloud={busy:[],rev:[],bk:[],wait:[],orev:[],ses:null,owner:false,email:"",err:"",loading:false,t:0,sent:false};
 if(CLOUD){
