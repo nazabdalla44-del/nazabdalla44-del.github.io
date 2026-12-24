@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dûrîn · describe a dress, get its sewing pattern | Demo by Naz Diyari</title>
+<meta name="description" content="Describe the dress you want and Dûrîn drafts a printable sewing pattern for your measurements, with a cutting plan, fabric amount and sewing steps. Kurdish and English.">
+<style>
+  :root{--bg:#fbf6f2;--card:#fff;--ink:#2d2230;--muted:#8a7d86;--a:#b4537a;--a2:#e48fae;--line:#efe3e6;--soft:#fbeef3;--gold:#c9a15b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  body[dir=rtl]{font-family:"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+  .demo{background:#2d2230;color:#fff;text-align:center;font-size:.8rem;padding:6px 10px}
+  header{background:linear-gradient(135deg,#b4537a,#e48fae 60%,#f3c6a5);color:#fff;padding:22px 16px 26px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  h1{margin:0;font-size:1.9rem;letter-spacing:.5px} header p{margin:4px 0 0;opacity:.95}
+  .lang{border:1.5px solid #fff;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:6px 12px;font:inherit;font-weight:800;cursor:pointer}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 18px rgba(180,83,122,.06)}
+  h2{margin:0 0 8px;font-size:1.1rem} h3{margin:12px 0 6px;font-size:.98rem}
+  textarea,input,select{font:inherit;color:var(--ink)}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px;min-height:70px;resize:vertical}
+  textarea:focus,input:focus,select:focus{outline:2px solid var(--a2);border-color:var(--a2)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:.84rem;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--a);border-color:var(--a);color:#fff}
+  .ex{background:var(--soft)}
+  .btn{display:inline-block;border:none;border-radius:14px;padding:11px 18px;background:var(--a);color:#fff;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+  .ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .opt{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;align-items:center;margin:4px 0}
+  .opt b{font-size:.84rem;color:var(--muted)} .opt .chips{margin:0}
+  .meas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .meas label{font-size:.8rem;font-weight:700;color:var(--muted)} .meas input,.meas select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff}
+  @media(max-width:640px){.meas{grid-template-columns:1fr 1fr} .opt{grid-template-columns:1fr} h1{font-size:1.5rem}}
+  .res{display:grid;grid-template-columns:300px 1fr;gap:16px} @media(max-width:820px){.res{grid-template-columns:1fr}}
+  .sketch{background:linear-gradient(#fff,#fbf3f5);border-radius:18px;border:1px solid var(--line);display:flex;justify-content:center}
+  .sketch svg{width:100%;max-width:280px;height:auto}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .facts div{background:var(--soft);border-radius:14px;padding:9px 10px;font-size:.82rem} .facts b{display:block;font-size:1.15rem}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .tab{border:none;background:var(--soft);border-radius:12px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)} .tab.on{background:var(--ink);color:#fff}
+  .pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .pc{border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff} .pc svg{width:100%;height:220px;direction:ltr}
+  .pc b{display:block} .pc small{color:var(--muted)}
+  .lay svg{width:100%;height:auto;direction:ltr;border-radius:12px}
+  ol.steps{padding-inline-start:22px} ol.steps li{margin:6px 0}
+  .note{font-size:.84rem;color:var(--muted)}
+  .warn{background:#fff7e9;border:1px solid #f2dfb5;border-radius:14px;padding:10px 12px;font-size:.86rem}
+  .prompt{background:#faf7fb;border:1px dashed #d9c6d6;border-radius:14px;padding:10px;font-size:.84rem;direction:ltr;text-align:left}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:20px}
+  #print{display:none}
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff} body>*:not(#print){display:none!important} #print{display:block}
+    .page{width:190mm;height:277mm;page-break-after:always;break-after:page;overflow:hidden;position:relative}
+    .page:last-child{page-break-after:auto;break-after:auto}
+    .page svg{width:190mm;height:277mm;display:block}
+  }
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar"></div>
+<header><div class="wrap top"><div><h1 id="hT"></h1><p id="hS"></p></div><button class="lang" id="langB" onclick="toggleLang()"></button></div></header>
+<main class="wrap">
+  <div class="card"><h2 id="t1"></h2>
+    <textarea id="desc" dir="auto"></textarea>
+    <div class="chips" id="exs"></div>
+    <button class="btn" id="goB" onclick="fromText()"></button>
+    <div id="opts" style="margin-top:12px"></div>
+  </div>
+  <div class="card"><h2 id="t2"></h2><div class="note" id="t2s"></div>
+    <div class="chips" id="sizes"></div>
+    <div class="meas" id="meas"></div>
+  </div>
+  <div id="out"></div>
+</main>
+<footer id="foot"></footer>
+<div id="print"></div>
+<script>
+// ================= Dûrîn pattern engine (all sizes in cm) =================
+// Drafts starter pattern pieces from body measurements, the way pattern makers do with formulas.
+const G={
+  bez(p0,c1,c2,p1,n=28){ const o=[]; for(let i=1;i<=n;i++){ const t=i/n,u=1-t; o.push([u*u*u*p0[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*p1[0], u*u*u*p0[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*p1[1]]); } return o; },
+  quad(p0,c,p1,n=20){ const o=[]; for(let i=1;i<=n;i++){ const t=i/n,u=1-t; o.push([u*u*p0[0]+2*u*t*c[0]+t*t*p1[0], u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]); } return o; },
+  arc(r,a0,a1,n=48){ const o=[]; for(let i=0;i<=n;i++){ const a=a0+(a1-a0)*i/n; o.push([r*Math.cos(a), r*Math.sin(a)]); } return o; },
+  len(pts){ let s=0; for(let i=1;i<pts.length;i++) s+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); return s; },
+  along(a,b,d){ const L=Math.hypot(b[0]-a[0],b[1]-a[1]); return [a[0]+(b[0]-a[0])*d/L, a[1]+(b[1]-a[1])*d/L]; },
+  clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+  bbox(pts){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const [x,y] of pts){ if(x<x0)x0=x; if(y<y0)y0=y; if(x>x1)x1=x; if(y>y1)y1=y; } return {x0,y0,x1,y1,w:x1-x0,h:y1-y0}; }
+};
+// body + design -> list of pieces {id, name, cut, fold, pts, darts, grain, notes}
+function draft(m, d){
+  const B=m.bust, W=m.waist, H=m.hips, h=m.height;
+  const ad=B/10+12.8;                 // armhole depth from the neck point
+  const wl=0.245*h;                   // nape to waist
+  const bw=(B+8)/4-1, fw=(B+8)/4+1;   // back / front panel width (8 cm ease)
+  const wb=(W+4)/4-1, wf=(W+4)/4+1;   // finished waist (4 cm ease)
+  const hb=(H+5)/4-1, hf=(H+5)/4+1;   // hip line (5 cm ease)
+  const nw=B/16+1.5;                  // neck width
+  const sl=12+(B-88)/16;              // shoulder length
+  const lens={mini:0.27*h, knee:0.355*h, midi:0.46*h, maxi:0.6*h};
+  const L=lens[d.length]||lens.knee;
+  const pieces=[], zipLen={dress:55,top:40,skirt:20}[d.garment];
+  const widen={boat:4, square:1.5}[d.neck]||0;
+  const shape=(excess)=>{ if(excess<=0) return {side:excess, dart:0}; const side=G.clamp(excess*0.35,0.6,3); return {side, dart:Math.max(0,excess-side)}; };
+
+  if(d.garment!=="skirt"){
+    const topLen = d.garment==="top"? 18 : 0;     // a top goes down to the hips
+    // ---------- back bodice (centre back seam with zip)
+    const NPb=[nw,0], SPb=[nw+Math.sqrt(sl*sl-16),4];
+    const NPb2=widen?G.along(NPb,SPb,widen):NPb;
+    const sb=shape(bw-wb);
+    const back=[]; const cbNeck=[0, d.neck==="boat"?1.5:2];
+    back.push(cbNeck, ...G.quad(cbNeck,[NPb2[0]*0.65,cbNeck[1]],NPb2), SPb,
+      ...G.bez(SPb,[SPb[0]-0.3,SPb[1]+(ad-SPb[1])*0.45],[bw-2.6,ad],[bw,ad]));
+    const WSb=[bw-sb.side,wl]; back.push(WSb);
+    if(topLen){ back.push([hb+0.5,wl+topLen],[0,wl+topLen]); } else back.push([0,wl]);
+    const bdx=bw*0.46; const darts=[];
+    if(sb.dart>0.4){ if(topLen) darts.push([[bdx,ad-1],[bdx-sb.dart/2,wl],[bdx,wl+13],[bdx+sb.dart/2,wl],[bdx,ad-1]]);
+      else darts.push([[bdx-sb.dart/2,wl],[bdx,ad-1],[bdx+sb.dart/2,wl]]); }
+    pieces.push({id:"bb",name:"backBodice",cut:2,fold:false,pts:back,darts,armhole:G.bez(SPb,[SPb[0]-0.3,SPb[1]+(ad-SPb[1])*0.45],[bw-2.6,ad],[bw,ad]),side:[ [bw,ad],WSb ]});
+    // ---------- front bodice (on fold)
+    const NPf=[nw-0.2,0], slF=sl-0.8, SPf=[NPf[0]+Math.sqrt(slF*slF-25),5];
+    const NPf2=widen?G.along(NPf,SPf,widen):NPf;
+    const sf=shape(fw-wf), drop=1.5+(B-88)/25;
+    const front=[]; let neckPts;
+    if(d.neck==="v"){ const vd=15+(B-88)/12; neckPts=[[0,vd],NPf2]; }
+    else if(d.neck==="square"){ const sq=10.5+(B-88)/15; neckPts=[[0,sq],[NPf2[0],sq],NPf2]; }
+    else if(d.neck==="boat"){ neckPts=[[0,3],...G.quad([0,3],[NPf2[0]*0.6,3],NPf2)]; }
+    else { const nd=nw+1; neckPts=[[0,nd],...G.quad([0,nd],[NPf2[0],nd],NPf2)]; }
+    const armF=G.bez(SPf,[SPf[0]-1.1,SPf[1]+(ad-SPf[1])*0.45],[fw-3.4,ad],[fw,ad]);
+    front.push(...neckPts, SPf, ...armF);
+    const WSf=[fw-sf.side,wl]; front.push(WSf);
+    if(topLen){ front.push([hf+0.5,wl+topLen],[0,wl+topLen+drop]); } else front.push([0,wl+drop]);
+    const bp=B/10-0.3, by=wl+drop*(1-bp/fw); const fd=[];
+    if(sf.dart>0.4){ if(topLen) fd.push([[bp,ad+2.5],[bp-sf.dart/2,by],[bp,wl+13],[bp+sf.dart/2,by],[bp,ad+2.5]]);
+      else fd.push([[bp-sf.dart/2,by],[bp,ad+2.5],[bp+sf.dart/2,by]]); }
+    pieces.push({id:"fb",name:"frontBodice",cut:1,fold:true,pts:front,darts:fd,armhole:armF,side:[[fw,ad],WSf]});
+    // ---------- sleeves
+    const AH=G.len(pieces[0].armhole)+G.len(armF);
+    if(d.sleeve!=="none"){
+      const puff=d.sleeve==="puff", sw=B*0.32+4.5+(puff?10:0);
+      const cap=(ch)=>[...G.bez([0,ch],[sw*0.18,ch*0.92],[sw*0.32,0],[sw/2,0]),...G.bez([sw/2,0],[sw*0.68,0],[sw*0.82,ch*0.92],[sw,ch])];
+      const want=AH+(puff?9:1.8); let ch=8, best=1e9;
+      for(let c=6;c<=24;c+=0.1){ const e=Math.abs(G.len([[0,c],...cap(c)])-want); if(e<best){ best=e; ch=c; } }
+      const SL={cap:ch+3, short:22, puff:20, elbow:34, "34":45, long:0.355*h}[d.sleeve]||22;
+      const hw={cap:sw-1, short:sw-2, puff:sw, elbow:sw*0.75, "34":sw*0.68, long:24}[d.sleeve]||sw-2;
+      const sp=[[0,ch],...cap(ch),[(sw+hw)/2,SL],[(sw-hw)/2,SL]];
+      pieces.push({id:"sl",name:"sleeve",cut:2,fold:false,pts:sp,darts:[],capLen:G.len([[0,ch],...cap(ch)]),AH});
+    } else pieces.AH=AH;
+    pieces.AH=AH;
+  }
+  // ---------- skirts
+  if(d.garment!=="top"){
+    const st=d.skirt;
+    const tw=d.garment==="skirt"? 0 : 0;
+    if(st==="circle"||st==="half"){
+      const r= st==="circle"? (W+2)/(2*Math.PI) : (W+2)/Math.PI, R=r+L, a0= st==="circle"? 0 : Math.PI/4;
+      const pts=[...G.arc(r,a0,Math.PI/2), [0,R], ...G.arc(R,Math.PI/2,a0)];
+      const sk=(id,name,cut,fold)=>({id,name,cut,fold,pts:pts.map(p=>[p[0],p[1]]),darts:[],curved:true});
+      pieces.push(sk("fs","frontSkirt",1,true), sk("bs","backSkirt",2,false));
+    } else if(st==="gathered"){
+      const gw=(W+4)/2;
+      const rect=[[0,0],[gw,0],[gw,L],[0,L]];
+      pieces.push({id:"fs",name:"frontSkirt",cut:1,fold:true,pts:rect.map(p=>[...p]),darts:[],gather:true},{id:"bs",name:"backSkirt",cut:2,fold:false,pts:rect.map(p=>[...p]),darts:[],gather:true});
+    } else {
+      const mk=(id,name,cut,fold,hip,wt,dl)=>{ const top=Math.max(wt, hip-G.clamp((hip-wt)*0.5,0,2.5)), dart=Math.max(0,top-wt), hipX=Math.max(hip,top);
+        const hemX= st==="pencil"? hipX-2.5 : st==="aline"? hipX+L*0.25 : hipX;
+        const pts=[[0,0],[top,0],...G.quad([top,0],[hipX,6],[hipX,20]),[hemX, st==="aline"?L-1.2:L]];
+        if(st==="aline") pts.push(...G.quad([hemX,L-1.2],[hemX*0.5,L],[0,L])); else pts.push([0,L]);
+        const dx=top*0.48, darts= dart>0.4? [[[dx-dart/2,0],[dx,dl],[dx+dart/2,0]]] : [];
+        return {id,name,cut,fold,pts,darts}; };
+      pieces.push(mk("fs","frontSkirt",1,true,hf,wf,9), mk("bs","backSkirt",2,false,hb,wb,12));
+    }
+    if(d.garment==="skirt") pieces.push({id:"wb",name:"waistband",cut:1,fold:false,pts:[[0,0],[W+4+4,0],[W+4+4,8],[0,8]],darts:[],band:true});
+  }
+  // tidy: every piece starts at y=0, and pieces not on a fold start at x=0
+  for(const p of pieces){ const b=G.bbox(p.pts); const dx=p.fold?0:-b.x0, dy=-b.y0;
+    const mv=q=>[q[0]+dx,q[1]+dy]; p.pts=p.pts.map(mv); p.darts=(p.darts||[]).map(dd=>dd.map(mv)); const bb=G.bbox(p.pts); p.w=bb.x1; p.h=bb.h; }
+  return {pieces, L, zipLen, ad, wl};
+}
+// fabric cutting plan: skyline packing on folded fabric (or open fabric if a piece is too wide)
+function layout(pieces, fabricW){
+  const SA=1.5, GAP=1;
+  const tryLay=(open)=>{ const width= open? fabricW : fabricW/2, cols=new Array(Math.ceil(width)).fill(0), out=[];
+    const inst=[]; for(const p of pieces){
+      if(!open){ inst.push({p,mirror:false,fold:p.fold}); continue; }
+      if(p.fold){ if(2*p.w+2*SA<=width) inst.push({p,mirror:"full",fold:false}); else { inst.push({p,mirror:false,fold:false,seam:true},{p,mirror:true,fold:false,seam:true}); } }
+      else { for(let i=0;i<p.cut;i++) inst.push({p,mirror:i%2===1,fold:false}); } }
+    inst.sort((a,b)=>b.p.h-a.p.h);
+    for(const it of inst){ const w= it.mirror==="full"? 2*it.p.w+2*SA : it.fold? it.p.w+SA : it.p.w+2*SA, hgt=it.p.h+2*SA, pw=Math.ceil(w+GAP);
+      if(pw>cols.length) return null;
+      let bx=-1, by=1e9; const xs= it.fold? [0] : Array.from({length:cols.length-pw+1},(_,i)=>i);
+      for(const x of xs){ let y=0; for(let k=x;k<x+pw;k++) y=Math.max(y,cols[k]); if(y<by-0.01){ by=y; bx=x; } }
+      if(bx<0) return null; for(let k=bx;k<bx+pw;k++) cols[k]=by+hgt+GAP; out.push({...it,x:bx,y:by,w,h:hgt}); }
+    const len=Math.max(...cols); return {open,width,len,items:out,meters:Math.ceil((len+10)/10)/10}; };
+  return tryLay(false)||tryLay(true);
+}
+
+
+// ---------------- words
+const T={en:{demo:"A demo by Naz Diyari 💖 Your measurements stay on this device.",hT:"✂️ Dûrîn",hS:"Describe the dress you dream of. Get a sewing pattern made for your body.",lang:"کوردی",
+  t1:"1. Describe what you want to sew",ph:"e.g. A navy midi dress with a V-neck, puff sleeves and a flowy circle skirt",go:"✨ Make my pattern",
+  ex:["Red knee-length A-line dress with short sleeves","Black maxi dress, square neck, long sleeves, pencil skirt","Pink midi circle skirt","White boat-neck top with 3/4 sleeves","Green sleeveless maxi dress with a gathered skirt"],
+  t2:"2. Your measurements (cm)",t2s:"Measure around the fullest part of the bust and hips, and the narrowest part of the waist. Or pick a size to try.",
+  bust:"Bust",waist:"Waist",hips:"Hips",height:"Height",fabric:"Fabric width",
+  o:{garment:"Garment",neck:"Neckline",sleeve:"Sleeves",skirt:"Skirt",length:"Length",color:"Color"},
+  v:{garment:{dress:"Dress",top:"Top",skirt:"Skirt"},neck:{round:"Round",v:"V-neck",square:"Square",boat:"Boat"},sleeve:{none:"Sleeveless",cap:"Cap",short:"Short",puff:"Puff",elbow:"Elbow","34":"3/4",long:"Long"},
+     skirt:{pencil:"Pencil",straight:"Straight",aline:"A-line",half:"Half circle",circle:"Full circle",gathered:"Gathered"},length:{mini:"Mini",knee:"Knee",midi:"Midi",maxi:"Maxi"}},
+  your:"Your design",meters:"Fabric to buy",zip:"Zip",pieces:"Pattern pieces",fabT:"fabric",
+  tabs:["🧩 Pattern pieces","✂️ Cutting plan","🪡 Sewing steps","📸 AI photo"],
+  pc:{frontBodice:"Front bodice",backBodice:"Back bodice",sleeve:"Sleeve",frontSkirt:"Front skirt",backSkirt:"Back skirt",waistband:"Waistband"},
+  cut1f:"Cut 1 on the fold",cutSeam:"Cut 2 · add a centre seam",seamNote:"{p} is too wide to cut on the fold here, so cut it as 2 halves and sew a centre seam.",cut2:"Cut 2 (a pair)",cut1:"Cut 1",fold:"PLACE ON FOLD",grain:"grain",dart:"dart",gather:"gather this edge",
+  sa:"The shaded edge is the 1.5 cm seam allowance: cut along its outer line, sew along the dashed line.",
+  print:"🖨️ Print the pattern (A4)",printNote:"Print at 100% (\"Actual size\"), then check the 5 cm square with a ruler before you tape the pages together.",
+  layT:"How to lay the pieces on your fabric",layFold:"Fold the fabric in half lengthwise, right sides together. The fold is on the left.",layOpen:"These pieces are too wide for folded fabric, so the plan uses the fabric open, in one layer.",
+  noFit:"These pieces are too wide for this fabric. Choose wider fabric or a shorter length.",len:"Fabric length used: {n} cm",
+  stepsT:"Sewing steps",photoT:"AI photo of your dress",photoP:"Copy this description into any AI image app to see a photo-style picture of your dress. The sketch here always matches the pattern exactly.",copy:"📋 Copy",copied:"Copied ✓",
+  honest:"This is a starter pattern drafted from your measurements with standard pattern-making formulas. Sew a quick test version from cheap fabric first and adjust it, like tailors do.",
+  suggest:"Good fabrics",fabrics:{flow:"chiffon, crepe, viscose, light satin",stretch:"stretch crepe, scuba, ponte",crisp:"cotton, linen, crepe, light wool",top:"cotton, viscose, crepe"},
+  notions:"You also need",thread:"matching thread",bias:"bias tape",invis:"invisible zip",elastic:"thin elastic for the sleeve hems",interf:"interfacing for the waistband",
+  pages:"pages",page:"Page",of:"of",test:"5 cm test square: measure it with a ruler. If it isn't exactly 5 cm, print again at 100%.",tape:"Tape pages together by matching the edges. Row {r}, column {c}.",
+  foot:"Dûrîn · a demo by Naz Diyari · Sulaymaniyah",
+  s:{darts:"Sew the darts on the bodice{sk}. Press them toward the centre.",shoulder:"Sew the front and back bodice together at the shoulders.",neck:"Finish the neckline with bias tape (or a facing), then press.",
+     sleeveIn:"Sew the sleeves into the armholes, matching the top of the sleeve to the shoulder seam.",sleevePuff:"Run two rows of long stitches along the sleeve top, gather it to fit the armhole, then sew it in.",
+     armBias:"Finish the armholes with bias tape.",side:"Sew the side seams{sl} in one line from the sleeve hem to the waist.",skirtSide:"Sew the skirt side seams.",
+     gather:"Run two rows of long stitches along the skirt top and gather it to the bodice waist.",join:"Sew the skirt to the bodice at the waist, matching the side seams.",
+     zip:"Sew the centre back seam and put in the {z} cm invisible zip.",band:"Sew the waistband on, with interfacing inside, and add a hook or button.",
+     hemSleeve:"Hem the sleeves.",hemPuff:"Put elastic in the sleeve hems.",hem:"Let the {g} hang for a day (circle skirts stretch), level the hem, then sew it.",press:"Give everything a final press. Done! 🎉"},
+  gWord:{dress:"dress",top:"top",skirt:"skirt"}},
+ ku:{demo:"نموونەیەک لەلایەن ناز دیاری 💖 پێوانەکانت تەنها لەسەر ئەم ئامێرە دەمێننەوە.",hT:"✂️ دوورین",hS:"ئەو کراسەی خەونی پێوە دەبینیت باس بکە. نەخشەی بڕینێک وەربگرە کە بۆ لەشی خۆت دروستکراوە.",lang:"English",
+  t1:"١. ئەوەی دەتەوێت بیدووریت باس بکە",ph:"بۆ نموونە: کراسێکی شینی تۆخی مێدی بە یەخەی V، قۆڵی پف و تەنوورەیەکی بازنەیی",go:"✨ نەخشەکەم دروست بکە",
+  ex:["کراسێکی سووری ئەی لاین تا ئەژنۆ بە قۆڵی کورت","کراسێکی ڕەشی ماکسی، یەخەی چوارگۆشە، قۆڵی درێژ، تەنوورەی تەسک","تەنوورەیەکی پەمەیی بازنەیی مێدی","بلووزێکی سپی یەخە بەلەمی بە قۆڵی سێ چارەک","کراسێکی سەوزی بێ قۆڵی ماکسی بە تەنوورەی چین چین"],
+  t2:"٢. پێوانەکانت (سانتیمەتر)",t2s:"دەوری پانترین شوێنی سنگ و سمت بپێوە، و باریکترین شوێنی کەمەر. یان قەبارەیەک هەڵبژێرە بۆ تاقیکردنەوە.",
+  bust:"سنگ",waist:"کەمەر",hips:"سمت",height:"باڵا",fabric:"پانی قوماش",
+  o:{garment:"جل",neck:"یەخە",sleeve:"قۆڵ",skirt:"تەنوورە",length:"درێژی",color:"ڕەنگ"},
+  v:{garment:{dress:"کراس",top:"بلووز",skirt:"تەنوورە"},neck:{round:"خڕ",v:"V",square:"چوارگۆشە",boat:"بەلەمی"},sleeve:{none:"بێ قۆڵ",cap:"زۆر کورت",short:"کورت",puff:"پف",elbow:"تا ئانیشک","34":"سێ چارەک",long:"درێژ"},
+     skirt:{pencil:"تەسک",straight:"ڕاست",aline:"ئەی لاین",half:"نیوە بازنە",circle:"بازنەی تەواو",gathered:"چین چین"},length:{mini:"کورت",knee:"تا ئەژنۆ",midi:"مێدی",maxi:"ماکسی"}},
+  your:"دیزاینەکەت",meters:"قوماشی پێویست",zip:"زیپ",pieces:"پارچەکانی نەخشە",fabT:"قوماش",
+  tabs:["🧩 پارچەکان","✂️ نەخشەی بڕین","🪡 هەنگاوەکانی دروومان","📸 وێنەی AI"],
+  pc:{frontBodice:"بەشی سەرەوەی پێشەوە",backBodice:"بەشی سەرەوەی پشتەوە",sleeve:"قۆڵ",frontSkirt:"تەنوورەی پێشەوە",backSkirt:"تەنوورەی پشتەوە",waistband:"پشتێنی کەمەر"},
+  cut1f:"١ دانە لەسەر نووشتاوەکە ببڕە",cutSeam:"٢ دانە ببڕە · دروومانێکی ناوەڕاست زیاد بکە",seamNote:"{p} لێرەدا زۆر پانە بۆ بڕین لەسەر نووشتاوەکە، بۆیە وەک ٢ نیوە بیبڕە و دروومانێکی ناوەڕاست بدوورە.",cut2:"٢ دانە ببڕە (جووتێک)",cut1:"١ دانە ببڕە",fold:"لەسەر نووشتاوەکە دابنێ",grain:"ڕێڕەوی تاڵ",dart:"پەنس",gather:"ئەم لێوارە کۆبکەرەوە",
+  sa:"لێوارە ڕەنگکراوەکە ١.٥ سم زیادەی دروومانە: لە هێڵی دەرەوەی ببڕە، و لەسەر هێڵە پچڕپچڕەکە بیدوورە.",
+  print:"🖨️ نەخشەکە چاپ بکە (A4)",printNote:"بە ١٠٠٪ چاپی بکە (\"Actual size\")، پاشان چوارگۆشە ٥ سانتیمەترییەکە بە ڕاستەیەک بپێوە پێش ئەوەی لاپەڕەکان پێکەوە بلکێنیت.",
+  layT:"چۆن پارچەکان لەسەر قوماشەکە دابنێیت",layFold:"قوماشەکە بە درێژی بنووشتێنەوە بۆ دوو، ڕووە ڕاستەکان بەرەو یەک. نووشتاوەکە لای چەپە.",layOpen:"ئەم پارچانە بۆ قوماشی نووشتاو زۆر پانن، بۆیە نەخشەکە قوماشەکە کراوە و یەک چین بەکاردەهێنێت.",
+  noFit:"ئەم پارچانە بۆ ئەم قوماشە زۆر پانن. قوماشێکی پانتر یان درێژییەکی کورتتر هەڵبژێرە.",len:"درێژیی قوماشی بەکارهاتوو: {n} سم",
+  stepsT:"هەنگاوەکانی دروومان",photoT:"وێنەی AI بۆ کراسەکەت",photoP:"ئەم وەسفە کۆپی بکە و بیخەرە ناو هەر ئەپێکی وێنەی AI بۆ بینینی وێنەیەکی وەک فۆتۆ. وێنە کێشراوەکەی ئێرە هەمیشە ڕێک وەک نەخشەکەیە.",copy:"📋 کۆپی",copied:"کۆپی کرا ✓",
+  honest:"ئەمە نەخشەیەکی سەرەتاییە کە لە پێوانەکانتەوە بە فۆرمولە ستانداردەکانی نەخشەکێشانی جل دروستکراوە. سەرەتا وەشانێکی تاقیکردنەوە لە قوماشێکی هەرزان بدوورە و ڕێکی بخە، وەک بەرگدرووەکان دەیکەن.",
+  suggest:"قوماشی گونجاو",fabrics:{flow:"چیفۆن، کرێپ، ڤیسکۆز، ساتانی سووک",stretch:"کرێپی کشاو، سکووبا، پۆنتی",crisp:"لۆکە، کەتان، کرێپ، خوری سووک",top:"لۆکە، ڤیسکۆز، کرێپ"},
+  notions:"هەروەها پێویستت بە ئەمانەیە",thread:"دەزووی هاوڕەنگ",bias:"شریتی بایەس",invis:"زیپی نادیار",elastic:"لاستیکی باریک بۆ لێواری قۆڵەکان",interf:"لاینینگی چەسپ بۆ پشتێنەکە",
+  pages:"لاپەڕە",page:"لاپەڕەی",of:"لە",test:"چوارگۆشەی تاقیکردنەوەی ٥ سم: بە ڕاستەیەک بیپێوە. ئەگەر ڕێک ٥ سم نەبوو، دووبارە بە ١٠٠٪ چاپی بکەرەوە.",tape:"لاپەڕەکان بە ڕێکخستنی لێوارەکان پێکەوە بلکێنە. ڕیزی {r}، ستوونی {c}.",
+  foot:"دوورین · نموونەیەک لەلایەن ناز دیاری · سلێمانی",
+  s:{darts:"پەنسەکانی بەشی سەرەوە{sk} بدوورە. بەرەو ناوەڕاست ئوتوویان بکە.",shoulder:"بەشی پێشەوە و پشتەوە لە شانەکاندا پێکەوە بدوورە.",neck:"یەخەکە بە شریتی بایەس (یان فەیسینگ) تەواو بکە و ئوتووی بکە.",
+     sleeveIn:"قۆڵەکان بخەرە ناو کونی قۆڵەکان، سەری قۆڵەکە لەگەڵ دروومانی شان ڕێک بخە.",sleevePuff:"دوو ڕیز دروومانی درێژ بە سەری قۆڵەکەدا بکە، کۆی بکەرەوە تا لەگەڵ کونی قۆڵەکە بگونجێت، پاشان بیدوورە.",
+     armBias:"کونی قۆڵەکان بە شریتی بایەس تەواو بکە.",side:"دروومانی لاتەنیشتەکان{sl} بە یەک هێڵ لە لێواری قۆڵەوە تا کەمەر بدوورە.",skirtSide:"لاتەنیشتەکانی تەنوورەکە بدوورە.",
+     gather:"دوو ڕیز دروومانی درێژ بە سەرەوەی تەنوورەکەدا بکە و کۆی بکەرەوە تا لەگەڵ کەمەری بەشی سەرەوە بگونجێت.",join:"تەنوورەکە لە کەمەردا بە بەشی سەرەوەوە بدوورە، دروومانە لاتەنیشتەکان ڕێک بخە.",
+     zip:"دروومانی ناوەڕاستی پشتەوە بدوورە و زیپی نادیاری {z} سم دابنێ.",band:"پشتێنی کەمەر بدوورە، لاینینگ لە ناوەوە، و قولاپ یان دوگمەیەک دابنێ.",
+     hemSleeve:"لێواری قۆڵەکان بدوورە.",hemPuff:"لاستیک بخەرە ناو لێواری قۆڵەکان.",hem:"با {g}ەکە ڕۆژێک هەڵواسراو بێت (تەنوورەی بازنەیی دەکشێت)، لێوارەکە ڕێک بکە، پاشان بیدوورە.",press:"کۆتا ئوتوو بۆ هەموو شتێک. تەواو! 🎉"},
+  gWord:{dress:"کراس",top:"بلووز",skirt:"تەنوورە"}}};
+const COLORS=[["#9e1b32",/\b(red|crimson)\b|سوور|سور|قرمز/,"red"],["#6d1a36",/burgundy|maroon|wine|شەرابی|عنابی/,"burgundy"],["#1c1c22",/black|ڕەش|رەش/,"black"],["#f6f3ee",/white|ivory|سپی/,"white"],["#1f2f5c",/navy|dark blue|شینی تۆخ|کۆحلی/,"navy"],["#3f74c9",/\bblue\b|شین/,"blue"],["#1f7a55",/emerald/,"emerald"],["#3c8d5a",/green|سەوز/,"green"],["#e58fac",/\bpink\b|rose|پەمەیی|پەمبە/,"pink"],["#7b4fb0",/purple|violet|مۆر|وەنەوشەیی/,"purple"],["#b9a2d8",/lilac|lavender|لیلەکی/,"lilac"],["#e9c24a",/yellow|زەرد/,"yellow"],["#d8c3a0",/beige|nude|cream|بێژ|کرێمی/,"beige"],["#7a5136",/brown|قاوەیی/,"brown"],["#c9a15b",/gold|ئاڵتوونی|زێڕین/,"gold"],["#b9bcc4",/silver|زیوی/,"silver"],["#8c8f96",/gr[ae]y|خۆڵەمێشی/,"grey"],["#e57a35",/orange|پرتەقاڵی/,"orange"],["#e9d6b8",/champagne|شامپانیا/,"champagne"]];
+const SIZES=[["XS",80,62,86],["S",86,68,92],["M",92,74,98],["L",98,80,104],["XL",106,88,112],["XXL",114,96,120]];
+let lang="en", tab=0;
+let D={garment:"dress",neck:"round",sleeve:"short",skirt:"aline",length:"knee",color:"#d98fa3"};
+let M={bust:92,waist:74,hips:98,height:162,fabricW:150};
+try{ const s=JSON.parse(localStorage.getItem("durin_v1")||"{}"); if(s.M) M=Object.assign(M,s.M); if(s.D) D=Object.assign(D,s.D); }catch(e){}
+const $=id=>document.getElementById(id), L=()=>T[lang];
+const num=n=>lang==="ku"? String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]).replace(/\./g,"٫") : String(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function saveState(){ try{ localStorage.setItem("durin_v1",JSON.stringify({M,D})); }catch(e){} }
+// ---------------- understanding a description (English or Kurdish)
+const DEF={garment:"dress",neck:"round",sleeve:"short",skirt:"aline",length:"knee",color:"#d98fa3"};
+function understand(text){ let t=" "+String(text||"").toLowerCase()+" "; const d={...DEF};
+  if(/skirt|تەنوورە|تەنورە|تنورة/.test(t)&&!/dress|کراس|فستان/.test(t)) d.garment="skirt"; else if(/\btop\b|blouse|shirt|بلووز|بلوز|قەمیس|تۆپ/.test(t)&&!/dress|کراس/.test(t)) d.garment="top"; else if(/dress|gown|کراس|فستان|جل/.test(t)) d.garment="dress";
+  // sleeves first, so "long sleeves" doesn't make the dress long
+  const sl=[["none",/sleeveless|no sleeves?|strapless|straps?|بێ ?قۆڵ|بی قۆڵ/],["puff",/puff|balloon|پف|پەف|پوف|پەنبەیی/],["cap",/cap sleeve|قۆڵی زۆر کورت/],["34",/3\/4|three[- ]quarter|سێ چارەک|٣\/٤/],["elbow",/elbow|ئانیشک/],["long",/long[- ]sleeve|long sleeves|قۆڵ ?درێژ|قۆڵی درێژ/],["short",/short[- ]sleeve|short sleeves|قۆڵ ?کورت|قۆڵی کورت/]];
+  for(const [k,re] of sl){ if(re.test(t)){ d.sleeve=k; t=t.replace(re," "); break; } }
+  if(/v[- ]?neck|\bv\b|یەخەی v|یەخە v|ڤی/.test(t)) d.neck="v"; else if(/square|چوارگۆشە/.test(t)) d.neck="square"; else if(/boat|bateau|off[- ]?shoulder|بەلەم/.test(t)) d.neck="boat"; else if(/round|crew|scoop|خڕ/.test(t)) d.neck="round";
+  if(/half[- ]?circle|نیوە ?بازنە/.test(t)) d.skirt="half"; else if(/circle|twirl|swing|full skirt|flowy|بازنەیی|بازنە/.test(t)) d.skirt="circle"; else if(/gather|ruffle|tier|چین ?چین|کۆکراوە|پلیسە/.test(t)) d.skirt="gathered";
+  else if(/pencil|bodycon|tight|fitted|wiggle|تەسک|چەسپاو/.test(t)) d.skirt="pencil"; else if(/a[- ]?line|ئەی ?لاین/.test(t)) d.skirt="aline"; else if(/straight|shift|ڕاست/.test(t)) d.skirt="straight";
+  if(/mini|short dress|above the knee|کورتی سەرووی ئەژنۆ|مینی/.test(t)) d.length="mini"; else if(/maxi|floor|long dress|gown|ماکسی|درێژ|تا زەوی/.test(t)) d.length="maxi"; else if(/midi|tea[- ]length|calf|مێدی|ناوەند/.test(t)) d.length="midi"; else if(/knee|ئەژنۆ/.test(t)) d.length="knee"; else if(/\bshort\b|کورت/.test(t)) d.length="mini";
+  for(const [c,re] of COLORS) if(re.test(t)){ d.color=c; break; }
+  return d; }
+// ---------------- drawing pattern pieces
+const P2=pts=>"M"+pts.map(p=>p[0].toFixed(2)+" "+p[1].toFixed(2)).join(" L")+" Z";
+let CID=0;
+function pieceSVG(p,{mirror=false,full=false,labels=true,seam=false}={}){ const c=L(), id="c"+(CID++), sa=1.5, onFold=p.fold&&!seam;
+  let pts=p.pts, darts=p.darts||[];
+  if(full){ const mir=pts.map(q=>[-q[0],q[1]]).reverse(); pts=[...pts.map(q=>[q[0]+p.w,q[1]]),...mir.map(q=>[q[0]+p.w,q[1]])]; darts=[...darts.map(dd=>dd.map(q=>[q[0]+p.w,q[1]])),...darts.map(dd=>dd.map(q=>[p.w-q[0],q[1]]))]; }
+  else if(mirror){ pts=pts.map(q=>[p.w-q[0],q[1]]); darts=darts.map(dd=>dd.map(q=>[p.w-q[0],q[1]])); }
+  const W=full?2*p.w:p.w, foldX= (onFold&&!full)? (mirror?W:0) : null, d=P2(pts);
+  const clip= foldX===null? "" : `<clipPath id="${id}"><rect x="${mirror?-5:0}" y="-5" width="${W+5}" height="${p.h+10}"/></clipPath>`;
+  const cp= foldX===null? "" : ` clip-path="url(#${id})"`;
+  let s=`<defs>${clip}</defs><g${cp}><path d="${d}" fill="none" stroke="#7a4b60" stroke-width="${2*sa+0.08}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f6d9e4" stroke-width="${2*sa-0.02}" stroke-linejoin="round"/></g>`;
+  s+=`<path d="${d}" fill="#fffafc" stroke="#b4537a" stroke-width="0.12" stroke-dasharray="0.6 0.4"/>`;
+  for(const dd of darts) s+=`<polyline points="${dd.map(q=>q.join(",")).join(" ")}" fill="none" stroke="#b4537a" stroke-width="0.12"/>`;
+  if(p.gather) s+=`<path d="M${W*0.08} 1.2 ${Array.from({length:14},(_,i)=>`Q ${W*0.08+(i+0.5)*W*0.06} ${i%2?0.4:2} ${W*0.08+(i+1)*W*0.06} 1.2`).join(" ")}" fill="none" stroke="#b4537a" stroke-width="0.1"/>`;
+  if(foldX!==null) s+=`<line x1="${foldX}" y1="0" x2="${foldX}" y2="${p.h}" stroke="#2d2230" stroke-width="0.25"/>`;
+  if(labels){ const gx= p.curved? Math.min(W*0.3, 6+ (mirror?W-12:0)) : (foldX!==null? (mirror?W-4:4) : W*0.5), gy0=p.h*0.25, gy1=p.h*0.7, fs=Math.max(1.1,Math.min(3.2,Math.max(W,p.h*0.6)/12));
+    s+=`<g stroke="#2d2230" stroke-width="0.15" fill="#2d2230"><line x1="${gx}" y1="${gy0}" x2="${gx}" y2="${gy1}"/><path d="M${gx-0.6} ${gy0+1.4}L${gx} ${gy0}L${gx+0.6} ${gy0+1.4}Z"/><path d="M${gx-0.6} ${gy1-1.4}L${gx} ${gy1}L${gx+0.6} ${gy1-1.4}Z"/></g>`;
+    const tx= p.curved? W*0.42 : W*0.5, ty= p.curved? p.h*0.62 : p.h*0.46;
+    s+=`<text x="${tx}" y="${ty}" font-size="${fs}" text-anchor="middle" font-weight="700" fill="#2d2230" font-family="Segoe UI,Noto Sans Arabic,sans-serif">${esc(c.pc[p.name])}</text><text x="${tx}" y="${ty+fs*1.3}" font-size="${fs*0.75}" text-anchor="middle" fill="#6b5a65" font-family="Segoe UI,Noto Sans Arabic,sans-serif">${esc(full?c.cut1:seam?c.cutSeam:p.fold?c.cut1f:p.cut===2?c.cut2:c.cut1)}</text>`;
+    if(foldX!==null) s+=`<text transform="translate(${foldX+(mirror?-0.9:0.9)} ${p.h*0.5}) rotate(${mirror?-90:90})" font-size="${fs*0.7}" text-anchor="middle" fill="#2d2230" font-weight="700" font-family="Segoe UI,Noto Sans Arabic,sans-serif">◀ ${esc(c.fold)} ▶</text>`; }
+  return s; }
+// ---------------- the sketch (a dress form wearing the design)
+function sketch(d){ const col=d.color, cx=120, hemY={mini:250,knee:292,midi:352,maxi:420}[d.length]||292, light=["#f6f3ee","#e9d6b8","#d8c3a0"].includes(col);
+  const st=light?"#a89b8c":"rgba(0,0,0,.35)";
+  let s=`<svg viewBox="0 0 240 470" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" stop-color="${col}" stop-opacity=".82"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity=".78"/></linearGradient></defs>`;
+  // dress form
+  s+=`<rect x="117" y="24" width="6" height="20" rx="3" fill="#cdbfb8"/><path d="M106 46 Q120 40 134 46 L161 64 Q166 92 152 112 Q146 132 146 146 Q158 166 156 196 L84 196 Q82 166 94 146 Q94 132 88 112 Q74 92 79 64 Z" fill="#e8ddd7"/><rect x="118" y="196" width="4" height="${Math.max(10,452-196)}" fill="#bfb0a8"/><path d="M96 456 Q120 446 144 456 L144 460 L96 460Z" fill="#bfb0a8"/>`;
+  const hasTop=d.garment!=="skirt", hasSkirt=d.garment!=="top";
+  if(hasSkirt){ const top=145, hw=25, hipH=36, sp=hemY-185; let hemW={pencil:30,straight:36,aline:36+sp*0.33,half:36+sp*0.55,circle:36+sp*0.8,gathered:40+sp*0.32}[d.skirt]||40; hemW=Math.min(hemW,112);
+    const flare= d.skirt==="circle"||d.skirt==="half"||d.skirt==="gathered";
+    let path=`M${cx-hw} ${top} L${cx+hw} ${top} `+ (flare? `Q${cx+hipH+4} ${top+22} ${cx+hemW} ${hemY}` : `Q${cx+hipH+2} ${top+18} ${cx+hipH} 185 L${cx+hemW} ${hemY}`);
+    if(flare){ const n=d.skirt==="gathered"?9:7; for(let i=0;i<n;i++){ const x1=cx+hemW-(i+1)*(2*hemW/n), xm=x1+hemW/n; path+=` Q${xm} ${hemY+(i%2?-5:7)} ${x1} ${hemY}`; } }
+    else path+=` Q${cx} ${hemY+4} ${cx-hemW} ${hemY}`;
+    path+= flare? ` Q${cx-hipH-4} ${top+22} ${cx-hw} ${top} Z` : ` L${cx-hipH} 185 Q${cx-hipH-2} ${top+18} ${cx-hw} ${top} Z`;
+    s+=`<path d="${path}" fill="url(#dg)" stroke="${st}" stroke-width="1"/>`;
+    if(flare){ for(const f of [-0.55,-0.2,0.2,0.55]) s+=`<path d="M${cx+f*hw*0.8} ${top+8} Q${cx+f*hemW*0.7} ${(top+hemY)/2} ${cx+f*hemW*0.95} ${hemY-3}" fill="none" stroke="${st}" stroke-width=".7" opacity=".6"/>`; }
+    if(d.skirt==="gathered") for(let i=-4;i<=4;i++) s+=`<line x1="${cx+i*5}" y1="${top+1}" x2="${cx+i*5.6}" y2="${top+9}" stroke="${st}" stroke-width=".6"/>`;
+    if(d.garment==="skirt") s+=`<rect x="${cx-hw-1}" y="${top-6}" width="${2*hw+2}" height="8" rx="2" fill="${col}" stroke="${st}" stroke-width="1"/>`; }
+  if(hasTop){ const bot= d.garment==="top"? 196 : 146, nk={round:[13,78],v:[13,112],square:[15,90],boat:[27,66]}[d.neck]||[13,78], sl=d.sleeve==="none"; const sx= sl? 30 : 40;
+    const neckPath= d.neck==="v"? `L${cx} ${nk[1]} L${cx-nk[0]} 58` : d.neck==="square"? `L${cx+nk[0]} ${nk[1]} L${cx-nk[0]} ${nk[1]} L${cx-nk[0]} 58` : `Q${cx} ${nk[1]+(d.neck==="boat"?2:4)} ${cx-nk[0]} 58`;
+    const hemSide= d.garment==="top"? [37,bot] : [25,bot];
+    s+=`<path d="M${cx-nk[0]} 58 L${cx-sx} 63 ${sl?`Q${cx-sx-1} 84 ${cx-33} 100`:`L${cx-34} 100`} L${cx-(d.garment==="top"?27:25)} 145 ${d.garment==="top"?`L${cx-hemSide[0]} ${bot} L${cx+hemSide[0]} ${bot}`:`L${cx+25} 146`} L${cx+(d.garment==="top"?27:25)} 145 L${cx+(sl?33:34)} 100 ${sl?`Q${cx+sx+1} 84 ${cx+sx} 63`:`L${cx+sx} 63`} L${cx+nk[0]} 58 ${neckPath} Z" fill="url(#dg)" stroke="${st}" stroke-width="1"/>`;
+    if(d.garment==="dress") s+=`<path d="M${cx-25} 145 Q${cx} 148 ${cx+25} 145" fill="none" stroke="${st}" stroke-width=".8"/>`;
+    s+=`<path d="M${cx-11} 104 Q${cx-10} 124 ${cx-9} 142 M${cx+11} 104 Q${cx+10} 124 ${cx+9} 142" fill="none" stroke="${st}" stroke-width=".6" opacity=".7"/>`;
+    if(!sl){ const sv={cap:[14,6],short:[34,4],puff:[30,0],elbow:[62,0],"34":[90,-2],long:[150,-4]}[d.sleeve]||[34,4];
+      for(const k of [-1,1]){ const ox=cx+k*40, ix=cx+k*34; const ln=sv[0], wd= d.sleeve==="puff"? 24 : d.sleeve==="long"? 15 : 18;
+        const hx=ox+k*(ln*0.22), hy=63+ln, puffPath= d.sleeve==="puff"? `M${ox} 61 Q${ox+k*26} 64 ${ox+k*18} ${hy} Q${ox+k*6} ${hy+6} ${ix} 100 Z` : null;
+        s+= puffPath? `<path d="${puffPath}" fill="url(#dg)" stroke="${st}" stroke-width="1"/><path d="M${ox+k*16} ${hy-3} Q${ox+k*10} ${hy+1} ${ix+k*2} ${hy-6}" fill="none" stroke="${st}" stroke-width=".6"/>`
+          : `<path d="M${ox} 62 L${hx+k*3} ${hy} L${hx-k*(wd-3)} ${hy+2} L${ix} ${Math.min(100,60+ln)} Z" fill="url(#dg)" stroke="${st}" stroke-width="1"/>`; } } }
+  return s+"</svg>"; }
+// ---------------- page
+function opts(){ const c=L(), row=(k,list)=>`<div class="opt"><b>${c.o[k]}</b><div class="chips">${list.map(v=>`<button class="chip ${D[k]===v?"on":""}" onclick="setD('${k}','${v}')">${esc(c.v[k][v])}</button>`).join("")}</div></div>`;
+  let s=row("garment",["dress","top","skirt"]);
+  if(D.garment!=="skirt") s+=row("neck",["round","v","square","boat"])+row("sleeve",["none","cap","short","puff","elbow","34","long"]);
+  if(D.garment!=="top") s+=row("skirt",["pencil","straight","aline","half","circle","gathered"])+row("length",["mini","knee","midi","maxi"]);
+  s+=`<div class="opt"><b>${c.o.color}</b><div class="chips">${COLORS.slice(0,14).map(([col])=>`<button class="chip" title="${col}" onclick="setD('color','${col}')" style="width:30px;height:30px;padding:0;background:${col};${D.color===col?"outline:3px solid var(--a);outline-offset:2px":""}" aria-label="color"></button>`).join("")}</div></div>`;
+  $("opts").innerHTML=s; }
+function setD(k,v){ D[k]=v; saveState(); opts(); result(); }
+function fromText(){ D=understand($("desc").value); saveState(); opts(); result(); $("out").scrollIntoView({behavior:"smooth",block:"start"}); }
+function measForm(){ const c=L();
+  $("sizes").innerHTML=SIZES.map(([n,b,w,h])=>`<button class="chip ${M.bust===b&&M.waist===w&&M.hips===h?"on":""}" onclick="setSize(${b},${w},${h})">${n}</button>`).join("");
+  $("meas").innerHTML=[["bust",70,150],["waist",50,140],["hips",75,160],["height",140,195]].map(([k,a,b])=>`<div><label for="m_${k}">${c[k]}</label><input id="m_${k}" type="number" inputmode="decimal" min="${a}" max="${b}" value="${M[k]}" onchange="setM('${k}',this.value,${a},${b})"></div>`).join("")
+   +`<div><label for="m_fw">${c.fabric}</label><select id="m_fw" onchange="M.fabricW=+this.value;saveState();result()">${[110,140,150].map(v=>`<option value="${v}" ${M.fabricW===v?"selected":""}>${num(v)} cm</option>`).join("")}</select></div>`; }
+function setSize(b,w,h){ M.bust=b; M.waist=w; M.hips=h; saveState(); measForm(); result(); }
+function setM(k,v,a,b){ v=+v; if(!(v>=a&&v<=b)){ measForm(); return; } M[k]=v; saveState(); measForm(); result(); }
+function result(){ const c=L(), r=draft(M,D), lay=layout(r.pieces,M.fabricW), fab= D.garment==="top"? "top" : (D.skirt==="circle"||D.skirt==="half"||D.skirt==="gathered")? "flow" : D.skirt==="pencil"? "stretch" : "crisp";
+  const summary=[D.garment!=="skirt"?c.v.neck[D.neck]+" · "+c.v.sleeve[D.sleeve]:"", D.garment!=="top"?c.v.skirt[D.skirt]+" · "+c.v.length[D.length]:""].filter(Boolean).join(" · ");
+  const notions=[`${c.invis} ${num(r.zipLen)} cm`, c.thread, D.garment!=="skirt"?c.bias:"", D.sleeve==="puff"&&D.garment!=="skirt"?c.elastic:"", D.garment==="skirt"?c.interf:""].filter(Boolean);
+  let body="";
+  if(tab===0) body=`<div class="warn">${c.sa}</div><div class="pieces" style="margin-top:10px">${r.pieces.map(p=>`<div class="pc"><svg viewBox="${-2.5} ${-2.5} ${p.w+5} ${p.h+5}" preserveAspectRatio="xMidYMid meet">${pieceSVG(p)}</svg><b>${esc(c.pc[p.name])}</b><small>${esc(p.fold?c.cut1f:p.cut===2?c.cut2:c.cut1)} · ${num(p.w.toFixed(1))} × ${num(p.h.toFixed(1))} cm</small></div>`).join("")}</div>
+    <p style="margin-top:12px"><button class="btn" onclick="printPattern()">${c.print}</button></p><p class="note">${c.printNote}</p>`;
+  else if(tab===1) body= !lay? `<div class="warn">${c.noFit}</div>` : `<h3>${c.layT}</h3><p class="note">${lay.open?c.layOpen:c.layFold}</p>${[...new Set(lay.items.filter(i=>i.seam).map(i=>c.pc[i.p.name]))].map(n=>`<p class="warn">✂️ ${esc(c.seamNote.replace("{p}",n))}</p>`).join("")}<div class="lay">${laySVG(lay)}</div><p class="note">${c.len.replace("{n}",num(Math.round(lay.len)))} · ${num(M.fabricW)} cm ${c.fabT}</p>`;
+  else if(tab===2) body=`<h3>${c.stepsT}</h3><ol class="steps">${steps(r).map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  else body=`<h3>${c.photoT}</h3><p class="note">${c.photoP}</p><div class="prompt" id="pr">${esc(prompt())}</div><p><button class="btn ghost" id="cpB" onclick="copyPrompt()">${c.copy}</button></p>`;
+  $("out").innerHTML=`<div class="card"><div class="res"><div><div class="sketch">${sketch(D)}</div>
+     <div class="facts"><div><span class="note">${c.meters}</span><b>${lay?num(lay.meters)+" m":"–"}</b>${num(M.fabricW)} cm</div><div><span class="note">${c.pieces}</span><b>${num(r.pieces.length)}</b>${esc(c.v.garment[D.garment])}</div></div>
+     <p class="note" style="margin:10px 0 4px"><b style="color:var(--ink)">${c.your}:</b> ${esc(summary)}</p><p class="note" style="margin:4px 0"><b style="color:var(--ink)">${c.suggest}:</b> ${esc(c.fabrics[fab])}</p><p class="note" style="margin:4px 0"><b style="color:var(--ink)">${c.notions}:</b> ${esc(notions.join(" · "))}</p></div>
+   <div><div class="tabs">${c.tabs.map((x,i)=>`<button class="tab ${i===tab?"on":""}" onclick="tab=${i};result()">${x}</button>`).join("")}</div>${body}<p class="warn" style="margin-top:14px">💡 ${c.honest}</p></div></div></div>`; }
+function laySVG(lay){ const W=lay.width, H=Math.max(lay.len,20); let s=`<svg viewBox="-4 -4 ${W+8} ${H+8}" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="${W}" height="${H}" fill="#f3e7ec" stroke="#c9a9b8" stroke-width=".4"/>`;
+  for(let y=50;y<H;y+=50) s+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#d8c1cc" stroke-width=".3" stroke-dasharray="2 2"/><text x="${W-1}" y="${y-1}" font-size="3" text-anchor="end" fill="#a08392">${num(y)} cm</text>`;
+  if(!lay.open) s+=`<line x1="0" y1="0" x2="0" y2="${H}" stroke="#2d2230" stroke-width=".8"/>`;
+  for(const it of lay.items){ const full=it.mirror==="full", x=it.x+(it.fold?0:1.5), y=it.y+1.5; s+=`<g transform="translate(${x} ${y})">${pieceSVG(it.p,{mirror:it.mirror===true,full,labels:true,seam:!!it.seam})}</g>`; }
+  return s+"</svg>"; }
+function steps(r){ const c=L().s, g=L().gWord[D.garment], has=id=>r.pieces.some(p=>p.id===id), out=[];
+  if(D.garment!=="skirt"){ out.push(c.darts.replace("{sk}", "")); out.push(c.shoulder, c.neck); if(has("sl")) out.push(D.sleeve==="puff"?c.sleevePuff:c.sleeveIn); else out.push(c.armBias); out.push(c.side.replace("{sl}", "")); }
+  if(D.garment!=="top"){ out.push(c.skirtSide); if(D.skirt==="gathered") out.push(c.gather); if(D.garment==="dress") out.push(c.join); }
+  out.push(c.zip.replace("{z}",num(r.zipLen))); if(D.garment==="skirt") out.push(c.band);
+  if(has("sl")) out.push(D.sleeve==="puff"?c.hemPuff:c.hemSleeve); out.push(c.hem.replace("{g}",g)); out.push(c.press); return out; }
+function prompt(){ const E=T.en, colName=(COLORS.find(x=>x[0]===D.color)||[0,0,"dusty rose"])[2];
+  const parts=[`${colName} ${D.garment==="skirt"?"":E.v.length[D.length].toLowerCase()+" "}${E.gWord[D.garment]}`];
+  if(D.garment!=="skirt") parts.push({round:"round neckline",v:"V-neckline",square:"square neckline",boat:"boat neckline"}[D.neck], D.sleeve==="none"?"sleeveless":`${E.v.sleeve[D.sleeve].toLowerCase()} sleeves`);
+  if(D.garment!=="top") parts.push(`${E.v.skirt[D.skirt].toLowerCase()} skirt${D.garment==="skirt"?", "+E.v.length[D.length].toLowerCase()+" length":""}`);
+  const fab={flow:"flowing chiffon",stretch:"stretch crepe",crisp:"crepe",top:"soft viscose"}[D.garment==="top"?"top":(D.skirt==="circle"||D.skirt==="half"||D.skirt==="gathered")?"flow":D.skirt==="pencil"?"stretch":"crisp"];
+  return `Fashion catalogue photo of a ${parts.join(", ")}, made of ${fab}, displayed on a dress form, soft studio light, plain light background, full length, high detail`; }
+async function copyPrompt(){ try{ await navigator.clipboard.writeText($("pr").textContent); $("cpB").textContent=L().copied; }catch(e){ const r=document.createRange(); r.selectNodeContents($("pr")); getSelection().removeAllRanges(); getSelection().addRange(r); } }
+// ---------------- printing at real size on A4, tiled
+function printPattern(){ const c=L(), r=draft(M,D), PW=19, PH=27.7, sa=1.6; let pages=[];
+  pages.push(`<div class="page"><svg viewBox="0 0 ${PW} ${PH}" xmlns="http://www.w3.org/2000/svg"><text x="1" y="2" font-size="1" font-weight="700" font-family="Segoe UI,sans-serif">Dûrîn · ${esc(c.v.garment[D.garment])} · ${num(M.bust)}/${num(M.waist)}/${num(M.hips)}</text>
+    <rect x="1" y="4" width="5" height="5" fill="none" stroke="#000" stroke-width=".05"/><text x="3.5" y="6.8" font-size=".6" text-anchor="middle">5 cm</text>
+    <foreignObject x="7" y="3.6" width="11" height="12"><div xmlns="http://www.w3.org/1999/xhtml" style="font:9pt sans-serif;line-height:1.35">${esc(c.test)}<br><br>${esc(c.sa)}<br><br>${esc(c.honest)}</div></foreignObject></svg></div>`);
+  for(const p of r.pieces){ const x0= p.fold? -0.2 : -sa, y0=-sa, w=p.w+sa+(p.fold?0.2:sa), h=p.h+2*sa, cols=Math.ceil(w/PW), rows=Math.ceil(h/PH);
+    for(let ry=0;ry<rows;ry++) for(let cx=0;cx<cols;cx++){ const vx=x0+cx*PW, vy=y0+ry*PH;
+      pages.push(`<div class="page"><svg viewBox="${vx} ${vy} ${PW} ${PH}" xmlns="http://www.w3.org/2000/svg">${pieceSVG(p)}<rect x="${vx+0.02}" y="${vy+0.02}" width="${PW-0.04}" height="${PH-0.04}" fill="none" stroke="#999" stroke-width=".03" stroke-dasharray=".3 .3"/>
+        <text x="${vx+0.5}" y="${vy+PH-0.5}" font-size=".55" fill="#555" font-family="Segoe UI,Noto Sans Arabic,sans-serif">${esc(c.pc[p.name])} · ${esc(c.tape.replace("{r}",num(ry+1)).replace("{c}",num(cx+1)))} (${num(rows)}×${num(cols)})</text></svg></div>`); } }
+  $("print").innerHTML=pages.join(""); setTimeout(()=>window.print(),60); }
+// ---------------- language
+function render(){ const c=L(); document.documentElement.lang=lang==="ku"?"ckb":"en"; document.body.dir=lang==="ku"?"rtl":"ltr";
+  for(const k of ["demo","hT","hS","t1","t2","t2s","foot"]) $(k==="demo"?"demoBar":k).textContent=c[k];
+  $("langB").textContent=c.lang; $("desc").placeholder=c.ph; $("goB").textContent=c.go;
+  $("exs").innerHTML=c.ex.map(x=>`<button class="chip ex" onclick="document.getElementById('desc').value=this.textContent;fromText()">${esc(x)}</button>`).join("");
+  opts(); measForm(); result(); }
+function toggleLang(){ lang=lang==="ku"?"en":"ku"; try{ localStorage.setItem("durin_lang",lang); }catch(e){} render(); }
+try{ if(localStorage.getItem("durin_lang")==="ku"||new URLSearchParams(location.search).get("lang")==="ku") lang="ku"; }catch(e){}
+render();
+window.__durin={understand,draft,layout,D:()=>D,M:()=>M};
+</script>
+</body>
+</html>
