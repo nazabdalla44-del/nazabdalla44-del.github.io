@@ -48,6 +48,7 @@
     <label>Quick start</label><div class="pre" id="pre"></div></div>
   <div class="card"><h2>2. The shop</h2>
     <div class="row"><div><label for="fName">Name (English)</label><input type="text" id="fName" placeholder="Lavender Beauty"></div><div><label for="fKu">Name (Kurdish)</label><input type="text" id="fKu" dir="rtl" placeholder="لاڤێندەر بیوتی"></div></div>
+    <div class="row durin"><div><label for="fAr">Name (Arabic, optional)</label><input type="text" id="fAr" dir="rtl" placeholder="أقمشة جوان" oninput="upd()"></div></div>
     <div class="row3"><div><label for="fEmoji">Emoji</label><input type="text" id="fEmoji" placeholder="🌸"></div><div><label for="fCol">Main color</label><input type="color" id="fCol" value="#c2417a"></div><div class="nobe"><label for="fCol2">Second color</label><input type="color" id="fCol2" value="#e8739f"></div></div>
     <label for="fWa">Their WhatsApp (optional, so the buttons work in the demo)</label><input type="tel" id="fWa" dir="ltr" placeholder="0770 123 4567">
   </div>
@@ -58,7 +59,7 @@
   </div>
   <div class="card nobe"><h2>4. Services and prices</h2><table><thead><tr><th>On</th><th>Service</th><th>Price (IQD)</th><th>Minutes</th></tr></thead><tbody id="svcT"></tbody></table></div>
   <div class="card nobe"><h2>5. Staff</h2><div id="staffL"></div><button class="btn ghost" onclick="addStaff()">+ Add staff</button></div>
-  <div class="card durin"><h2>3. Their fabrics</h2><div class="note">Customers pick a fabric, see the exact meters and total price for their pattern, and order on WhatsApp.</div><div id="fabL"></div><button class="btn ghost" onclick="fabs.push({n:'',k:'',w:150,p:0});drawFabs();upd()">+ Add fabric</button></div>
+  <div class="card durin"><h2>3. Their fabrics</h2><div class="note">Customers pick a fabric, see the exact meters and total price for their pattern, and order on WhatsApp.</div><div id="fabL"></div><button class="btn ghost" onclick="fabs.push({n:'',k:'',a:'',w:150,p:0});drawFabs();upd()">+ Add fabric</button></div>
   <div class="card jil"><h2>3. What they sell</h2>
     <label for="jG">Customers</label><select id="jG"><option value="all">Women and men</option><option value="w">Women only</option><option value="m">Men only</option></select>
     <label for="jP">Price level</label><select id="jP"><option value="0.8">Budget (−20%)</option><option value="1" selected>Normal</option><option value="1.3">Premium (+30%)</option><option value="1.7">Luxury (+70%)</option></select>
@@ -76,13 +77,13 @@
 const SVC=[["cut","✂️","Haircut & style",15000,45],["blow","💨","Blow-dry",10000,30],["color","🎨","Hair color",45000,120],["high","✨","Highlights",60000,150],["mani","💅","Manicure",12000,45],["pedi","🦶","Pedicure",15000,60],["gel","💖","Gel nails",20000,75],["makeup","💄","Makeup",30000,60],["bridal","👰","Bridal makeup",150000,150],["brows","〰️","Eyebrows",5000,20],["lash","👁️","Lash extensions",25000,60],["facial","🧖‍♀️","Facial",25000,60]];
 const TYPES=[["gown","Evening gowns"],["dress","Dresses"],["blouse","Blouses"],["tshirt","T-shirts"],["shirt","Shirts"],["jeans","Jeans"],["trousers","Trousers"],["skirt","Skirts"],["jacket","Jackets"],["coat","Coats"],["hoodie","Hoodies"],["abaya","Abayas"],["kurdW","Kurdish dresses"],["kurdM","Kurdish men's suits"],["suit","Suits"],["sneakers","Sneakers"],["heels","Heels"],["bag","Bags"],["scarf","Scarves"]];
 let fabs=[];
-function drawFabs(){ $("fabL").innerHTML=fabs.map((f,i)=>`<div class="staff"><div class="row"><input type="text" value="${esc(f.n)}" placeholder="Fabric (e.g. Chiffon)" oninput="fabs[${i}].n=this.value;upd()"><input type="text" dir="rtl" value="${esc(f.k)}" placeholder="ناوی قوماش" oninput="fabs[${i}].k=this.value;upd()"></div>
+function drawFabs(){ $("fabL").innerHTML=fabs.map((f,i)=>`<div class="staff"><div class="row"><input type="text" value="${esc(f.n)}" placeholder="Fabric (e.g. Chiffon)" oninput="fabs[${i}].n=this.value;upd()"><input type="text" dir="rtl" value="${esc(f.k)}" placeholder="ناوی قوماش" oninput="fabs[${i}].k=this.value;upd()"><input type="text" dir="rtl" value="${esc(f.a||"")}" placeholder="اسم القماش" oninput="fabs[${i}].a=this.value;upd()"></div>
   <div class="row" style="margin-top:6px"><select onchange="fabs[${i}].w=+this.value;upd()">${[110,140,150].map(w=>`<option value="${w}" ${f.w===w?"selected":""}>${w} cm wide</option>`).join("")}</select><input type="number" min="0" step="250" value="${f.p||""}" placeholder="Price per meter (IQD)" oninput="fabs[${i}].p=+this.value;upd()"></div>
   <div style="text-align:end"><button class="x" onclick="fabs.splice(${i},1);drawFabs();upd()">✕ Remove</button></div></div>`).join("")||`<div class="note">No fabrics yet.</div>`; }
 const PRE={nobe:[["🌸 Full salon",{name:"Lavender Beauty",nameKu:"لاڤێندەر بیوتی",emoji:"🌸",color:"#7a5bd6",color2:"#b49cf0",open:10,close:20,friOpen:14,friClose:20,staff:[{n:"Shno",k:"شنۆ",r:"Hair",rk:"قژ",does:["cut","blow","color","high"]},{n:"Rozhin",k:"ڕۆژین",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]},{n:"Dilan",k:"دیلان",r:"Makeup & lashes",rk:"مکیاج و برژانگ",does:["makeup","bridal","brows","lash","facial"]}]}],
   ["💅 Nail studio",{name:"Polish Nail Studio",nameKu:"ستۆدیۆی نینۆکی پۆلیش",emoji:"💅",color:"#d4577b",color2:"#f29bb5",open:11,close:21,friOff:true,svc:{gel:{p:25000}},staff:[{n:"Avin",k:"ئاڤین",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]},{n:"Sara",k:"سارا",r:"Nails",rk:"نینۆک",does:["mani","pedi","gel"]}]}],
   ["👰 Bridal & makeup",{name:"Bride Studio",nameKu:"ستۆدیۆی بووک",emoji:"👰",color:"#b08a3e",color2:"#e1c27a",open:9,close:22,friOpen:9,friClose:22,svc:{bridal:{p:200000}},staff:[{n:"Lana",k:"لانە",r:"Bridal makeup",rk:"مکیاجی بووک",does:["makeup","bridal","lash","brows"]},{n:"Hana",k:"هانا",r:"Hair",rk:"قژ",does:["cut","blow"]}]}]],
- durin:[["🧵 Fabric shop",{name:"Jwan Fabrics",nameKu:"قوماشی جوان",emoji:"🧵",color:"#8c4a8f",fabrics:[{n:"Chiffon",k:"چیفۆن",w:150,p:6000},{n:"Crepe",k:"کرێپ",w:150,p:8000},{n:"Satin",k:"ساتان",w:140,p:9000},{n:"Velvet",k:"قەدیفە",w:140,p:15000},{n:"Cotton",k:"لۆکە",w:110,p:5000}]}],
+ durin:[["🧵 Fabric shop",{name:"Jwan Fabrics",nameKu:"قوماشی جوان",emoji:"🧵",color:"#8c4a8f",fabrics:[{n:"Chiffon",k:"چیفۆن",a:"شيفون",w:150,p:6000},{n:"Crepe",k:"کرێپ",a:"كريب",w:150,p:8000},{n:"Satin",k:"ساتان",w:140,p:9000},{n:"Velvet",k:"قەدیفە",w:140,p:15000},{n:"Cotton",k:"لۆکە",w:110,p:5000}]}],
    ["👰 Bridal fabrics",{name:"Bride Fabrics",nameKu:"قوماشی بووک",emoji:"👰",color:"#b08a3e",fabrics:[{n:"Bridal satin",k:"ساتانی بووک",w:150,p:14000},{n:"Tulle",k:"تول",w:150,p:5000},{n:"Lace",k:"دانتێل",w:140,p:20000}]}]],
  jil:[["👗 Women's boutique",{name:"Rose Boutique",nameKu:"بووتیکی ڕۆز",color:"#d4577b",g:"w",price:1.3,off:["kurdM","suit"]}],["👔 Men's store",{name:"Classic Men",nameKu:"پیاوانی کلاسیک",color:"#23305a",g:"m",price:1}],["🪡 Kurdish clothes",{name:"Kurd Style",nameKu:"کورد ستایل",color:"#7b4fb0",g:"all",price:1,off:["jeans","tshirt","hoodie","sneakers"]}]]};
 const $=id=>document.getElementById(id); let app="nobe", staff=[];
@@ -102,21 +103,21 @@ function addStaff(){ staff.push({n:"",k:"",r:"",rk:"",does:[]}); drawStaff(); up
 function setApp(a){ app=a; $("aNobe").classList.toggle("on",a==="nobe"); $("aJil").classList.toggle("on",a==="jil"); $("aDurin").classList.toggle("on",a==="durin"); document.querySelectorAll(".durin").forEach(e=>e.classList.toggle("hide",a!=="durin"));
   document.querySelectorAll(".nobe").forEach(e=>e.classList.toggle("hide",a!=="nobe")); document.querySelectorAll(".jil").forEach(e=>e.classList.toggle("hide",a!=="jil"));
   $("pre").innerHTML=PRE[a].map((p,i)=>`<button onclick="fill(PRE.${a}[${i}][1])">${p[0]}</button>`).join(""); upd(); }
-function cfg(){ const o={name:$("fName").value.trim()||"My Shop",nameKu:$("fKu").value.trim(),emoji:$("fEmoji").value.trim(),color:$("fCol").value,wa:$("fWa").value.trim()};
+function cfg(){ const o={name:$("fName").value.trim()||"My Shop",nameKu:$("fKu").value.trim(),nameAr:($("fAr").value||"").trim(),emoji:$("fEmoji").value.trim(),color:$("fCol").value,wa:$("fWa").value.trim()};
   if(app==="nobe"){ o.color2=$("fCol2").value; o.open=+$("hO").value; o.close=+$("hC").value; if($("hFoff").checked) o.friOff=true; else { o.friOpen=+$("hFO").value; o.friClose=+$("hFC").value; }
     o.svc={}; SVC.forEach(([id,,,p,m])=>{ const x={}, on=$("on_"+id).checked, pp=+$("p_"+id).value, mm=+$("m_"+id).value; if(!on) x.off=true; if(pp&&pp!==p) x.p=pp; if(mm&&mm!==m) x.min=mm; if(Object.keys(x).length) o.svc[id]=x; });
     if(!Object.keys(o.svc).length) delete o.svc; const st=staff.filter(x=>x.n.trim()); if(st.length) o.staff=st.map(x=>({n:x.n.trim(),k:x.k.trim(),r:x.r.trim(),rk:x.rk.trim(),does:x.does})); }
-  else if(app==="durin"){ const f=fabs.filter(x=>x.n.trim()).map(x=>({n:x.n.trim(),k:x.k.trim(),w:x.w,p:x.p||0})); if(f.length) o.fabrics=f; }
+  else if(app==="durin"){ const f=fabs.filter(x=>x.n.trim()).map(x=>({n:x.n.trim(),k:x.k.trim(),a:(x.a||"").trim(),w:x.w,p:x.p||0})); if(f.length) o.fabrics=f; }
   else { o.g=$("jG").value; o.price=+$("jP").value; const off=TYPES.map(t=>t[0]).filter(id=>!$("t_"+id).checked); if(off.length) o.off=off; }
   Object.keys(o).forEach(k=>{ if(o[k]===""||o[k]==null) delete o[k]; }); return o; }
 const b64=s=>{ const u=new TextEncoder().encode(s); let t=""; u.forEach(c=>t+=String.fromCharCode(c)); return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
 let tmr=null;
 function upd(){ const url=`${location.origin}${BASE}${app}/?cfg=${b64(JSON.stringify(cfg()))}`; $("link").textContent=url; $("open").href=url; clearTimeout(tmr); tmr=setTimeout(()=>{ if($("prev").src!==url) $("prev").src=url; },600); }
-function fill(o){ $("fName").value=o.name||""; $("fKu").value=o.nameKu||""; $("fEmoji").value=o.emoji||""; $("fCol").value=o.color||"#c2417a"; $("fWa").value=o.wa||"";
+function fill(o){ $("fName").value=o.name||""; $("fKu").value=o.nameKu||""; $("fAr").value=o.nameAr||""; $("fEmoji").value=o.emoji||""; $("fCol").value=o.color||"#c2417a"; $("fWa").value=o.wa||"";
   if(app==="nobe"){ $("fCol2").value=o.color2||o.color||"#e8739f"; $("hO").value=o.open||10; $("hC").value=o.close||20; $("hFoff").checked=!!o.friOff; $("hFO").value=o.friOpen||o.open||14; $("hFC").value=o.friClose||o.close||20;
     SVC.forEach(([id,,,p,m])=>{ const x=(o.svc||{})[id]||{}; $("on_"+id).checked=!x.off; $("p_"+id).value=x.p||p; $("m_"+id).value=x.min||m; });
     staff=(o.staff||[]).map(x=>({n:x.n||"",k:x.k||"",r:x.r||"",rk:x.rk||"",does:[...(x.does||[])]})); drawStaff(); }
-  else if(app==="durin"){ fabs=(o.fabrics||[]).map(x=>({n:x.n||"",k:x.k||"",w:+x.w||150,p:+x.p||0})); drawFabs(); }
+  else if(app==="durin"){ fabs=(o.fabrics||[]).map(x=>({n:x.n||"",k:x.k||"",a:x.a||"",w:+x.w||150,p:+x.p||0})); drawFabs(); }
   else { $("jG").value=o.g||"all"; $("jP").value=String(o.price||1); TYPES.forEach(([id])=>$("t_"+id).checked=!(o.off||[]).includes(id)); }
   upd(); }
 async function copyLink(){ try{ await navigator.clipboard.writeText($("link").textContent); $("copyB").textContent="Copied ✓"; setTimeout(()=>$("copyB").textContent="Copy link",1500); }catch(e){ prompt("Copy this link:",$("link").textContent); } }
